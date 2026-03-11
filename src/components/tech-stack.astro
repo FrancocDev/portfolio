@@ -19,16 +19,16 @@ import { TECH_STACK } from "@/lib/constants/tech-stack";
         TECH_STACK.map(item => (
           <div
             class:list={[
-              "flex h-10 min-w-[120px] items-center justify-center gap-2 rounded-md border border-solid bg-blue-50/10 p-2",
+              "flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2",
               "transition-all duration-200 hover:bg-blue-50/20",
             ]}
           >
             {item.icon && (
-              <span class="flex size-5 items-center justify-center">
+              <span class="flex size-5 shrink-0 items-center justify-center">
                 <item.icon className="size-5" />
               </span>
             )}
-            <span class="truncate text-sm">{item.title}</span>
+            <span class="min-w-0 truncate text-left text-sm">{item.title}</span>
           </div>
         ))
       }

@@ -12,7 +12,9 @@ import {
   NodeJs,
   JavaScript,
 } from "developer-icons";
+import BetterAuthIcon from "@/components/ui/icons/better-auth.astro";
 import HonoIcon from "@/components/ui/icons/hono.astro";
+import VercelIcon from "@/components/ui/icons/vercel.astro";
 
 
 export const TECH_STACK = [
@@ -51,6 +53,7 @@ export const TECH_STACK = [
   },
   {
     title: "Better Auth",
+    icon: BetterAuthIcon,
   },
   {
     title: "Node.js",
@@ -74,6 +77,7 @@ export const TECH_STACK = [
   },
   {
     title: "Vercel",
+    icon: VercelIcon,
   },
   {
     title: "AWS",
