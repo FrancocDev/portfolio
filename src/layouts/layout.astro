@@ -11,6 +11,7 @@ import "@fontsource/jetbrains-mono/400.css";
 
 import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 import { SITE } from "@/lib/config";
 
@@ -123,6 +124,7 @@ const structuredData = {
     />
 
     <meta name="theme-color" content="" />
+    <SpeedInsights />
   </head>
   <body class="relative min-h-screen overflow-x-hidden">
     <slot />
