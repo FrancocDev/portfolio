@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+    <rect width="64" height="64" rx="14" class="bg" />
+    <path d="M22 22L12 32L22 42" class="glyph" />
+    <path d="M42 22L52 32L42 42" class="glyph" />
+    <path d="M36 16L28 48" class="glyph" />
+    <style>
+        .bg { fill: #0b1020; }
+        .glyph {
+            stroke: #ffffff;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .bg { fill: #ffffff; }
+            .glyph { stroke: #0b1020; }
+        }
+    </style>
+</svg>
