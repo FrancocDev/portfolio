@@ -13,6 +13,8 @@ import {
   JavaScript,
 } from "developer-icons";
 import BetterAuthIcon from "@/components/ui/icons/better-auth.astro";
+import ClaudeCodeIcon from "@/components/ui/icons/claude-code.astro";
+import CursorIcon from "@/components/ui/icons/cursor.astro";
 import HonoIcon from "@/components/ui/icons/hono.astro";
 import StripeIcon from "@/components/ui/icons/stripe.astro";
 import VercelIcon from "@/components/ui/icons/vercel.astro";
@@ -79,6 +81,14 @@ export const TECH_STACK = [
   {
     title: "Cloudflare",
     icon: Cloudflare,
+  },
+  {
+    title: "Claude Code",
+    icon: ClaudeCodeIcon,
+  },
+  {
+    title: "Cursor",
+    icon: CursorIcon,
   },
   {
     title: "Vercel",
