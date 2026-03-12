@@ -21,66 +21,65 @@ import VercelIcon from "@/components/ui/icons/vercel.astro";
 
 
 export const TECH_STACK = [
-  // Programming Languages
+  {
+    title: "JavaScript",
+    icon: JavaScript,
+  },
   {
     title: "TypeScript",
     icon: TypeScript,
   },
   {
-    title: "JavaScript",
-    icon: JavaScript,
-  },
-
-  // Frontend Technologies
-  {
     title: "Astro",
     icon: Astro,
-  },
-  {
-    title: "React",
-    icon: React,
   },
   {
     title: "Next.js",
     icon: NextJs,
   },
   {
+    title: "React",
+    icon: React,
+  },
+  {
     title: "Tailwind CSS",
     icon: TailwindCSS,
-  },
-
-  // Backend Technologies
-  {
-    title: "Hono",
-    icon: HonoIcon,
   },
   {
     title: "Better Auth",
     icon: BetterAuthIcon,
   },
   {
-    title: "Stripe",
-    icon: StripeIcon,
+    title: "Hono",
+    icon: HonoIcon,
+  },
+  {
+    title: "NestJS",
+    icon: NestJS,
   },
   {
     title: "Node.js",
     icon: NodeJs,
   },
   {
-    title: "NestJS",
-    icon: NestJS,
-  },
-
-  // Databases
-  {
     title: "PostgreSQL",
     icon: PostgreSQL,
   },
-
-  // DevOps & Development Tools
+  {
+    title: "AWS",
+    icon: AWS,
+  },
   {
     title: "Cloudflare",
     icon: Cloudflare,
+  },
+  {
+    title: "Vercel",
+    icon: VercelIcon,
+  },
+  {
+    title: "Git",
+    icon: Git,
   },
   {
     title: "Claude Code",
@@ -91,16 +90,8 @@ export const TECH_STACK = [
     icon: CursorIcon,
   },
   {
-    title: "Vercel",
-    icon: VercelIcon,
-  },
-  {
-    title: "AWS",
-    icon: AWS,
-  },
-  {
-    title: "Git",
-    icon: Git,
+    title: "Stripe",
+    icon: StripeIcon,
   },
 ];
 
