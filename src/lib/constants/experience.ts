@@ -9,7 +9,7 @@ export const EXPERIENCES: Experience[] = [
         year: "02.2025 - present",
         description: `
 - ♦ Assuming **full technical responsibility** as the sole developer of the platform, managing architecture, implementation, infrastructure, CI/CD processes, and production deployments.
-- ♦ Led end-to-end product development contributing to a **1248.6% increase in monthly recurring revenue (MRR)**.
+- ♦ Led end-to-end product development contributing to a **566.3% increase in monthly recurring revenue (MRR)**.
 - ♦ Developing and maintaining key features in a scalable production environment using **Next.js, NestJS, PostgreSQL, and AWS**.
 - ♦ Implementing complex payment integrations with **Stripe and Stripe Connect** to manage billing, subscriptions, and KYC compliance in a SaaS model.
 - ♦ Collaborating directly with the client to define the product roadmap and actively proposing UX improvements based on user feedback.
