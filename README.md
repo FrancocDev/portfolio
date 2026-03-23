@@ -35,6 +35,35 @@ Customization is simple and straightforward:
 - OG images for blogs and projects are stored in `public/og/`.
 - Theming follows **shadcn's** color palette and can be easily tweaked.
 
+## CV Sync Commands
+
+This portfolio includes a sync script where rxresu.me is the source of truth and local files are pulled from your resume.
+
+1. Copy `.env.example` into `.env` and set:
+	- `RXRESUME_RESUME_ID`
+	- `RXRESUME_API_KEY`
+	- `RXRESUME_BASE_URL` (optional)
+2. Run commands with `pnpm`:
+	- `pnpm sync:headline`: Pull profile headline from rxresu.me into `src/lib/constants/profile.ts`.
+	- `pnpm sync:experience`: Pull experience section from rxresu.me into `src/lib/constants/experience.ts`.
+	- `pnpm sync:tech-stack`: Pull categorized skills from rxresu.me into `src/lib/constants/tech-stack.ts`.
+	- `pnpm sync:projects`: Pull projects from rxresu.me into `src/data/projects/`.
+	- `pnpm sync:certifications`: Pull certifications from rxresu.me and generate one `.mdx` file per certificate in `src/data/certifications/`.
+	- `pnpm sync:all`: Pull headline, experience, tech stack, projects, and certifications.
+
+### Safe Sync Behavior
+
+- If a local file exists but the resume version changed, the script asks before overwriting.
+- If a local file does not exist in the resume, the script asks before deleting.
+- Use `-- --yes` to auto-confirm prompts when needed.
+
+### Tag and Score Rules
+
+- Project tags are auto-generated from project technologies and description keywords.
+- Certification tags are auto-generated from certificate title and issuer.
+- Certification `score` is `7` when the cert is displayed in rxresu.me and `3` when hidden.
+- Certification `relevance` is calculated using date recency plus score.
+
 ## Contribute & Support
 
 Love the project? Give it a ⭐ on GitHub! Contributions are always welcome—whether it's fixing a bug, adding a new feature, or even correcting a small typo.

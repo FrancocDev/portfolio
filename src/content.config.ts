@@ -22,6 +22,7 @@ const projects = defineCollection({
     z.object({
       name: z.string(),
       technologies: z.array(z.string()),
+      tags: z.array(z.string()).default([]),
       description: z.string(),
       image: z.string().optional(),
       sourceCode: z.string().optional(),
@@ -33,4 +34,20 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { blog, projects };
+const certifications = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/certifications" }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      issuer: z.string(),
+      issueDate: z.coerce.date(),
+      sourceUrl: z.string().optional(),
+      score: z.number(),
+      relevance: z.number(),
+      display: z.boolean().default(true),
+      tags: z.array(z.string()).default([]),
+      description: z.string().optional(),
+    }),
+});
+
+export const collections = { blog, projects, certifications };

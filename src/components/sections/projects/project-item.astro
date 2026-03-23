@@ -45,5 +45,13 @@ const { project } = Astro.props;
         </div>
       )
     }
+
+    {
+      project.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {project.data.tags.map((tag: string) => <Badge>{`#${tag}`}</Badge>)}
+        </div>
+      )
+    }
   </div>
 </a>

@@ -11,6 +11,10 @@ export const NAV_LINKS = [
     label: "Projects",
     href: "/projects",
   },
+  {
+    label: "Certifications",
+    href: "/certifications",
+  },
 ] as const;
 
 export const SOCIAL_LINKS = [

@@ -1,0 +1,44 @@
+---
+import { AwardIcon, ChevronRightIcon } from "lucide-react";
+import type { CollectionEntry } from "astro:content";
+import Badge from "@/components/ui/badge.astro";
+
+interface Props {
+  certification: CollectionEntry<"certifications">;
+}
+
+const { certification } = Astro.props;
+---
+
+<a
+  href={`/certifications/${certification.id}`}
+  class="flex cursor-pointer items-center not-last:border-b"
+>
+  <AwardIcon className="mx-4.5 size-5 shrink-0 text-muted-foreground" />
+
+  <div class="group flex w-full cursor-pointer flex-col gap-y-3 border-l p-4">
+    <div class="flex w-full items-center justify-between text-left select-none">
+      <h3 class="text-lg font-semibold underline-offset-6 group-hover:underline">
+        {certification.data.title}
+      </h3>
+
+      <ChevronRightIcon
+        className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1"
+      />
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground md:text-sm">
+      <span>{certification.data.issuer}</span>
+      <span>•</span>
+      <span>{certification.data.issueDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span>
+    </div>
+
+    {
+      certification.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {certification.data.tags.map((tag: string) => <Badge>{`#${tag}`}</Badge>)}
+        </div>
+      )
+    }
+  </div>
+</a>

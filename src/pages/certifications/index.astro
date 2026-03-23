@@ -1,0 +1,39 @@
+---
+import Pattern from "@/components/ui/pattern.astro";
+import PageLayout from "@/layouts/page-layout.astro";
+
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import { getCollection } from "astro:content";
+import CertificationItem from "@/components/sections/certifications/certification-item.astro";
+
+const certifications = await getCollection("certifications");
+
+const sortedCertifications = certifications.sort((a, b) => {
+  if (b.data.relevance !== a.data.relevance) {
+    return b.data.relevance - a.data.relevance;
+  }
+
+  if (b.data.score !== a.data.score) {
+    return b.data.score - a.data.score;
+  }
+
+  return b.data.issueDate.getTime() - a.data.issueDate.getTime();
+});
+---
+
+<PageLayout
+  description="Professional certifications ranked by relevance, score, and recency."
+  title="My Certifications"
+>
+  <Pattern />
+  <Box>
+    <BoxHeader>
+      <BoxTitle>Verified Learning</BoxTitle>
+    </BoxHeader>
+    {sortedCertifications.map(item => <CertificationItem certification={item} />)}
+  </Box>
+
+  <Pattern />
+</PageLayout>
