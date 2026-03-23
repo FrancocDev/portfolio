@@ -32,7 +32,11 @@ const sortedCertifications = certifications.sort((a, b) => {
     <BoxHeader>
       <BoxTitle>Verified Learning</BoxTitle>
     </BoxHeader>
-    {sortedCertifications.map(item => <CertificationItem certification={item} />)}
+    {
+      sortedCertifications.map(item => (
+        <CertificationItem certification={item} />
+      ))
+    }
   </Box>
 
   <Pattern />

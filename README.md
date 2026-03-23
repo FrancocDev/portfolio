@@ -40,16 +40,16 @@ Customization is simple and straightforward:
 This portfolio includes a sync script where rxresu.me is the source of truth and local files are pulled from your resume.
 
 1. Copy `.env.example` into `.env` and set:
-	- `RXRESUME_RESUME_ID`
-	- `RXRESUME_API_KEY`
-	- `RXRESUME_BASE_URL` (optional)
+   - `RXRESUME_RESUME_ID`
+   - `RXRESUME_API_KEY`
+   - `RXRESUME_BASE_URL` (optional)
 2. Run commands with `pnpm`:
-	- `pnpm sync:headline`: Pull profile headline from rxresu.me into `src/lib/constants/profile.ts`.
-	- `pnpm sync:experience`: Pull experience section from rxresu.me into `src/lib/constants/experience.ts`.
-	- `pnpm sync:tech-stack`: Pull categorized skills from rxresu.me into `src/lib/constants/tech-stack.ts`.
-	- `pnpm sync:projects`: Pull projects from rxresu.me into `src/data/projects/`.
-	- `pnpm sync:certifications`: Pull certifications from rxresu.me and generate one `.mdx` file per certificate in `src/data/certifications/`.
-	- `pnpm sync:all`: Pull headline, experience, tech stack, projects, and certifications.
+   - `pnpm sync:headline`: Pull profile headline from rxresu.me into `src/lib/constants/profile.ts`.
+   - `pnpm sync:experience`: Pull experience section from rxresu.me into `src/lib/constants/experience.ts`.
+   - `pnpm sync:tech-stack`: Pull categorized skills from rxresu.me into `src/lib/constants/tech-stack.ts`.
+   - `pnpm sync:projects`: Pull projects from rxresu.me into `src/data/projects/`.
+   - `pnpm sync:certifications`: Pull certifications from rxresu.me and generate one `.mdx` file per certificate in `src/data/certifications/`.
+   - `pnpm sync:all`: Pull headline, experience, tech stack, projects, and certifications.
 
 ### Safe Sync Behavior
 

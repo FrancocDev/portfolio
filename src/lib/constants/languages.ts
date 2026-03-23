@@ -1,15 +1,15 @@
 export type LanguageItem = {
-  name: string;
-  level: string;
+    name: string;
+    level: string;
 };
 
 export const LANGUAGES: LanguageItem[] = [
-  {
-    name: "Spanish",
-    level: "Native",
-  },
-  {
-    name: "English",
-    level: "C1",
-  },
+    {
+        name: "Spanish",
+        level: "Native",
+    },
+    {
+        name: "English",
+        level: "C1",
+    },
 ];
