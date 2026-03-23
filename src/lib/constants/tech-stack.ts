@@ -3,7 +3,6 @@ import {
   Astro,
   CSS3,
   Cloudflare,
-  DeveloperIcons,
   ExpressJsDark,
   Git,
   GitHubDark,
