@@ -377,14 +377,19 @@ function buildTechStackFileContent(resume) {
         Cursor: "CursorIcon",
     };
 
-    const devIconImports = new Set(["DeveloperIcons"]);
+    const devIconImports = new Set();
     const customImports = new Set();
     const entries = [];
+    const unknownTechs = new Set();
 
     for (const category of CATEGORY_ORDER) {
         const techs = uniqueSorted(byCategory[category]);
         for (const tech of techs) {
-            const icon = iconMap[tech] ?? "DeveloperIcons";
+            const icon = iconMap[tech];
+            if (!icon) {
+                unknownTechs.add(tech);
+                continue;
+            }
             if (["BetterAuthIcon", "ClaudeCodeIcon", "CursorIcon", "HonoIcon", "StripeIcon", "VercelIcon"].includes(icon)) {
                 customImports.add(icon);
             } else {
@@ -395,7 +400,10 @@ function buildTechStackFileContent(resume) {
         }
     }
 
-    const devImportBlock = `import {\n${[...devIconImports].sort().map(name => `  ${name},`).join("\n")}\n} from "developer-icons";`;
+    const devImportNames = [...devIconImports].sort();
+    const devImportBlock = devImportNames.length > 0
+        ? `import {\n${devImportNames.map(name => `  ${name},`).join("\n")}\n} from "developer-icons";`
+        : "";
 
     const customImportMap = {
         BetterAuthIcon: "@/components/ui/icons/better-auth.astro",
@@ -411,7 +419,11 @@ function buildTechStackFileContent(resume) {
         .map(name => `import ${name} from "${customImportMap[name]}";`)
         .join("\n");
 
-    return `${devImportBlock}\nimport type { ComponentType } from "react";\n${customImportLines ? `${customImportLines}\n` : ""}\nexport type TechCategory = "Languages" | "Frontend" | "Backend" | "Databases" | "Cloud & Hosting" | "Auth & Services" | "Developer Tools";\n\nexport interface Tech {\n  title: string;\n  icon: ComponentType | object;\n  category: TechCategory;\n}\n\nexport const TECH_STACK: Tech[] = [\n${entries.join("\n")}\n];\n`;
+    if (unknownTechs.size > 0) {
+        console.log(`[pull-tech-stack] Skipping ${unknownTechs.size} unmapped technologie(s): ${[...unknownTechs].sort().join(", ")}`);
+    }
+
+    return `${devImportBlock ? `${devImportBlock}\n` : ""}import type { ComponentType } from "react";\n${customImportLines ? `${customImportLines}\n` : ""}\nexport type TechCategory = "Languages" | "Frontend" | "Backend" | "Databases" | "Cloud & Hosting" | "Auth & Services" | "Developer Tools";\n\nexport interface Tech {\n  title: string;\n  icon: ComponentType | object;\n  category: TechCategory;\n}\n\nexport const TECH_STACK: Tech[] = [\n${entries.join("\n")}\n];\n`;
 }
 
 async function syncTextFileWithPrompt({ label, filePath, nextContent }) {
