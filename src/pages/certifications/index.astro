@@ -10,13 +10,31 @@ import CertificationItem from "@/components/sections/certifications/certificatio
 
 const certifications = await getCollection("certifications");
 
+function monthsOld(date: Date) {
+  const now = new Date();
+  return (
+    (now.getFullYear() - date.getFullYear()) * 12 +
+    (now.getMonth() - date.getMonth())
+  );
+}
+
+function computeDynamicRelevance(issueDate: Date, score: number) {
+  const recency = Math.max(0, 12 - Math.floor(monthsOld(issueDate) / 6));
+  return score + recency;
+}
+
 const sortedCertifications = certifications.sort((a, b) => {
-  if (b.data.relevance !== a.data.relevance) {
-    return b.data.relevance - a.data.relevance;
+  const aScore = a.data.score;
+  const bScore = b.data.score;
+  const aRelevance = computeDynamicRelevance(a.data.issueDate, aScore);
+  const bRelevance = computeDynamicRelevance(b.data.issueDate, bScore);
+
+  if (bRelevance !== aRelevance) {
+    return bRelevance - aRelevance;
   }
 
-  if (b.data.score !== a.data.score) {
-    return b.data.score - a.data.score;
+  if (bScore !== aScore) {
+    return bScore - aScore;
   }
 
   return b.data.issueDate.getTime() - a.data.issueDate.getTime();

@@ -682,18 +682,32 @@ function toISODateOnly(date) {
     return date.toISOString().slice(0, 10);
 }
 
-function monthsOld(date) {
-    const now = new Date();
-    return (now.getFullYear() - date.getFullYear()) * 12 + (now.getMonth() - date.getMonth());
+function defaultCertificationScore(display) {
+    return display ? 7 : 3;
 }
 
-function computeCertificationScore(item) {
-    return item.hidden ? 3 : 7;
-}
+async function readExistingCertificationScore(filePath) {
+    try {
+        const raw = await fs.readFile(filePath, "utf8");
+        const parsed = matter(raw);
+        const score = parsed?.data?.score;
 
-function computeCertificationRelevance(date, score) {
-    const recency = Math.max(0, 12 - Math.floor(monthsOld(date) / 6));
-    return score + recency;
+        if (typeof score === "number" && Number.isFinite(score)) {
+            return score;
+        }
+
+        if (typeof score === "string") {
+            const numeric = Number(score);
+            if (Number.isFinite(numeric)) return numeric;
+        }
+
+        return null;
+    } catch (error) {
+        if (!(error instanceof Error) || !String(error.message).includes("ENOENT")) {
+            throw error;
+        }
+        return null;
+    }
 }
 
 function slugifyFileName(value) {
@@ -748,13 +762,13 @@ async function pullCertificationsFromResume() {
 
     for (const cert of certifications) {
         const issueDate = parseHumanDate(cert.date) ?? new Date("2000-01-01T00:00:00.000Z");
-        const score = computeCertificationScore(cert);
-        const relevance = computeCertificationRelevance(issueDate, score);
         const display = !cert.hidden;
         const tags = inferCertificationTags(cert);
 
         const fileName = `${slugifyFileName(`${cert.title}-${cert.issuer}`)}.mdx`;
         const outputPath = path.join(CERTIFICATIONS_DIR, fileName);
+        const existingScore = await readExistingCertificationScore(outputPath);
+        const score = existingScore ?? defaultCertificationScore(display);
 
         const fm = {
             title: cert.title || "Untitled Certification",
@@ -762,7 +776,6 @@ async function pullCertificationsFromResume() {
             issueDate: toISODateOnly(issueDate),
             sourceUrl: cert.website?.url || "",
             score,
-            relevance,
             display,
             tags,
             description: cert.description || "",

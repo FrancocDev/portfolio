@@ -43,7 +43,6 @@ const certifications = defineCollection({
       issueDate: z.coerce.date(),
       sourceUrl: z.string().optional(),
       score: z.number(),
-      relevance: z.number(),
       display: z.boolean().default(true),
       tags: z.array(z.string()).default([]),
       description: z.string().optional(),
