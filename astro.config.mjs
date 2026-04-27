@@ -10,7 +10,6 @@ import mdx from "@astrojs/mdx";
 // https://astro.build/config
 export default defineConfig({
   site: 'https://francoc.dev',
-  output: 'hybrid',
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

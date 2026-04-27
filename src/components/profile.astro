@@ -9,6 +9,9 @@ import { Briefcase, FileText, Mail } from "lucide-react";
 import VerifiedIcon from "@/components/ui/icons/verified.astro";
 import GithubIcon from "@/components/ui/icons/github.astro";
 import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
+
+const rxResumeBaseUrl = import.meta.env.RXRESUME_BASE_URL ?? "https://rxresu.me";
+const rxResumeId = import.meta.env.RXRESUME_RESUME_ID ?? "";
 ---
 
 <div class="screen-line-after relative flex items-center p-4 md:border-x">
@@ -126,7 +129,7 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
   </BoxContent>
 </Box>
 
-<script>
+<script define:vars={{ rxResumeBaseUrl, rxResumeId }}>
   document.addEventListener("astro:page-load", () => {
     const btn = document.getElementById("download-resume-btn");
     if (!btn) return;
@@ -136,7 +139,8 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
       btn.setAttribute("disabled", "true");
 
       try {
-        const res = await fetch("/api/resume/download");
+        const endpoint = `${rxResumeBaseUrl}/api/openapi/resumes/${rxResumeId}/pdf`;
+        const res = await fetch(endpoint);
         const data = await res.json();
 
         if (!res.ok || !data.url) throw new Error(data.error ?? "Unknown error");
