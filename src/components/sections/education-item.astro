@@ -1,5 +1,5 @@
 ---
-import { BookOpen } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import type { Education } from "@/lib/types";
 import Badge from "@/components/ui/badge.astro";
 import { markdownToHtml } from "@/lib/markdown";
@@ -62,7 +62,80 @@ const { education } = Astro.props;
             )
           }
         </div>
+
+        <button
+          class="toggle-btn mt-2 ml-7 flex cursor-pointer items-center gap-1 rounded-md border px-4 py-2 text-xs font-medium text-primary hover:underline focus:outline-none"
+        >
+          <span class="toggle-text">Show more</span>
+          <ChevronDown className="toggle-icon-down size-4" />
+          <ChevronUp className="toggle-icon-up hidden size-4" />
+        </button>
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  .description-content.expanded {
+    max-height: 1000px;
+  }
+
+  .description-container .toggle-icon-up.visible {
+    display: block;
+  }
+
+  .description-container .toggle-icon-down.hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const toggleButtons = document.querySelectorAll(".toggle-btn");
+
+    toggleButtons.forEach((button, index) => {
+      const container = button.closest(".description-container");
+      if (!container) return;
+
+      const content = container.querySelector(".description-content");
+      const toggleText = button.querySelector(".toggle-text");
+      const iconDown = button.querySelector(".toggle-icon-down");
+      const iconUp = button.querySelector(".toggle-icon-up");
+
+      // Auto-expand first one
+      if (index === 0 && content && !content.classList.contains("expanded")) {
+        content.classList.add("expanded");
+        if (toggleText) toggleText.textContent = "Show less";
+        if (iconDown) iconDown.classList.add("hidden");
+        if (iconUp) {
+          iconUp.classList.remove("hidden");
+          iconUp.classList.add("visible");
+        }
+      }
+
+      button.addEventListener("click", () => {
+        if (content) {
+          const isExpanded = content.classList.contains("expanded");
+
+          if (isExpanded) {
+            content.classList.remove("expanded");
+            if (toggleText) toggleText.textContent = "Show more";
+            if (iconDown) iconDown.classList.remove("hidden");
+            if (iconUp) {
+              iconUp.classList.add("hidden");
+              iconUp.classList.remove("visible");
+            }
+          } else {
+            content.classList.add("expanded");
+            if (toggleText) toggleText.textContent = "Show less";
+            if (iconDown) iconDown.classList.add("hidden");
+            if (iconUp) {
+              iconUp.classList.remove("hidden");
+              iconUp.classList.add("visible");
+            }
+          }
+        }
+      });
+    });
+  });
+</script>
