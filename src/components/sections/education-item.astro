@@ -53,14 +53,13 @@ const { education } = Astro.props;
           />
 
           {
-            Array.isArray(education.skills) &&
-              education.skills.length > 0 && (
-                <div class="mt-2 ml-7 flex max-w-full flex-wrap items-center justify-start gap-1.5 py-2">
-                  {education.skills.map(skill => {
-                    return <Badge>{skill}</Badge>;
-                  })}
-                </div>
-              )
+            Array.isArray(education.skills) && education.skills.length > 0 && (
+              <div class="mt-2 ml-7 flex max-w-full flex-wrap items-center justify-start gap-1.5 py-2">
+                {education.skills.map(skill => {
+                  return <Badge>{skill}</Badge>;
+                })}
+              </div>
+            )
           }
         </div>
       </div>

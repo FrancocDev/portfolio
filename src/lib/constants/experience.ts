@@ -6,7 +6,7 @@ export const EXPERIENCES: Experience[] = [
     positions: [
       {
         title: "Full-Stack Developer",
-        year: "February 2025 - Present",
+        year: "02.2025 - Present",
         description: `
 - ♦ Led end-to-end development of a B2B platform, driving a 566.3% MRR increase through full ownership of architecture and infrastructure.
 - ♦ Developed scalable features using Next.js, NestJS, and AWS, including complex Stripe Connect and QuickBooks integrations.
@@ -24,7 +24,7 @@ export const EXPERIENCES: Experience[] = [
       },
       {
         title: "Full-Stack Developer (Internship)",
-        year: "August 2024 - February 2025",
+        year: "08.2024 - 02.2025",
         description: `
 - ♦ Built a custom multi-domain architecture using Next.js and GCP, allowing independent portals on shared infrastructure.
 - ♦ Automated CI/CD pipelines for containerized deployments.
@@ -46,7 +46,7 @@ export const EXPERIENCES: Experience[] = [
     positions: [
       {
         title: "Full-Stack Developer",
-        year: "Feb 2022 – Jul 2024",
+        year: "02.2022 – 07.2024",
         description: `
 - ♦ Developed and maintained internal enterprise applications utilizing PHP, HTML5, CSS3, and JavaScript.
 - ♦ Engineered durable and reliable business tools that successfully streamlined internal operations and remain in active production today.
