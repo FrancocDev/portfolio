@@ -17,6 +17,7 @@ import { SITE } from "@/lib/config";
 
 import "@/styles/global.css";
 import BackToTop from "@/components/back-to-top.astro";
+import Toast from "@/components/ui/toast.astro";
 
 export interface Props {
   title?: string;
@@ -129,6 +130,7 @@ const structuredData = {
   <body class="relative min-h-screen overflow-x-hidden">
     <slot />
     <BackToTop />
+    <Toast />
     <Analytics />
   </body>
   <script>

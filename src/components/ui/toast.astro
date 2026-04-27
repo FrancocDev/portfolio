@@ -1,0 +1,62 @@
+---
+// Toast component — rendered once in layout, controlled via window.__toast()
+---
+
+<div
+  id="toast-container"
+  aria-live="polite"
+  class="pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col gap-2"
+>
+</div>
+
+<script>
+  type ToastType = "success" | "error" | "info";
+
+  function showToast(message: string, type: ToastType = "info", duration = 4000) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+
+    const colors: Record<ToastType, string> = {
+      success: "border-green-500/40 bg-green-500/10 text-green-400",
+      error:   "border-red-500/40 bg-red-500/10 text-red-400",
+      info:    "border-border bg-background text-foreground",
+    };
+
+    const icons: Record<ToastType, string> = {
+      success: "✓",
+      error:   "✕",
+      info:    "ℹ",
+    };
+
+    const toast = document.createElement("div");
+    toast.className = [
+      "pointer-events-auto flex items-center gap-3 rounded-lg border px-4 py-3",
+      "text-sm font-medium shadow-lg backdrop-blur-sm",
+      "translate-y-2 opacity-0 transition-all duration-300",
+      colors[type],
+    ].join(" ");
+
+    toast.innerHTML = `
+      <span class="shrink-0 font-bold">${icons[type]}</span>
+      <span>${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    // Animate in
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+    });
+
+    // Auto-dismiss
+    setTimeout(() => {
+      toast.classList.add("translate-y-2", "opacity-0");
+      toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+    }, duration);
+  }
+
+  // Expose globally so any script can call it
+  window.__toast = showToast;
+</script>
