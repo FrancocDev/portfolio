@@ -131,4 +131,47 @@ const structuredData = {
     <BackToTop />
     <Analytics />
   </body>
+  <script>
+    function initToggleButtons() {
+      const toggleButtons = document.querySelectorAll<HTMLElement>(
+        ".toggle-btn:not([data-initialized])"
+      );
+
+      toggleButtons.forEach(button => {
+        button.setAttribute("data-initialized", "true");
+
+        const container = button.closest(".description-container");
+        if (!container) return;
+
+        const content = container.querySelector<HTMLElement>(".description-content");
+        const toggleText = button.querySelector<HTMLElement>(".toggle-text");
+        const iconDown = button.querySelector<HTMLElement>(".toggle-icon-down");
+        const iconUp = button.querySelector<HTMLElement>(".toggle-icon-up");
+
+        button.addEventListener("click", () => {
+          if (!content) return;
+
+          content.classList.toggle("expanded");
+
+          if (content.classList.contains("expanded")) {
+            if (toggleText) toggleText.textContent = "Show less";
+            if (iconDown) iconDown.classList.add("hidden");
+            if (iconUp) {
+              iconUp.classList.remove("hidden");
+              iconUp.classList.add("visible");
+            }
+          } else {
+            if (toggleText) toggleText.textContent = "Show more";
+            if (iconDown) iconDown.classList.remove("hidden");
+            if (iconUp) {
+              iconUp.classList.add("hidden");
+              iconUp.classList.remove("visible");
+            }
+          }
+        });
+      });
+    }
+
+    document.addEventListener("astro:page-load", initToggleButtons);
+  </script>
 </html>

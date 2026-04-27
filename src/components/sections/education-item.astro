@@ -89,45 +89,4 @@ const { education } = Astro.props;
   }
 </style>
 
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const toggleButtons = document.querySelectorAll(".toggle-btn");
 
-    toggleButtons.forEach((button, index) => {
-      const container = button.closest(".description-container");
-      if (!container) return;
-
-      const content = container.querySelector(".description-content");
-      const toggleText = button.querySelector(".toggle-text");
-      const iconDown = button.querySelector(".toggle-icon-down");
-      const iconUp = button.querySelector(".toggle-icon-up");
-
-      if (index === 0) {
-        if (content) content.classList.add("expanded");
-        if (toggleText) toggleText.textContent = "Show less";
-        if (iconDown) iconDown.classList.add("hidden");
-        if (iconUp) iconUp.classList.remove("hidden");
-
-        iconUp?.classList.add("visible");
-      }
-
-      button.addEventListener("click", () => {
-        if (content) {
-          content.classList.toggle("expanded");
-
-          if (content.classList.contains("expanded")) {
-            if (toggleText) toggleText.textContent = "Show less";
-            if (iconDown) iconDown.classList.add("hidden");
-            if (iconUp) iconUp.classList.remove("hidden");
-            iconUp?.classList.add("visible");
-          } else {
-            if (toggleText) toggleText.textContent = "Show more";
-            if (iconDown) iconDown.classList.remove("hidden");
-            if (iconUp) iconUp.classList.add("hidden");
-            iconUp?.classList.remove("visible");
-          }
-        }
-      });
-    });
-  });
-</script>
