@@ -14,7 +14,9 @@ const PROJECTS_DIR = path.join(ROOT, "src", "data", "projects");
 const CERTIFICATIONS_DIR = path.join(ROOT, "src", "data", "certifications");
 const PROFILE_FILE = path.join(ROOT, "src", "lib", "constants", "profile.ts");
 const EXPERIENCE_FILE = path.join(ROOT, "src", "lib", "constants", "experience.ts");
+const EDUCATION_FILE = path.join(ROOT, "src", "lib", "constants", "education.ts");
 const TECH_STACK_FILE = path.join(ROOT, "src", "lib", "constants", "tech-stack.ts");
+const SNAPSHOT_FILE = path.join(ROOT, ".cache", "rxresume-last.json");
 
 const CATEGORY_ORDER = [
     "Languages",
@@ -30,6 +32,8 @@ const args = process.argv.slice(2);
 const command = args[0];
 const dryRun = args.includes("--dry-run");
 const force = args.includes("--yes") || args.includes("--force");
+const FETCH_TIMEOUT_MS = Number(process.env.RXRESUME_FETCH_TIMEOUT_MS ?? 15000);
+const FETCH_MAX_RETRIES = Number(process.env.RXRESUME_FETCH_RETRIES ?? 3);
 
 let prompt;
 
@@ -102,6 +106,8 @@ Required environment variables:
 
 Optional:
   RXRESUME_BASE_URL (default: https://rxresu.me)
+  RXRESUME_SNAPSHOT_FILE (default: .cache/rxresume-last.json)
+  RXRESUME_ALLOW_STALE_SNAPSHOT=true|false (default: true)
   --yes / --force (auto-confirm overwrite/delete prompts)
 `;
 
@@ -172,6 +178,46 @@ function htmlToText(value) {
     return normalizeWhitespace(String(value ?? "").replace(/<[^>]*>/g, " "));
 }
 
+function extractHtmlListItems(value) {
+    const html = String(value ?? "");
+    const matches = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
+    return matches
+        .map(match => htmlToText(match[1]))
+        .filter(Boolean);
+}
+
+function extractSkillsFromText(value) {
+    const content = htmlToText(value).toLowerCase();
+    if (!content) return [];
+
+    const skillMatchers = [
+        [/\bnext\.?js\b/i, "Next.js"],
+        [/\bnest\.?js\b/i, "NestJS"],
+        [/\breact\b/i, "React"],
+        [/\btypescript\b/i, "TypeScript"],
+        [/\bjavascript\b/i, "JavaScript"],
+        [/\bpostgres(?:ql)?\b/i, "PostgreSQL"],
+        [/\baws\b/i, "AWS"],
+        [/\bgcp\b/i, "GCP"],
+        [/\bstripe\s+connect\b/i, "Stripe Connect"],
+        [/\bstripe\b/i, "Stripe"],
+        [/\bquickbooks\b/i, "QuickBooks API"],
+        [/\bphp\b/i, "PHP"],
+        [/\bhtml5\b/i, "HTML5"],
+        [/\bcss3\b/i, "CSS3"],
+        [/\bci\/?cd\b/i, "CI/CD"],
+    ];
+
+    const found = [];
+    for (const [pattern, skill] of skillMatchers) {
+        if (pattern.test(content)) {
+            found.push(skill);
+        }
+    }
+
+    return uniqueSorted(found);
+}
+
 function escapeSingleQuoted(value) {
     return String(value ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
@@ -227,6 +273,10 @@ function normalizeTechName(value) {
 }
 
 function formatResumePeriod(item) {
+    if (item?.period && normalizeWhitespace(item.period)) {
+        return normalizeWhitespace(item.period);
+    }
+
     if (item?.date && normalizeWhitespace(item.date)) {
         return normalizeWhitespace(item.date);
     }
@@ -241,7 +291,13 @@ function formatResumePeriod(item) {
 }
 
 function buildExperienceDescription(item) {
-    const summary = htmlToText(item?.summary || item?.description || "");
+    const descriptionHtml = item?.description || item?.summary || "";
+    const listItems = extractHtmlListItems(descriptionHtml);
+    if (listItems.length > 0) {
+        return listItems.map(line => `- ♦ ${line}`).join("\n");
+    }
+
+    const summary = htmlToText(descriptionHtml);
     const highlights = Array.isArray(item?.highlights)
         ? item.highlights.map(line => normalizeWhitespace(htmlToText(line))).filter(Boolean)
         : [];
@@ -285,19 +341,57 @@ function buildExperienceFileContent(resume) {
 
     const grouped = new Map();
     for (const item of items) {
+        if (item?.hidden) {
+            continue;
+        }
+
+        // Skip education items - they are handled separately
         const company = normalizeWhitespace(item?.company || "Unknown");
+        if (company === "Education") {
+            continue;
+        }
+
+        if (!grouped.has(company)) grouped.set(company, []);
+
+        const baseSkills = uniqueSorted((Array.isArray(item?.keywords) ? item.keywords : []).map(normalizeTechName).filter(Boolean));
+        const roles = Array.isArray(item?.roles) ? item.roles : [];
+
+        if (roles.length > 0) {
+            for (const role of roles) {
+                const next = {
+                    title: normalizeWhitespace(role?.position || role?.title || item?.position || item?.title || "Role"),
+                    year: formatResumePeriod(role) || formatResumePeriod(item),
+                    description: buildExperienceDescription(role),
+                    skills: uniqueSorted([
+                        ...baseSkills,
+                        ...extractSkillsFromText(item?.description),
+                        ...extractSkillsFromText(role?.description),
+                    ]),
+                };
+
+                if (!isMeaningfulExperiencePosition(next)) {
+                    continue;
+                }
+
+                grouped.get(company).push(next);
+            }
+            continue;
+        }
+
         const next = {
             title: normalizeWhitespace(item?.position || item?.title || "Role"),
             year: formatResumePeriod(item),
             description: buildExperienceDescription(item),
-            skills: uniqueSorted((Array.isArray(item?.keywords) ? item.keywords : []).map(normalizeTechName).filter(Boolean)),
+            skills: uniqueSorted([
+                ...baseSkills,
+                ...extractSkillsFromText(item?.description),
+            ]),
         };
 
         if (!isMeaningfulExperiencePosition(next)) {
             continue;
         }
 
-        if (!grouped.has(company)) grouped.set(company, []);
         grouped.get(company).push(next);
     }
 
@@ -319,6 +413,64 @@ function buildExperienceFileContent(resume) {
     }
 
     return `import type { Experience } from "../types";\n\nexport const EXPERIENCES: Experience[] = [\n${blocks.join("\n\n")}\n];\n`;
+}
+
+function buildEducationFileContent(resume) {
+    const items = resume?.data?.sections?.experience?.items ?? [];
+    if (!Array.isArray(items)) {
+        throw new Error("Experience section is not an array.");
+    }
+
+    // Filter for education items only
+    const educationItems = items.filter(item => !item?.hidden && (item?.company || "Unknown").trim() === "Education");
+
+    if (educationItems.length === 0) {
+        throw new Error(
+            "No education entries found in resume. Skipping local education update to avoid data loss."
+        );
+    }
+
+    const entries = [];
+    for (const item of educationItems) {
+        const baseSkills = uniqueSorted((Array.isArray(item?.keywords) ? item.keywords : []).map(normalizeTechName).filter(Boolean));
+        const roles = Array.isArray(item?.roles) ? item.roles : [];
+
+        if (roles.length > 0) {
+            for (const role of roles) {
+                const entry = {
+                    title: normalizeWhitespace(role?.position || role?.title || item?.position || item?.title || "Program"),
+                    institution: normalizeWhitespace(item?.location || "Unknown Institution"),
+                    year: formatResumePeriod(role) || formatResumePeriod(item),
+                    description: buildExperienceDescription(role),
+                    skills: uniqueSorted([
+                        ...baseSkills,
+                        ...extractSkillsFromText(item?.description),
+                        ...extractSkillsFromText(role?.description),
+                    ]),
+                };
+                entries.push(entry);
+            }
+        } else {
+            const entry = {
+                title: normalizeWhitespace(item?.position || item?.title || "Program"),
+                institution: normalizeWhitespace(item?.location || "Unknown Institution"),
+                year: formatResumePeriod(item),
+                description: buildExperienceDescription(item),
+                skills: uniqueSorted([
+                    ...baseSkills,
+                    ...extractSkillsFromText(item?.description),
+                ]),
+            };
+            entries.push(entry);
+        }
+    }
+
+    const educationEntries = entries.map(entry => {
+        const skillsBlock = entry.skills.map(skill => `      "${escapeSingleQuoted(skill)}",`).join("\n");
+        return `  {\n    title: "${escapeSingleQuoted(entry.title)}",\n    institution: "${escapeSingleQuoted(entry.institution)}",\n    year: "${escapeSingleQuoted(entry.year)}",\n    description: \`\n${entry.description}\n    \`,\n    skills: [\n${skillsBlock}\n    ],\n  },`;
+    }).join("\n");
+
+    return `import type { Education } from "../types";\n\nexport const EDUCATION: Education[] = [\n${educationEntries}\n];\n`;
 }
 
 function buildTechStackFileContent(resume) {
@@ -593,6 +745,12 @@ function ensureApiConfig() {
     }
 }
 
+function wait(ms) {
+    return new Promise(resolve => {
+        setTimeout(resolve, ms);
+    });
+}
+
 function normalizeTag(value) {
     return value
         .toLowerCase()
@@ -733,18 +891,79 @@ function slugifyFileName(value) {
 async function fetchResume() {
     ensureApiConfig();
 
-    const response = await fetch(`${BASE_URL}/api/openapi/resumes/${RESUME_ID}`, {
-        method: "GET",
-        headers: {
-            "x-api-key": API_KEY,
-        },
-    });
+    const base = String(BASE_URL).replace(/\/+$/, "");
+    const url = `${base}/api/openapi/resumes/${RESUME_ID}`;
+    const snapshotPath = process.env.RXRESUME_SNAPSHOT_FILE
+        ? path.resolve(ROOT, process.env.RXRESUME_SNAPSHOT_FILE)
+        : SNAPSHOT_FILE;
+    const allowStaleSnapshot = (process.env.RXRESUME_ALLOW_STALE_SNAPSHOT ?? "true").toLowerCase() !== "false";
+    let lastError = null;
 
-    if (!response.ok) {
-        throw new Error(`Failed to fetch resume (${response.status}): ${await response.text()}`);
+    for (let attempt = 1; attempt <= FETCH_MAX_RETRIES; attempt += 1) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+        try {
+            const response = await fetch(url, {
+                method: "GET",
+                headers: {
+                    "x-api-key": API_KEY,
+                },
+                signal: controller.signal,
+            });
+
+            const body = await response.text();
+
+            if (response.ok) {
+                const parsed = JSON.parse(body);
+                await fs.mkdir(path.dirname(snapshotPath), { recursive: true });
+                await fs.writeFile(snapshotPath, JSON.stringify(parsed, null, 2), "utf8");
+                return parsed;
+            }
+
+            const isRetryable = response.status >= 500 || response.status === 429;
+            lastError = new Error(`HTTP ${response.status}: ${body}`);
+
+            if (!isRetryable || attempt === FETCH_MAX_RETRIES) {
+                break;
+            }
+
+            console.warn(`[rxresume] Attempt ${attempt}/${FETCH_MAX_RETRIES} failed with ${response.status}; retrying...`);
+            await wait(Math.min(1000 * attempt, 3000));
+        } catch (error) {
+            lastError = error;
+            if (attempt === FETCH_MAX_RETRIES) {
+                break;
+            }
+            console.warn(`[rxresume] Attempt ${attempt}/${FETCH_MAX_RETRIES} failed (${error instanceof Error ? error.message : String(error)}); retrying...`);
+            await wait(Math.min(1000 * attempt, 3000));
+        } finally {
+            clearTimeout(timeout);
+        }
     }
 
-    return response.json();
+    if (allowStaleSnapshot) {
+        try {
+            const snapshotRaw = await fs.readFile(snapshotPath, "utf8");
+            const snapshot = JSON.parse(snapshotRaw);
+            console.warn(`[rxresume] Using stale snapshot at ${path.relative(ROOT, snapshotPath)} because live fetch failed.`);
+            return snapshot;
+        } catch {
+            // No snapshot available; fall through to hard error.
+        }
+    }
+
+    const details = lastError instanceof Error ? lastError.message : String(lastError);
+    throw new Error(
+        [
+            `Failed to fetch resume after ${FETCH_MAX_RETRIES} attempt(s).`,
+            `Endpoint: ${url}`,
+            `Details: ${details}`,
+            "If this is a temporary RxResume outage (HTTP 500), retry in a few minutes.",
+            `No usable snapshot found at ${path.relative(ROOT, snapshotPath)}.`,
+            "You can also verify credentials and endpoint with: pnpm sync:headline -- --dry-run",
+        ].join("\n")
+    );
 }
 
 function certificationMarkdownBody(item) {
@@ -889,6 +1108,28 @@ async function pullExperienceFromResume() {
     });
 }
 
+async function pullEducationFromResume() {
+    const resume = await fetchResume();
+    let nextContent;
+
+    try {
+        nextContent = buildEducationFileContent(resume);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (message.includes("Skipping local education update to avoid data loss.")) {
+            console.log(`[pull-education] ${message}`);
+            return;
+        }
+        throw error;
+    }
+
+    await syncTextFileWithPrompt({
+        label: "pull-education",
+        filePath: EDUCATION_FILE,
+        nextContent,
+    });
+}
+
 async function pullTechStackFromResume() {
     const resume = await fetchResume();
     const nextContent = buildTechStackFileContent(resume);
@@ -919,12 +1160,16 @@ async function main() {
         case "pull-experience":
             await pullExperienceFromResume();
             break;
+        case "pull-education":
+            await pullEducationFromResume();
+            break;
         case "pull-tech-stack":
             await pullTechStackFromResume();
             break;
         case "all":
             await pullHeadlineFromResume();
             await pullExperienceFromResume();
+            await pullEducationFromResume();
             await pullTechStackFromResume();
             await pullProjectsFromResume();
             await pullCertificationsFromResume();

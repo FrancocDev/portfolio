@@ -9,6 +9,7 @@
     "astro": "astro",
     "sync:headline": "node scripts/rxresume-sync.mjs pull-headline",
     "sync:experience": "node scripts/rxresume-sync.mjs pull-experience",
+    "sync:experince": "node scripts/rxresume-sync.mjs pull-experience",
     "sync:tech-stack": "node scripts/rxresume-sync.mjs pull-tech-stack",
     "sync:certifications": "node scripts/rxresume-sync.mjs pull-certifications",
     "sync:projects": "node scripts/rxresume-sync.mjs pull-projects",

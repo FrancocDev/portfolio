@@ -1,0 +1,69 @@
+---
+import { BookOpen } from "lucide-react";
+import type { Education } from "@/lib/types";
+import Badge from "@/components/ui/badge.astro";
+import { markdownToHtml } from "@/lib/markdown";
+
+interface Props {
+  education: Education;
+}
+
+const { education } = Astro.props;
+---
+
+<div class="space-y-4 p-4 not-last:border-b">
+  <div class="flex items-center space-x-4 px-2">
+    <span class="size-2 rounded-full bg-foreground/60"></span>
+
+    <div class="flex-1">
+      <h3 class="text-xl font-black">
+        {education.title}
+      </h3>
+      <p class="text-sm text-foreground/70">
+        {education.institution}
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="relative space-y-4 pl-1 before:absolute before:left-3 before:h-full before:w-px before:bg-border"
+  >
+    <div>
+      <div class="block w-full text-left">
+        <div class="relative z-1 mb-1 flex items-center space-x-3">
+          <BookOpen className="size-4 bg-background" />
+          <span
+            class="flex items-center gap-2 font-mono text-sm text-foreground"
+          >
+            {education.year}
+          </span>
+        </div>
+      </div>
+
+      <div class="description-container my-4 overflow-hidden">
+        <div
+          class="description-content max-h-0 overflow-hidden transition-all duration-300"
+        >
+          <div
+            class=""
+            set:html={markdownToHtml(
+              education.description,
+              "ml-7 text-sm leading-7"
+            )}
+          />
+
+          {
+            Array.isArray(education.skills) &&
+              education.skills.length > 0 && (
+                <div class="mt-2 ml-7 flex max-w-full flex-wrap items-center justify-start gap-1.5 py-2">
+                  {education.skills.map(skill => {
+                    return <Badge>{skill}</Badge>;
+                  })}
+                </div>
+              )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

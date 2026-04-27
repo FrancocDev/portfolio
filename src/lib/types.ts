@@ -9,3 +9,7 @@ export type Experience = {
     company: string;
     positions: ExperiencePosition[];
 };
+
+export type Education = ExperiencePosition & {
+    institution: string;
+};
