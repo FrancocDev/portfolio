@@ -19,6 +19,7 @@
     "@astrojs/mdx": "^4.2.1",
     "@astrojs/react": "^4.2.1",
     "@astrojs/sitemap": "^3.7.1",
+    "@astrojs/vercel": "^8.2.11",
     "@fontsource/geist-sans": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/roboto-condensed": "^5.2.5",
