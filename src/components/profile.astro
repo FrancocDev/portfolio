@@ -71,14 +71,21 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
     </span>
     <span class="flex items-center justify-start gap-2">
       <FileText className="size-4" />
-      Take a look at my
+      <span>My resume —</span>
       <a
         href={PROFILE_INFO.resumeUrl}
         target="_blank"
         class="underline underline-offset-4"
       >
-        Resume
+        View
       </a>
+      <span class="text-muted-foreground">/</span>
+      <button
+        id="download-resume-btn"
+        class="cursor-pointer underline underline-offset-4 disabled:opacity-50"
+      >
+        Download
+      </button>
     </span>
 
     <span class="flex items-center justify-start gap-2">
@@ -118,3 +125,36 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
     </span>
   </BoxContent>
 </Box>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const btn = document.getElementById("download-resume-btn");
+    if (!btn) return;
+
+    btn.addEventListener("click", async () => {
+      btn.textContent = "Generating…";
+      btn.setAttribute("disabled", "true");
+
+      try {
+        const res = await fetch("/api/resume/download");
+        const data = await res.json();
+
+        if (!res.ok || !data.url) throw new Error(data.error ?? "Unknown error");
+
+        const link = document.createElement("a");
+        link.href = data.url;
+        link.download = "franco-carrara-resume.pdf";
+        link.target = "_blank";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch (err) {
+        console.error("Resume download failed:", err);
+        alert("Could not download the resume. Please try again.");
+      } finally {
+        btn.textContent = "Download";
+        btn.removeAttribute("disabled");
+      }
+    });
+  });
+</script>

@@ -12,6 +12,7 @@ import {
   NestJS,
   NextJs,
   NodeJs,
+  PHP,
   PostgreSQL,
   React,
   ShadcnUI,
@@ -48,6 +49,11 @@ export const TECH_STACK: Tech[] = [
   {
     title: "JavaScript",
     icon: JavaScript,
+    category: "Languages",
+  },
+  {
+    title: "PHP",
+    icon: PHP,
     category: "Languages",
   },
   {
