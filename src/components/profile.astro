@@ -130,12 +130,6 @@ const rxResumeId = import.meta.env.RXRESUME_RESUME_ID ?? "";
 </Box>
 
 <script define:vars={{ rxResumeBaseUrl, rxResumeId }}>
-  declare global {
-    interface Window {
-      __toast: (message: string, type?: "success" | "error" | "info", duration?: number) => void;
-    }
-  }
-
   document.addEventListener("astro:page-load", () => {
     const btn = document.getElementById("download-resume-btn");
     if (!btn) return;
