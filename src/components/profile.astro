@@ -127,36 +127,55 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
 </Box>
 
 <script>
+  const RATE_LIMIT_KEY = "resume_downloads";
+  const MAX_DOWNLOADS = 3;
+  const WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+  function getRateLimit(): { timestamps: number[] } {
+    try {
+      return JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) ?? "{}") ?? { timestamps: [] };
+    } catch {
+      return { timestamps: [] };
+    }
+  }
+
+  function isRateLimited(): boolean {
+    const now = Date.now();
+    const { timestamps = [] } = getRateLimit();
+    const recent = timestamps.filter((t: number) => now - t < WINDOW_MS);
+    localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ timestamps: recent }));
+    return recent.length >= MAX_DOWNLOADS;
+  }
+
+  function recordDownload(): void {
+    const now = Date.now();
+    const { timestamps = [] } = getRateLimit();
+    const recent = timestamps.filter((t: number) => now - t < WINDOW_MS);
+    recent.push(now);
+    localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ timestamps: recent }));
+  }
+
   document.addEventListener("astro:page-load", () => {
     const btn = document.getElementById("download-resume-btn");
     if (!btn) return;
 
-    btn.addEventListener("click", async () => {
-      btn.textContent = "Generating…";
-      btn.setAttribute("disabled", "true");
-
-      try {
-        const res = await fetch("/api/resume/download");
-        const data = await res.json();
-
-        if (!res.ok || !data.url) throw new Error(data.error ?? "Unknown error");
-
-        window.__toast?.("Resume ready — downloading!", "success");
-
-        const link = document.createElement("a");
-        link.href = data.url;
-        link.download = "franco-carrara-resume.pdf";
-        link.target = "_blank";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      } catch (err) {
-        console.error("Resume download failed:", err);
-        window.__toast?.("Could not download the resume. Please try again.", "error");
-      } finally {
-        btn.textContent = "Download";
-        btn.removeAttribute("disabled");
+    btn.addEventListener("click", () => {
+      if (isRateLimited()) {
+        window.__toast?.("Too many downloads. Please wait a moment before trying again.", "error");
+        return;
       }
+
+      recordDownload();
+
+      const link = document.createElement("a");
+      link.href = "/resume.pdf";
+      link.download = "franco-carrara-resume.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.__toast?.("Downloading resume…", "success");
     });
   });
 </script>
+
+

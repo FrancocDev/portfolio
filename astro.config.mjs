@@ -4,14 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+
 import mdx from "@astrojs/mdx";
-import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://francoc.dev',
-  output: 'static',
-  adapter: vercel(),
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

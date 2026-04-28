@@ -1,0 +1,62 @@
+name: Update Resume PDF
+
+on:
+  workflow_dispatch: # Manual trigger from GitHub UI
+  push:
+    paths:
+      - ".github/workflows/update-resume.yml" # Re-run if workflow itself changes
+
+jobs:
+  update-resume:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch PDF URL from rxresume
+        id: fetch_url
+        run: |
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -H "x-api-key: ${{ secrets.RXRESUME_API_KEY }}" \
+            "${{ secrets.RXRESUME_BASE_URL }}/api/openapi/resumes/${{ secrets.RXRESUME_RESUME_ID }}/pdf")
+
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | head -n -1)
+
+          echo "HTTP status: $HTTP_CODE"
+          echo "Response body: $BODY"
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "❌ rxresume API returned $HTTP_CODE"
+            exit 1
+          fi
+
+          PDF_URL=$(echo "$BODY" | node -e "let d=''; process.stdin.on('data',c=>d+=c); process.stdin.on('end',()=>console.log(JSON.parse(d).url))")
+
+          if [ -z "$PDF_URL" ]; then
+            echo "❌ No URL in response"
+            exit 1
+          fi
+
+          echo "✅ PDF URL: $PDF_URL"
+          echo "pdf_url=$PDF_URL" >> $GITHUB_OUTPUT
+
+      - name: Download PDF
+        run: |
+          curl -L -o public/resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
+          echo "✅ PDF downloaded ($(wc -c < public/resume.pdf) bytes)"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/resume.pdf
+          if git diff --staged --quiet; then
+            echo "No changes to commit — PDF is up to date"
+          else
+            git commit -m "chore: update resume PDF"
+            git push
+          fi
