@@ -2,6 +2,8 @@ name: Update Resume PDF
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *" # Every 6 hours
   push:
     paths:
       - ".github/workflows/update-resume.yml"
@@ -34,27 +36,32 @@ jobs:
           echo "Response: $BODY"
 
           if [ "$HTTP_CODE" != "200" ]; then
-            echo "❌ rxresume returned HTTP $HTTP_CODE — check your secrets and resume visibility"
-            exit 1
+            echo "❌ rxresume returned HTTP $HTTP_CODE — skipping PDF update"
+            echo "success=false" >> $GITHUB_OUTPUT
+            exit 0
           fi
 
           PDF_URL=$(echo "$BODY" | python3 -c "import sys,json; print(json.load(sys.stdin)['url'])")
 
           if [ -z "$PDF_URL" ]; then
-            echo "❌ No 'url' field in response"
-            exit 1
+            echo "❌ No 'url' field in response — skipping PDF update"
+            echo "success=false" >> $GITHUB_OUTPUT
+            exit 0
           fi
 
           echo "✅ PDF URL obtained"
+          echo "success=true" >> $GITHUB_OUTPUT
           echo "pdf_url=$PDF_URL" >> $GITHUB_OUTPUT
 
       - name: Download PDF
+        if: steps.fetch_url.outputs.success == 'true'
         run: |
           curl -L -f -o public/resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
           SIZE=$(wc -c < public/resume.pdf)
           echo "✅ PDF downloaded ($SIZE bytes)"
 
       - name: Commit and push if changed
+        if: steps.fetch_url.outputs.success == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
