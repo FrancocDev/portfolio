@@ -1,10 +1,13 @@
 name: Update Resume PDF
 
 on:
-  workflow_dispatch: # Manual trigger from GitHub UI
+  workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/update-resume.yml" # Re-run if workflow itself changes
+      - ".github/workflows/update-resume.yml"
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   update-resume:
@@ -14,11 +17,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Fetch PDF URL from rxresume
         id: fetch_url
         run: |
+          echo "→ Calling rxresume API..."
           RESPONSE=$(curl -s -w "\n%{http_code}" \
             -H "x-api-key: ${{ secrets.RXRESUME_API_KEY }}" \
             "${{ secrets.RXRESUME_BASE_URL }}/api/openapi/resumes/${{ secrets.RXRESUME_RESUME_ID }}/pdf")
@@ -27,27 +31,28 @@ jobs:
           BODY=$(echo "$RESPONSE" | head -n -1)
 
           echo "HTTP status: $HTTP_CODE"
-          echo "Response body: $BODY"
+          echo "Response: $BODY"
 
           if [ "$HTTP_CODE" != "200" ]; then
-            echo "❌ rxresume API returned $HTTP_CODE"
+            echo "❌ rxresume returned HTTP $HTTP_CODE — check your secrets and resume visibility"
             exit 1
           fi
 
-          PDF_URL=$(echo "$BODY" | node -e "let d=''; process.stdin.on('data',c=>d+=c); process.stdin.on('end',()=>console.log(JSON.parse(d).url))")
+          PDF_URL=$(echo "$BODY" | python3 -c "import sys,json; print(json.load(sys.stdin)['url'])")
 
           if [ -z "$PDF_URL" ]; then
-            echo "❌ No URL in response"
+            echo "❌ No 'url' field in response"
             exit 1
           fi
 
-          echo "✅ PDF URL: $PDF_URL"
+          echo "✅ PDF URL obtained"
           echo "pdf_url=$PDF_URL" >> $GITHUB_OUTPUT
 
       - name: Download PDF
         run: |
-          curl -L -o public/resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
-          echo "✅ PDF downloaded ($(wc -c < public/resume.pdf) bytes)"
+          curl -L -f -o public/resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
+          SIZE=$(wc -c < public/resume.pdf)
+          echo "✅ PDF downloaded ($SIZE bytes)"
 
       - name: Commit and push if changed
         run: |
@@ -55,7 +60,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/resume.pdf
           if git diff --staged --quiet; then
-            echo "No changes to commit — PDF is up to date"
+            echo "No changes — PDF is already up to date"
           else
             git commit -m "chore: update resume PDF"
             git push
