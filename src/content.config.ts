@@ -33,6 +33,7 @@ const projects = defineCollection({
         z.literal("hobby"),
       ]),
       score: z.number().default(0),
+      date: z.coerce.date().optional(),
     }),
 });
 

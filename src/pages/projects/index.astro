@@ -10,17 +10,46 @@ import ProjectItem from "@/components/sections/projects/project-item.astro";
 
 const projects = await getCollection("projects");
 
-const byScore = (a: any, b: any) => b.data.score - a.data.score;
+function monthsOld(date: Date) {
+  const now = new Date();
+  return (
+    (now.getFullYear() - date.getFullYear()) * 12 +
+    (now.getMonth() - date.getMonth())
+  );
+}
+
+function computeDynamicRelevance(date: Date | undefined, score: number) {
+  const projectDate = date ?? new Date(0);
+  const recency = Math.max(0, 12 - Math.floor(monthsOld(projectDate) / 6));
+  return score + recency;
+}
+
+function sortByRelevance(a: any, b: any) {
+  const aRelevance = computeDynamicRelevance(a.data.date, a.data.score);
+  const bRelevance = computeDynamicRelevance(b.data.date, b.data.score);
+
+  if (bRelevance !== aRelevance) {
+    return bRelevance - aRelevance;
+  }
+
+  if (b.data.score !== a.data.score) {
+    return b.data.score - a.data.score;
+  }
+
+  const aTime = a.data.date ? a.data.date.getTime() : 0;
+  const bTime = b.data.date ? b.data.date.getTime() : 0;
+  return bTime - aTime;
+}
 
 const coreProjects = projects
   .filter(project => project.data.type === "core")
-  .sort(byScore);
+  .sort(sortByRelevance);
 const sideProjects = projects
   .filter(project => project.data.type === "side")
-  .sort(byScore);
+  .sort(sortByRelevance);
 const hobbyProjects = projects
   .filter(project => project.data.type === "hobby")
-  .sort(byScore);
+  .sort(sortByRelevance);
 ---
 
 <PageLayout
