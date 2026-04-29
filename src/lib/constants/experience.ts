@@ -24,7 +24,7 @@ export const EXPERIENCES: Experience[] = [
       },
       {
         title: "Full-Stack Developer (Internship)",
-        year: "08.2024 - 02.2025",
+        year: "08.2024 - 01.2025",
         description: `
 - ♦ Built a custom multi-domain architecture using Next.js and GCP, allowing independent portals on shared infrastructure.
 - ♦ Automated CI/CD pipelines for containerized deployments.
