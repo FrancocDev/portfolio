@@ -11,7 +11,7 @@ import mdx from "@astrojs/mdx";
 // https://astro.build/config
 export default defineConfig({
   site: 'https://francoc.dev',
-  output: 'hybrid',
+  output: 'server',
   adapter: vercel(),
   integrations: [react(), mdx(), sitemap()],
   vite: {

@@ -1,45 +1,35 @@
 import type { APIRoute } from "astro";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import fs from "fs";
-import path from "path";
 import { PROFILE_INFO } from "@/lib/constants/profile";
+import { geistSans400, geistSans700 } from "@/lib/og-fonts-data";
 
 export const prerender = false;
 
-const geistSansPath = (weight: string) =>
-  path.join(
-    process.cwd(),
-    "public",
-    "fonts",
-    `geist-sans-latin-${weight}-normal.woff`,
-  );
+const CACHE = new Map<string, Buffer>();
 
 const getFonts = () => {
   return [
     {
       name: "Geist Sans",
-      data: fs.readFileSync(geistSansPath("400")),
+      data: geistSans400,
       weight: 400,
       style: "normal",
     },
     {
       name: "Geist Sans",
-      data: fs.readFileSync(geistSansPath("700")),
+      data: geistSans700,
       weight: 700,
       style: "normal",
     },
   ];
 };
 
-export const GET: APIRoute = async ({ url }) => {
-  const title = url.searchParams.get("title") || "";
-
+function generateOgImage(title: string): Buffer {
   const fonts = getFonts();
-
   const showContext = title && title !== PROFILE_INFO.displayName;
 
-  const svg = await satori(
+  const svg = satori(
     {
       type: "div",
       props: {
@@ -172,13 +162,25 @@ export const GET: APIRoute = async ({ url }) => {
     },
   });
 
-  const pngData = resvg.render();
-  const pngBuffer = pngData.asPng();
+  return resvg.render().asPng();
+}
+
+export const GET: APIRoute = async ({ url }) => {
+  const title = url.searchParams.get("title") || "";
+  const cacheKey = title || "default";
+
+  let pngBuffer = CACHE.get(cacheKey);
+
+  if (!pngBuffer) {
+    pngBuffer = generateOgImage(title);
+    CACHE.set(cacheKey, pngBuffer);
+  }
 
   return new Response(pngBuffer, {
     headers: {
       "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=86400, immutable",
+      "Cache-Control": "public, max-age=604800, immutable",
+      "Vercel-CDN-Cache-Control": "max-age=31536000, immutable",
     },
   });
 };
