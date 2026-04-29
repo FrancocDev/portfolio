@@ -8,10 +8,11 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "02.2025 - Present",
         description: `
-- ♦ Led end-to-end development of a B2B platform, driving a 566.3% MRR increase through full ownership of architecture and infrastructure.
+- ♦ Led end-to-end development of a B2B platform as the sole developer, driving a 566.3% MRR increase through full ownership of architecture and infrastructure.
 - ♦ Developed scalable features using Next.js, NestJS, and AWS, including complex Stripe Connect and QuickBooks integrations.
-- ♦ Collaborated on product roadmaps and UX improvements, aligning technical implementation with user feedback and business goals.
-- ♦ Modernized the codebase to enhance performance and system scalability.
+- ♦ Proposed product changes and UX improvements based on user behavior insights, aligning technical implementation with real user needs.
+- ♦ Leveraged AI-assisted development (Claude Code, Cursor) to accelerate feature delivery and prototype product ideas faster.
+- ♦ Refactored legacy modules to improve API maintainability and system scalability.
             `,
         skills: [
           "AWS",
@@ -26,9 +27,9 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer (Internship)",
         year: "08.2024 - 01.2025",
         description: `
-- ♦ Built a custom multi-domain architecture using Next.js and GCP, allowing independent portals on shared infrastructure.
+- ♦ Architected a custom multi-domain architecture using Next.js and GCP, allowing independent portals on shared infrastructure.
 - ♦ Automated CI/CD pipelines for containerized deployments.
-- ♦ Engineered high-concurrency Nest.js services on AWS, implementing auto-scaling and action idempotency.
+- ♦ Owned high-concurrency Nest.js services on AWS, implementing auto-scaling and action idempotency.
             `,
         skills: [
           "AWS",
@@ -48,9 +49,8 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "10.2022 – 07.2024",
         description: `
-- ♦ Developed and maintained internal enterprise applications utilizing PHP, HTML5, CSS3, and JavaScript.
-- ♦ Engineered durable and reliable business tools that successfully streamlined internal operations and remain in active production today.
-- ♦ Collaborated on the full development lifecycle of internal systems, ensuring long-term maintainability and performance.
+- ♦ Built landing pages and internal management systems (CRUDs) for enterprise clients, handling full development from requirements to deployment.
+- ♦ Delivered reliable business tools that streamlined internal operations and remain in active production today.
             `,
         skills: [
           "CSS3",
