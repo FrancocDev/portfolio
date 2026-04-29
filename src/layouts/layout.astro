@@ -96,7 +96,16 @@ const structuredData = {
           const stored = localStorage.getItem("theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const isDark = stored ? stored === "dark" : prefersDark;
-          document.documentElement.classList[isDark ? "add" : "remove"]("dark");
+          
+          if (isDark) {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.backgroundColor = "hsl(0 0% 3%)";
+            document.documentElement.style.colorScheme = "dark";
+          } else {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.style.backgroundColor = "hsl(0 0% 100%)";
+            document.documentElement.style.colorScheme = "light";
+          }
         }
 
         // Run immediately on first load (blocks paint — intended)
@@ -106,6 +115,8 @@ const structuredData = {
         const observer = new MutationObserver(() => {
           const isDark = document.documentElement.classList.contains("dark");
           localStorage.setItem("theme", isDark ? "dark" : "light");
+          document.documentElement.style.backgroundColor = isDark ? "hsl(0 0% 3%)" : "hsl(0 0% 100%)";
+          document.documentElement.style.colorScheme = isDark ? "dark" : "light";
         });
         observer.observe(document.documentElement, {
           attributes: true,
