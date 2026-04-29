@@ -52,15 +52,15 @@ jobs:
 
       - name: Download PDF
         run: |
-          curl -L -f -o public/resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
-          SIZE=$(wc -c < public/resume.pdf)
+          curl -L -f -o public/franco-carrara-resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
+          SIZE=$(wc -c < public/franco-carrara-resume.pdf)
           echo "✅ PDF downloaded ($SIZE bytes)"
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/resume.pdf
+          git add public/franco-carrara-resume.pdf
           if git diff --staged --quiet; then
             echo "No changes — PDF is already up to date"
           else
