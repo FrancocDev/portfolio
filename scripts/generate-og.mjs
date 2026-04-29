@@ -1,35 +1,36 @@
-import type { APIRoute } from "astro";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import { PROFILE_INFO } from "@/lib/constants/profile";
-import { geistSans400, geistSans700 } from "@/lib/og-fonts-data";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 
-export const prerender = false;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.join(__dirname, "..");
 
-const CACHE = new Map<string, Buffer>();
-
-const getFonts = () => {
-  return [
-    {
-      name: "Geist Sans",
-      data: geistSans400,
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "Geist Sans",
-      data: geistSans700,
-      weight: 700,
-      style: "normal",
-    },
-  ];
+const PROFILE = {
+  displayName: "Franco Carrara",
+  role: "Full Stack Developer | Product Engineer | Next.js • NestJS • AWS | AI-Augmented | 566%+ MRR",
 };
 
-function generateOgImage(title: string): Buffer {
-  const fonts = getFonts();
-  const showContext = title && title !== PROFILE_INFO.displayName;
+const fonts = [
+  {
+    name: "Geist Sans",
+    data: fs.readFileSync(path.join(rootDir, "public", "fonts", "geist-sans-latin-400-normal.woff")),
+    weight: 400,
+    style: "normal",
+  },
+  {
+    name: "Geist Sans",
+    data: fs.readFileSync(path.join(rootDir, "public", "fonts", "geist-sans-latin-700-normal.woff")),
+    weight: 700,
+    style: "normal",
+  },
+];
 
-  const svg = satori(
+async function generateOgImage(title = "") {
+  const showContext = title && title !== PROFILE.displayName;
+
+  const svg = await satori(
     {
       type: "div",
       props: {
@@ -80,7 +81,7 @@ function generateOgImage(title: string): Buffer {
                       letterSpacing: "-0.02em",
                       color: "#fafafa",
                     },
-                    children: PROFILE_INFO.displayName,
+                    children: PROFILE.displayName,
                   },
                 },
                 {
@@ -93,7 +94,7 @@ function generateOgImage(title: string): Buffer {
                       color: "#a1a1aa",
                       maxWidth: "1000px",
                     },
-                    children: PROFILE_INFO.role,
+                    children: PROFILE.role,
                   },
                 },
                 ...(showContext
@@ -148,39 +149,51 @@ function generateOgImage(title: string): Buffer {
         ],
       },
     },
-    {
-      width: 1200,
-      height: 630,
-      fonts,
-    },
+    { width: 1200, height: 630, fonts }
   );
 
-  const resvg = new Resvg(svg, {
-    fitTo: {
-      mode: "width",
-      value: 1200,
-    },
-  });
-
+  const resvg = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } });
   return resvg.render().asPng();
 }
 
-export const GET: APIRoute = async ({ url }) => {
-  const title = url.searchParams.get("title") || "";
-  const cacheKey = title || "default";
+// Generate default OG image
+const defaultPng = await generateOgImage("");
+fs.writeFileSync(path.join(rootDir, "public", "og.png"), defaultPng);
+console.log("Generated public/og.png");
 
-  let pngBuffer = CACHE.get(cacheKey);
+// Generate contextual OG images for content
+import matter from "gray-matter";
 
-  if (!pngBuffer) {
-    pngBuffer = generateOgImage(title);
-    CACHE.set(cacheKey, pngBuffer);
+async function generateForDir(dir, outDirPrefix) {
+  const dirPath = path.join(rootDir, "src", "data", dir);
+  if (!fs.existsSync(dirPath)) return;
+
+  const files = fs.readdirSync(dirPath).filter(f => f.endsWith(".mdx") || f.endsWith(".md"));
+
+  for (const file of files) {
+    const content = fs.readFileSync(path.join(dirPath, file), "utf-8");
+    const { data } = matter(content);
+    const title = data.name || data.title || "";
+    if (!title) continue;
+
+    const id = path.basename(file, path.extname(file));
+    const outPath = path.join(rootDir, "public", outDirPrefix, `${id}.png`);
+
+    // Skip if image already exists (manual override)
+    if (fs.existsSync(outPath)) {
+      console.log(`Skipped ${outPath} (already exists)`);
+      continue;
+    }
+
+    const png = await generateOgImage(title);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, png);
+    console.log(`Generated ${outPath}`);
   }
+}
 
-  return new Response(pngBuffer, {
-    headers: {
-      "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=604800, immutable",
-      "Vercel-CDN-Cache-Control": "max-age=31536000, immutable",
-    },
-  });
-};
+await generateForDir("projects", "og-images/projects");
+await generateForDir("blog", "og-images/articles");
+await generateForDir("certifications", "og-images/certifications");
+
+console.log("All OG images generated.");

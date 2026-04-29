@@ -18,12 +18,13 @@ interface Props {
   title: string;
   description: string;
   backLink?: string;
+  ogImage?: string;
 }
 
-const { title, description, backLink } = Astro.props;
+const { title, description, backLink, ogImage } = Astro.props;
 ---
 
-<Layout title={`${title}`}>
+<Layout title={`${title}`} ogImage={ogImage}>
   <div class="flex min-h-screen flex-col">
     <Navbar />
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">

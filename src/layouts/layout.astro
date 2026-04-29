@@ -39,17 +39,7 @@ const {
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
 } = Astro.props;
 
-let socialImageURL: string;
-
-if (ogImage === SITE.ogImage) {
-  const ogUrl = new URL("/og.png", Astro.site);
-  if (title && title !== SITE.title) {
-    ogUrl.searchParams.set("title", title);
-  }
-  socialImageURL = ogUrl.toString();
-} else {
-  socialImageURL = new URL(ogImage, Astro.site).toString();
-}
+const socialImageURL = new URL(ogImage ?? SITE.ogImage, Astro.site).toString();
 
 const structuredData = {
   "@context": "https://schema.org",

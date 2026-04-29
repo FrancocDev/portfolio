@@ -32,6 +32,7 @@ const rendered = await render(certificate);
   title={certificate.data.title}
   description={certificate.data.description ?? certificate.data.issuer}
   backLink="/certifications"
+  ogImage={`/og-images/certifications/${certificate.id}.png`}
 >
   <Pattern />
 
