@@ -10,10 +10,8 @@ export const prerender = false;
 const geistSansPath = (weight: string) =>
   path.join(
     process.cwd(),
-    "node_modules",
-    "@fontsource",
-    "geist-sans",
-    "files",
+    "public",
+    "fonts",
     `geist-sans-latin-${weight}-normal.woff`,
   );
 
