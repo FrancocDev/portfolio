@@ -30,7 +30,9 @@ const projects = defineCollection({
       type: z.union([
         z.literal("core"),
         z.literal("side"),
-      ])
+        z.literal("hobby"),
+      ]),
+      score: z.number().default(0),
     }),
 });
 

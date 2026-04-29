@@ -10,10 +10,17 @@ import ProjectItem from "@/components/sections/projects/project-item.astro";
 
 const projects = await getCollection("projects");
 
-const coreProjects = projects.filter(project => project.data.type === "core");
+const byScore = (a: any, b: any) => b.data.score - a.data.score;
+
+const coreProjects = projects
+  .filter(project => project.data.type === "core")
+  .sort(byScore);
 const sideProjects = projects
   .filter(project => project.data.type === "side")
-  .sort((a, b) => (a.id === "finance-tracker-ai" ? -1 : b.id === "finance-tracker-ai" ? 1 : 0));
+  .sort(byScore);
+const hobbyProjects = projects
+  .filter(project => project.data.type === "hobby")
+  .sort(byScore);
 ---
 
 <PageLayout
@@ -41,6 +48,17 @@ const sideProjects = projects
           <BoxTitle>Side Hustles</BoxTitle>
         </BoxHeader>
         {sideProjects.map(item => <ProjectItem project={item} />)}
+      </Box>
+    )
+  }
+  {
+    hobbyProjects.length > 0 && (
+      <Pattern />
+      <Box>
+        <BoxHeader>
+          <BoxTitle>Hobby Projects</BoxTitle>
+        </BoxHeader>
+        {hobbyProjects.map(item => <ProjectItem project={item} />)}
       </Box>
     )
   }
