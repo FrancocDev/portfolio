@@ -8,11 +8,11 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "02.2025 - Present",
         description: `
-- ♦ Led end-to-end development of a B2B platform as the sole developer, driving a 566.3% MRR increase through full ownership of architecture and infrastructure.
-- ♦ Developed scalable features using Next.js, NestJS, and AWS, including complex Stripe Connect and QuickBooks integrations.
-- ♦ Proposed product changes and UX improvements based on user behavior insights, aligning technical implementation with real user needs.
-- ♦ Leveraged AI-assisted development (Claude Code, Cursor) to accelerate feature delivery and prototype product ideas faster.
-- ♦ Refactored legacy modules to improve API maintainability and system scalability.
+- ♦ Lideré el desarrollo end-to-end de una plataforma B2B como único desarrollador, impulsando un aumento del 566.3% en MRR con total ownership de la arquitectura y la infraestructura.
+- ♦ Desarrollé funcionalidades escalables con Next.js, NestJS y AWS, incluyendo integraciones complejas con Stripe Connect y QuickBooks.
+- ♦ Propuse cambios de producto y mejoras de UX basadas en insights de comportamiento de usuarios, alineando la implementación técnica con las necesidades reales de los usuarios.
+- ♦ Aproveché el desarrollo asistido por IA (Claude Code, Cursor) para acelerar la entrega de funcionalidades y prototipar ideas de producto más rápido.
+- ♦ Refactoricé módulos legacy para mejorar la mantenibilidad de las APIs y la escalabilidad del sistema.
             `,
         skills: [
           "AWS",
@@ -27,9 +27,9 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer (Internship)",
         year: "08.2024 - 01.2025",
         description: `
-- ♦ Architected a custom multi-domain architecture using Next.js and GCP, allowing independent portals on shared infrastructure.
-- ♦ Automated CI/CD pipelines for containerized deployments.
-- ♦ Owned high-concurrency Nest.js services on AWS, implementing auto-scaling and action idempotency.
+- ♦ Diseñé la arquitectura de un sistema multi-dominio custom con Next.js y GCP, permitiendo portales independientes sobre infraestructura compartida.
+- ♦ Automatizé pipelines de CI/CD para deployments containerizados.
+- ♦ Tuve a cargo servicios de Nest.js de alta concurrencia en AWS, implementando auto-scaling e idempotencia de acciones.
             `,
         skills: [
           "AWS",
@@ -49,8 +49,8 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "10.2022 – 07.2024",
         description: `
-- ♦ Built landing pages and internal management systems (CRUDs) for enterprise clients, handling full development from requirements to deployment.
-- ♦ Delivered reliable business tools that streamlined internal operations and remain in active production today.
+- ♦ Construí landing pages y sistemas de gestión internos (CRUDs) para clientes enterprise, llevando el desarrollo completo desde los requerimientos hasta el deployment.
+- ♦ Entregué herramientas de negocio confiables que optimizaron operaciones internas y siguen en producción activa hoy.
             `,
         skills: [
           "CSS3",

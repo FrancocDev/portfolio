@@ -1,18 +1,18 @@
 export const PROFILE_INFO = {
   role: 'Full Stack Developer | Product Engineer | Next.js • NestJS • AWS | AI-Augmented | 566%+ MRR',
   logo: 'Franco Carrara',
-  slogan: 'From commit to customer impact — with code, AI, and product thinking.',
+  slogan: 'Del commit al impacto en el cliente — con código, IA y pensamiento de producto.',
   displayName: "Franco Carrara",
   email: "me@francoc.dev",
   resumeUrl: "https://rxresu.me/francocdev/en",
   about: `
-I'm a **Full Stack Developer** with a **Computer Engineering** background, specialized in building modern, scalable web applications and cloud infrastructure.
+Soy **Desarrollador Full Stack** con formación en **Ingeniería en Computación**, especializado en construir aplicaciones web modernas y escalables, e infraestructura en la nube.
 
-At **Crombie**, I led the end-to-end development of a B2B platform, taking full ownership of architecture, infrastructure, and deployment. I shipped features that directly contributed to a **566% MRR increase**, integrating complex systems like **Stripe Connect** and **QuickBooks**, while modernizing the codebase for performance and scalability.
+En **Crombie**, lideré el desarrollo end-to-end de una plataforma B2B, con total ownership de la arquitectura, la infraestructura y el deployment. Lancé funcionalidades que contribuyeron directamente a un aumento del **566% en MRR**, integrando sistemas complejos como **Stripe Connect** y **QuickBooks**, mientras modernizaba el codebase para mejorar performance y escalabilidad.
 
-I work **AI-augmented**: I use **Claude Code** and **Cursor** to move faster without cutting corners, and I'm certified by **Anthropic** in applied AI development. For me, AI isn't just an autocomplete — it's a tool for rapid prototyping, data-driven product decisions, and shipping features that users actually need.
+Trabajo **potenciado por IA**: uso **Claude Code** y **Cursor** para avanzar más rápido sin bajar la calidad, y estoy certificado por **Anthropic** en desarrollo aplicado de IA. Para mí, la IA no es solo un autocompletado — es una herramienta para prototipar rápido, tomar decisiones de producto basadas en datos, y lanzar funcionalidades que los usuarios realmente necesitan.
 
-My goal is to transition into a **Product Engineer** role, where I can combine deep technical expertise with user-centered design and strategic product thinking. I thrive in high-ownership environments, collaborating with teams to build impactful products.
+Mi objetivo es transicionar a un rol de **Product Engineer**, donde pueda combinar expertise técnico profundo con diseño centrado en el usuario y pensamiento estratégico de producto. Me destaco en entornos con alta autonomía, colaborando con equipos para construir productos con impacto real.
 `,
 } as const;
 
