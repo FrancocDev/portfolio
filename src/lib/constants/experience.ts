@@ -46,7 +46,7 @@ export const EXPERIENCES: Experience[] = [
     positions: [
       {
         title: "Full-Stack Developer",
-        year: "02.2022 – 07.2024",
+        year: "10.2022 – 07.2024",
         description: `
 - ♦ Developed and maintained internal enterprise applications utilizing PHP, HTML5, CSS3, and JavaScript.
 - ♦ Engineered durable and reliable business tools that successfully streamlined internal operations and remain in active production today.
