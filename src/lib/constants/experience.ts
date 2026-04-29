@@ -8,7 +8,7 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "02.2025 - Present",
         description: `
-- ♦ Led end-to-end development of a B2B platform as the sole developer, driving a 566.3% MRR increase through full ownership of architecture and infrastructure.
+- ♦ Inherited an early-stage MVP as the only developer, taking full technical ownership from architecture to deployment. Shipped features that contributed to a 566.3% MRR increase.
 - ♦ Developed scalable features using Next.js, NestJS, and AWS, including complex Stripe Connect and QuickBooks integrations.
 - ♦ Proposed product changes and UX improvements based on user behavior insights, aligning technical implementation with real user needs.
 - ♦ Leveraged AI-assisted development (Claude Code, Cursor) to accelerate feature delivery and prototype product ideas faster.
