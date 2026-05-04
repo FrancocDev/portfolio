@@ -31,6 +31,9 @@ const rendered = await render(post);
   readTime={getReadingTime(post.body!) || "unknown"}
   image={post.data.image}
   description={post.data.description}
+  modDatetime={post.data.modDatetime}
+  category={post.data.category}
+  tags={post.data.tags}
 >
   <rendered.Content />
 </ArticleLayout>

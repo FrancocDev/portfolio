@@ -17,7 +17,7 @@ import { SOCIAL_LINKS } from "@/lib/constants";
     <div class="flex items-center justify-center gap-4">
       {
         SOCIAL_LINKS.map(link => (
-          <a href={link.url} aria-label={link.name}>
+          <a href={link.url} aria-label={link.name} target="_blank" rel="noopener noreferrer me">
             <link.icon className="size-4 duration-150 hover:text-primary" />
           </a>
         ))

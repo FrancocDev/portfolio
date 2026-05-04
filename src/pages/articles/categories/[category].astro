@@ -10,16 +10,17 @@ import BoxTitle from "@/components/box/title.astro";
 import BoxHeader from "@/components/box/header.astro";
 
 export async function getStaticPaths() {
-  const articels = await getCollection("blog");
-  return articels.map(article => ({
-    params: { category: article.data.category },
+  const articles = await getCollection("blog");
+  const uniqueCategories = [...new Set(articles.map(article => article.data.category))];
+  return uniqueCategories.map(category => ({
+    params: { category },
   }));
 }
 
 const { category } = Astro.params;
 
-const articels = await getCollection("blog");
-const categoryArticles = articels.filter(
+const articles = await getCollection("blog");
+const categoryArticles = articles.filter(
   article => article.data.category === category
 );
 
@@ -28,7 +29,7 @@ const title = category;
 const description = `Exploring ${category} insights, lessons, and discoveries from my software engineering journey.`;
 ---
 
-<PageLayout backLink="/articles" description={description} title={title}>
+<PageLayout backLink="/articles" description={description} title={title} ogImage="/og.png">
   <Pattern />
 
   <Box>

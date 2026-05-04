@@ -15,6 +15,7 @@ import BoxContent from "@/components/box/content.astro";
 
 import type { MarkdownHeading } from "astro";
 import LinkBtn from "@/components/ui/link-btn.astro";
+import { SITE } from "@/lib/config";
 
 interface Props {
   title: string;
@@ -23,9 +24,12 @@ interface Props {
   headings: MarkdownHeading[];
   image?: string;
   description: string;
+  modDatetime?: Date;
+  category?: string;
+  tags?: string[];
 }
 
-const { title, readTime, description, date, headings, image } = Astro.props;
+const { title, readTime, description, date, headings, image, modDatetime, category, tags } = Astro.props;
 
 const formattedDate = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -34,9 +38,20 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 })
   .format(date)
   .replace(/\//g, ".");
+
+const pageTitle = `${title} | ${SITE.title}`;
 ---
 
-<Layout title={`${title}`} ogImage={image} description={description}>
+<Layout
+  title={pageTitle}
+  ogImage={image}
+  description={description}
+  schemaType="BlogPosting"
+  datePublished={date}
+  dateModified={modDatetime || date}
+  keywords={tags}
+  category={category}
+>
   <Navbar className="top-1" />
 
   <main aria-label="Main content" class="min-h-screen">

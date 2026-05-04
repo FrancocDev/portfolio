@@ -10,18 +10,23 @@ import BoxHeader from "@/components/box/header.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("blog");
+  const uniqueSeries = [
+    ...new Set(
+      articles
+        .map(article => article.data.series)
+        .filter((series): series is string => series !== undefined)
+    ),
+  ];
 
-  return articles
-    .map(article => ({
-      params: { series: article.data.series || "" },
-    }))
-    .filter(({ params }) => params.series !== "");
+  return uniqueSeries.map(series => ({
+    params: { series },
+  }));
 }
 
 const { series } = Astro.params;
 
-const articels = await getCollection("blog");
-const seiriesArticles = articels.filter(
+const articles = await getCollection("blog");
+const seriesArticles = articles.filter(
   article => article.data.series === series
 );
 
@@ -30,7 +35,7 @@ const title = series;
 const description = `Deep dive into ${series} a curated series from my software engineering journey.`;
 ---
 
-<PageLayout backLink="/articles" description={description} title={title}>
+<PageLayout backLink="/articles" description={description} title={title} ogImage="/og.png">
   <Pattern />
 
   <Box>
@@ -40,7 +45,7 @@ const description = `Deep dive into ${series} a curated series from my software 
     <div
       class="flex w-full flex-col items-start justify-start divide-y divide-border"
     >
-      {seiriesArticles.map(article => <ArticleItem article={article} />)}
+      {seriesArticles.map(article => <ArticleItem article={article} />)}
     </div>
   </Box>
 </PageLayout>

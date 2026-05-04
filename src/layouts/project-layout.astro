@@ -17,6 +17,7 @@ import BoxContent from "@/components/box/content.astro";
 
 import LinkBtn from "@/components/ui/link-btn.astro";
 import Badge from "@/components/ui/badge.astro";
+import { SITE } from "@/lib/config";
 
 interface Props {
   title: string;
@@ -29,9 +30,11 @@ interface Props {
 
 const { title, technologies, description, preview, sourceCode, image } =
   Astro.props;
+
+const pageTitle = `${title} | ${SITE.title}`;
 ---
 
-<Layout title={`${title}`} ogImage={image} description={description}>
+<Layout title={pageTitle} ogImage={image} description={description} schemaType="CreativeWork">
   <div class="flex min-h-screen flex-col">
     <Navbar />
 

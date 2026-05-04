@@ -53,8 +53,9 @@ const hobbyProjects = projects
 ---
 
 <PageLayout
-  description="A collection of things I’ve built, full-stack apps, experiments, and side projects."
+  description="A collection of things I've built, full-stack apps, experiments, and side projects."
   title="My Projects"
+  ogImage="/og.png"
 >
   {
     coreProjects.length > 0 && (
@@ -71,24 +72,28 @@ const hobbyProjects = projects
   }
   {
     sideProjects.length > 0 && (
-      <Pattern />
-      <Box>
-        <BoxHeader>
-          <BoxTitle>Side Hustles</BoxTitle>
-        </BoxHeader>
-        {sideProjects.map(item => <ProjectItem project={item} />)}
-      </Box>
+      <>
+        <Pattern />
+        <Box>
+          <BoxHeader>
+            <BoxTitle>Side Hustles</BoxTitle>
+          </BoxHeader>
+          {sideProjects.map(item => <ProjectItem project={item} />)}
+        </Box>
+      </>
     )
   }
   {
     hobbyProjects.length > 0 && (
-      <Pattern />
-      <Box>
-        <BoxHeader>
-          <BoxTitle>Hobby Projects</BoxTitle>
-        </BoxHeader>
-        {hobbyProjects.map(item => <ProjectItem project={item} />)}
-      </Box>
+      <>
+        <Pattern />
+        <Box>
+          <BoxHeader>
+            <BoxTitle>Hobby Projects</BoxTitle>
+          </BoxHeader>
+          {hobbyProjects.map(item => <ProjectItem project={item} />)}
+        </Box>
+      </>
     )
   }
  

@@ -13,18 +13,22 @@ import BoxHeader from "@/components/box/header.astro";
 import BoxContent from "@/components/box/content.astro";
 
 import { ArrowLeft } from "lucide-react";
+import { SITE } from "@/lib/config";
 
 interface Props {
   title: string;
   description: string;
   backLink?: string;
   ogImage?: string;
+  schemaType?: "WebSite" | "Person" | "BlogPosting" | "CreativeWork" | "CollectionPage";
 }
 
-const { title, description, backLink, ogImage } = Astro.props;
+const { title, description, backLink, ogImage, schemaType = "CollectionPage" } = Astro.props;
+
+const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
 ---
 
-<Layout title={`${title}`} ogImage={ogImage}>
+<Layout title={pageTitle} description={description} ogImage={ogImage} schemaType={schemaType}>
   <div class="flex min-h-screen flex-col">
     <Navbar />
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">

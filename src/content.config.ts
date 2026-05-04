@@ -10,6 +10,7 @@ const blog = defineCollection({
       image: z.string().optional(),
       title: z.string(),
       draft: z.boolean().optional(),
+      modDatetime: z.date().optional(),
       tags: z.array(z.string()).default(["others"]),
       category: z.string(),
       description: z.string(),
