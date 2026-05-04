@@ -67,17 +67,17 @@ function capitalize(str: string) {
 >
   <Pattern />
 
-  {
-    techCategoryOrder.map(cat => {
-      const items = techsByCategory[cat];
-      if (!items || items.length === 0) return null;
+  <Box>
+    <BoxHeader>
+      <BoxTitle>Technologies</BoxTitle>
+    </BoxHeader>
+    <BoxContent className="space-y-6">
+      {
+        techCategoryOrder.map(cat => {
+          const items = techsByCategory[cat];
+          if (!items || items.length === 0) return null;
 
-      return (
-        <Box>
-          <BoxHeader>
-            <BoxTitle>{cat}</BoxTitle>
-          </BoxHeader>
-          <BoxContent>
+          return (
             <StackSection title={cat}>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
                 {items.map(item => (
@@ -85,47 +85,59 @@ function capitalize(str: string) {
                 ))}
               </div>
             </StackSection>
-          </BoxContent>
-        </Box>
-      );
-    })
-  }
+          );
+        })
+      }
+    </BoxContent>
+  </Box>
 
-  {
-    toolCategoryOrder.map(cat => {
-      const subcategories = toolsByCategory[cat];
-      if (!subcategories) return null;
+  <Box>
+    <BoxHeader>
+      <BoxTitle>Applications</BoxTitle>
+    </BoxHeader>
+    <BoxContent className="space-y-6">
+      {
+        toolSubcategoryOrder.map(sub => {
+          const items = toolsByCategory["applications"]?.[sub];
+          if (!items || items.length === 0) return null;
 
-      return (
-        <Box>
-          <BoxHeader>
-            <BoxTitle>{capitalize(cat)}</BoxTitle>
-          </BoxHeader>
-          <BoxContent className="space-y-6">
-            {toolSubcategoryOrder.map(sub => {
-              const items = subcategories[sub];
-              if (!items || items.length === 0) return null;
+          return (
+            <StackSection title={capitalize(sub)}>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
+                {items.map(item => (
+                  <StackItem type="tech" title={item.data.title} />
+                ))}
+              </div>
+            </StackSection>
+          );
+        })
+      }
+    </BoxContent>
+  </Box>
 
-              return (
-                <StackSection title={capitalize(sub)}>
-                  <div class="flex flex-col gap-2">
-                    {items.map(item => (
-                      <StackItem
-                        type="tool"
-                        title={item.data.title}
-                        url={item.data.url}
-                        description={item.data.description}
-                      />
-                    ))}
-                  </div>
-                </StackSection>
-              );
-            })}
-          </BoxContent>
-        </Box>
-      );
-    })
-  }
+  <Box>
+    <BoxHeader>
+      <BoxTitle>Tools</BoxTitle>
+    </BoxHeader>
+    <BoxContent className="space-y-6">
+      {
+        toolSubcategoryOrder.map(sub => {
+          const items = toolsByCategory["tools"]?.[sub];
+          if (!items || items.length === 0) return null;
+
+          return (
+            <StackSection title={capitalize(sub)}>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
+                {items.map(item => (
+                  <StackItem type="tech" title={item.data.title} />
+                ))}
+              </div>
+            </StackSection>
+          );
+        })
+      }
+    </BoxContent>
+  </Box>
 
   <Pattern />
 </PageLayout>
