@@ -1,5 +1,5 @@
 ---
-title: "Claude"
+title: "Claude Code"
 url: "https://claude.ai"
 category: "tools"
 subcategory: "ai"
