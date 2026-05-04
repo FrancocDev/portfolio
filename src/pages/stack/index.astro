@@ -1,0 +1,131 @@
+---
+import Pattern from "@/components/ui/pattern.astro";
+import PageLayout from "@/layouts/page-layout.astro";
+
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxContent from "@/components/box/content.astro";
+
+import { getCollection } from "astro:content";
+import StackItem from "@/components/sections/stack/stack-item.astro";
+import StackSection from "@/components/sections/stack/stack-section.astro";
+
+const techs = await getCollection("techs");
+const tools = await getCollection("tools");
+
+const techCategoryOrder = [
+  "Languages",
+  "Frontend",
+  "Backend",
+  "Databases",
+  "Cloud & Hosting",
+  "Auth & Services",
+  "Developer Tools",
+];
+
+const toolCategoryOrder = ["applications", "tools"];
+const toolSubcategoryOrder = [
+  "productivity",
+  "project-management",
+  "communication",
+  "ai",
+  "resources",
+];
+
+const techsByCategory = techs.reduce(
+  (acc, t) => {
+    const cat = t.data.category;
+    if (!acc[cat]) acc[cat] = [];
+    acc[cat].push(t);
+    return acc;
+  },
+  {} as Record<string, typeof techs>
+);
+
+const toolsByCategory = tools.reduce(
+  (acc, t) => {
+    const cat = t.data.category;
+    const sub = t.data.subcategory;
+    if (!acc[cat]) acc[cat] = {};
+    if (!acc[cat][sub]) acc[cat][sub] = [];
+    acc[cat][sub].push(t);
+    return acc;
+  },
+  {} as Record<string, Record<string, typeof tools>>
+);
+
+function capitalize(str: string) {
+  return str.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+}
+---
+
+<PageLayout
+  description="Here's an overview of the technologies, frameworks, applications, and tools I use on a daily basis for development, productivity, and workflow management."
+  title="My Stack"
+  ogImage="/og.png"
+>
+  <Pattern />
+
+  {
+    techCategoryOrder.map(cat => {
+      const items = techsByCategory[cat];
+      if (!items || items.length === 0) return null;
+
+      return (
+        <Box>
+          <BoxHeader>
+            <BoxTitle>{cat}</BoxTitle>
+          </BoxHeader>
+          <BoxContent>
+            <StackSection title={cat}>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
+                {items.map(item => (
+                  <StackItem type="tech" title={item.data.title} />
+                ))}
+              </div>
+            </StackSection>
+          </BoxContent>
+        </Box>
+      );
+    })
+  }
+
+  {
+    toolCategoryOrder.map(cat => {
+      const subcategories = toolsByCategory[cat];
+      if (!subcategories) return null;
+
+      return (
+        <Box>
+          <BoxHeader>
+            <BoxTitle>{capitalize(cat)}</BoxTitle>
+          </BoxHeader>
+          <BoxContent className="space-y-6">
+            {toolSubcategoryOrder.map(sub => {
+              const items = subcategories[sub];
+              if (!items || items.length === 0) return null;
+
+              return (
+                <StackSection title={capitalize(sub)}>
+                  <div class="flex flex-col gap-2">
+                    {items.map(item => (
+                      <StackItem
+                        type="tool"
+                        title={item.data.title}
+                        url={item.data.url}
+                        description={item.data.description}
+                      />
+                    ))}
+                  </div>
+                </StackSection>
+              );
+            })}
+          </BoxContent>
+        </Box>
+      );
+    })
+  }
+
+  <Pattern />
+</PageLayout>

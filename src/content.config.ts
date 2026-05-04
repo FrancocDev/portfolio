@@ -53,4 +53,27 @@ const certifications = defineCollection({
     }),
 });
 
-export const collections = { blog, projects, certifications };
+const techs = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/techs" }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      category: z.string(),
+      featured: z.boolean().default(false),
+    }),
+});
+
+const tools = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/tools" }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      url: z.string(),
+      category: z.string(),
+      subcategory: z.string(),
+      description: z.string(),
+      featured: z.boolean().default(false),
+    }),
+});
+
+export const collections = { blog, projects, certifications, techs, tools };

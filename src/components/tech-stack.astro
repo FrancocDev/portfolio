@@ -3,12 +3,29 @@ import Box from "@/components/box/index.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import BoxContent from "@/components/box/content.astro";
-import { TECH_STACK } from "@/lib/constants/tech-stack";
+import { getCollection } from "astro:content";
+import { getTechIcon } from "@/lib/tech-icons";
+
+const techs = await getCollection("techs", ({ data }) => data.featured);
+const tools = await getCollection("tools", ({ data }) => data.featured);
+
+const allItems = [
+  ...techs.map(t => ({ type: "tech" as const, data: t.data })),
+  ...tools.map(t => ({ type: "tool" as const, data: t.data })),
+];
+
+function getDomain(url: string) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
 ---
 
 <Box>
   <BoxHeader>
-    <BoxTitle>Tech Stack</BoxTitle>
+    <BoxTitle>Stack</BoxTitle>
   </BoxHeader>
   <BoxContent>
     <div
@@ -16,25 +33,51 @@ import { TECH_STACK } from "@/lib/constants/tech-stack";
       style="content-visibility: auto; contain-intrinsic-size: auto 48px;"
     >
       {
-        TECH_STACK.map(item => {
-          const Icon = item.icon;
+        allItems.map(item => {
+          if (item.type === "tech") {
+            const Icon = getTechIcon(item.data.title);
+
+            return (
+              <div
+                class:list={[
+                  "flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2",
+                  "transition-all duration-200 hover:bg-blue-50/20",
+                ]}
+              >
+                {Icon && (
+                  <span class="flex size-5 shrink-0 items-center justify-center">
+                    <Icon className="size-5" />
+                  </span>
+                )}
+                <span class="min-w-0 truncate text-left text-sm">
+                  {item.data.title}
+                </span>
+              </div>
+            );
+          }
+
+          const domain = getDomain(item.data.url);
 
           return (
-            <div
+            <a
+              href={item.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
               class:list={[
                 "flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2",
                 "transition-all duration-200 hover:bg-blue-50/20",
               ]}
             >
-              {Icon && (
-                <span class="flex size-5 shrink-0 items-center justify-center">
-                  <Icon className="size-5" />
-                </span>
-              )}
+              <img
+                src={`https://favicone.com/${domain}`}
+                alt=""
+                class="size-5 shrink-0"
+                loading="lazy"
+              />
               <span class="min-w-0 truncate text-left text-sm">
-                {item.title}
+                {item.data.title}
               </span>
-            </div>
+            </a>
           );
         })
       }
