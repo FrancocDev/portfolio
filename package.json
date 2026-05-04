@@ -24,6 +24,7 @@
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/roboto-condensed": "^5.2.5",
     "@resvg/resvg-js": "^2.6.2",
+    "@ridemountainpig/svgl-react": "^1.0.16",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.0.16",
     "@types/react": "^19.0.12",

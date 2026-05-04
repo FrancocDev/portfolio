@@ -24,6 +24,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# agent skill registry
+.atl/
+
 # Generated OG images
 public/og.png
 public/og-images/**/*.png

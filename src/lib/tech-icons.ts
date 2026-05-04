@@ -1,7 +1,12 @@
+import type { ComponentType, SVGProps } from "react";
+import * as Svgl from "@ridemountainpig/svgl-react";
+import { createThemedSvglIcon } from "@/components/ui/svgl-icon";
+
+// Fallback: developer-icons for any tech not covered by SVGL
 import {
   AWS,
   Astro,
-  CSS3,
+  CSS3 as DevCSS3,
   Cloudflare,
   ExpressJsDark,
   Git,
@@ -14,21 +19,62 @@ import {
   NodeJs,
   PHP,
   PostgreSQL,
-  React,
+  React as DevReact,
   ShadcnUI,
   TailwindCSS,
   TypeScript,
 } from "developer-icons";
-import type { ComponentType } from "react";
-import BetterAuthIcon from "@/components/ui/icons/better-auth.astro";
-import ClaudeCodeIcon from "@/components/ui/icons/claude-code.astro";
-import CursorIcon from "@/components/ui/icons/cursor.astro";
-import HonoIcon from "@/components/ui/icons/hono.astro";
-import StripeIcon from "@/components/ui/icons/stripe.astro";
-import VercelIcon from "@/components/ui/icons/vercel.astro";
 
-export const TECH_ICON_MAP: Record<string, ComponentType | object> = {
-  CSS3,
+// ─── Themed SVGL wrappers (light + dark variants) ─────────────────────
+
+const SvglAstro = createThemedSvglIcon(Svgl.AstroLight, Svgl.AstroDark);
+const SvglAWS = createThemedSvglIcon(Svgl.AmazonWebServicesLight, Svgl.AmazonWebServicesDark);
+const SvglBetterAuth = createThemedSvglIcon(Svgl.BetterAuthLight, Svgl.BetterAuthDark);
+const SvglCursor = createThemedSvglIcon(Svgl.CursorLight, Svgl.CursorDark);
+const SvglExpressjs = createThemedSvglIcon(Svgl.ExpressjsLight, Svgl.ExpressjsDark);
+const SvglGitHub = createThemedSvglIcon(Svgl.GitHubLight, Svgl.GitHubDark);
+const SvglPHP = createThemedSvglIcon(Svgl.PhpLight, Svgl.PhpDark);
+const SvglReact = createThemedSvglIcon(Svgl.ReactLight, Svgl.ReactDark);
+const SvglShadcnUi = createThemedSvglIcon(Svgl.ShadcnUiLight, Svgl.ShadcnUiDark);
+const SvglVercel = createThemedSvglIcon(Svgl.VercelLight, Svgl.VercelDark);
+
+// ─── Primary icon map: SVGL logos ──────────────────────────────────────
+
+export const TECH_ICON_MAP: Record<string, ComponentType<SVGProps<SVGSVGElement>> | object> = {
+  // Themed icons
+  Astro: SvglAstro,
+  AWS: SvglAWS,
+  "Better Auth": SvglBetterAuth,
+  Cursor: SvglCursor,
+  "Express.js": SvglExpressjs,
+  GitHub: SvglGitHub,
+  PHP: SvglPHP,
+  React: SvglReact,
+  shadcn: SvglShadcnUi,
+  Vercel: SvglVercel,
+
+  // Single icons (no light/dark variants)
+  Cloudflare: Svgl.Cloudflare,
+  CSS3: Svgl.CSSNew,
+  Git: Svgl.Git,
+  Hono: Svgl.Hono,
+  HTML5: Svgl.HTML5,
+  JavaScript: Svgl.JavaScript,
+  "Material UI": Svgl.MaterialUI,
+  NestJS: Svgl.NestJS,
+  "Next.js": Svgl.Nextjs,
+  "Node.js": Svgl.Nodejs,
+  PostgreSQL: Svgl.PostgreSQL,
+  Stripe: Svgl.Stripe,
+  "Tailwind CSS": Svgl.TailwindCSS,
+  TypeScript: Svgl.TypeScript,
+  "Claude Code": Svgl.ClaudeAI,
+};
+
+// ─── Fallback map: developer-icons ─────────────────────────────────────
+
+const FALLBACK_ICON_MAP: Record<string, ComponentType | object> = {
+  CSS3: DevCSS3,
   HTML5,
   JavaScript,
   PHP,
@@ -36,25 +82,19 @@ export const TECH_ICON_MAP: Record<string, ComponentType | object> = {
   Astro,
   "Material UI": MaterialUI,
   "Next.js": NextJs,
-  React,
+  React: DevReact,
   shadcn: ShadcnUI,
   "Tailwind CSS": TailwindCSS,
   "Express.js": ExpressJsDark,
-  Hono: HonoIcon,
   NestJS,
   "Node.js": NodeJs,
   PostgreSQL,
   AWS,
   Cloudflare,
-  Vercel: VercelIcon,
-  "Better Auth": BetterAuthIcon,
-  Stripe: StripeIcon,
-  "Claude Code": ClaudeCodeIcon,
-  Cursor: CursorIcon,
   Git,
   GitHub: GitHubDark,
 };
 
 export function getTechIcon(title: string): ComponentType | object | undefined {
-  return TECH_ICON_MAP[title];
+  return TECH_ICON_MAP[title] ?? FALLBACK_ICON_MAP[title] ?? undefined;
 }

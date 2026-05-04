@@ -1,6 +1,9 @@
-import LinkedinIcon from '@/components/ui/icons/linkedin.astro'
-import XIcon from '@/components/ui/icons/x.astro'
-import GithubIcon from '@/components/ui/icons/github.astro'
+import { createThemedSvglIcon } from "@/components/ui/svgl-icon";
+import { GitHubLight, GitHubDark, LinkedIn, XLight, XDark } from "@ridemountainpig/svgl-react";
+
+export const GithubIcon = createThemedSvglIcon(GitHubLight, GitHubDark);
+export const XIcon = createThemedSvglIcon(XLight, XDark);
+export const LinkedinIcon = LinkedIn;
 
 export const NAV_LINKS = [
   {

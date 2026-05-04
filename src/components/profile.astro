@@ -6,9 +6,8 @@ import BoxContent from "@/components/box/content.astro";
 import { PROFILE_INFO } from "@/lib/constants/profile";
 import { Briefcase, FileText, Mail } from "lucide-react";
 
-import VerifiedIcon from "@/components/ui/icons/verified.astro";
-import GithubIcon from "@/components/ui/icons/github.astro";
-import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
+import { BadgeCheck } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/lib/constants";
 ---
 
 <div class="screen-line-after relative flex items-center p-4 md:border-x">
@@ -30,7 +29,7 @@ import LinkedinIcon from "@/components/ui/icons/linkedin.astro";
     <div class="">
       <h1 class="flex items-center gap-x-2 pl-4 text-2xl font-black">
         {PROFILE_INFO.displayName}
-        <VerifiedIcon class="size-4 text-blue-500" />
+        <BadgeCheck className="size-4 text-blue-500" />
       </h1>
 
       <div class="py-1 pl-4">

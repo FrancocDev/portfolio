@@ -4,7 +4,7 @@ import Layout from "./layout.astro";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
-import Github from "@/components/ui/icons/github.astro";
+import { GithubIcon } from "@/lib/constants";
 
 import { ExternalLink } from "lucide-react";
 
@@ -55,7 +55,7 @@ const pageTitle = `${title} | ${SITE.title}`;
                   href={sourceCode}
                 >
                   Source
-                  <Github class="size-3" />
+                  <GithubIcon className="size-3" />
                 </LinkBtn>
               )
             }
