@@ -1,7 +1,7 @@
 ---
 title: "Notion"
 url: "https://notion.so"
-category: "applications"
+category: "tools"
 subcategory: "productivity"
 description: "All-in-one workspace for notes and docs"
 featured: true

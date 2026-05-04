@@ -1,7 +1,7 @@
 ---
 title: "Discord"
 url: "https://discord.com"
-category: "applications"
+category: "tools"
 subcategory: "communication"
 description: "Voice, video and text communication platform"
 featured: false

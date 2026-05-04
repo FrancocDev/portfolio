@@ -24,7 +24,6 @@ const techCategoryOrder = [
   "Developer Tools",
 ];
 
-const toolCategoryOrder = ["applications", "tools"];
 const toolSubcategoryOrder = [
   "productivity",
   "project-management",
@@ -61,7 +60,7 @@ function capitalize(str: string) {
 ---
 
 <PageLayout
-  description="Here's an overview of the technologies, frameworks, applications, and tools I use on a daily basis for development, productivity, and workflow management."
+  description="Here's an overview of the technologies, frameworks, and tools I use on a daily basis for development, productivity, and workflow management."
   title="My Stack"
   ogImage="/og.png"
 >
@@ -79,30 +78,6 @@ function capitalize(str: string) {
 
           return (
             <StackSection title={cat}>
-              <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
-                {items.map(item => (
-                  <StackItem type="tech" title={item.data.title} />
-                ))}
-              </div>
-            </StackSection>
-          );
-        })
-      }
-    </BoxContent>
-  </Box>
-
-  <Box>
-    <BoxHeader>
-      <BoxTitle>Applications</BoxTitle>
-    </BoxHeader>
-    <BoxContent className="space-y-6">
-      {
-        toolSubcategoryOrder.map(sub => {
-          const items = toolsByCategory["applications"]?.[sub];
-          if (!items || items.length === 0) return null;
-
-          return (
-            <StackSection title={capitalize(sub)}>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
                 {items.map(item => (
                   <StackItem type="tech" title={item.data.title} />

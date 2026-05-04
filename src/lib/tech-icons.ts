@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import * as Svgl from "@ridemountainpig/svgl-react";
 import { createThemedSvglIcon } from "@/components/ui/svgl-icon";
+import { Pencil } from "lucide-react";
 
 // Fallback: developer-icons for any tech not covered by SVGL
 import {
@@ -8,6 +9,7 @@ import {
   Astro,
   CSS3 as DevCSS3,
   Cloudflare,
+  CPlusPlus,
   ExpressJsDark,
   Git,
   GitHubDark,
@@ -33,6 +35,7 @@ const SvglBetterAuth = createThemedSvglIcon(Svgl.BetterAuthLight, Svgl.BetterAut
 const SvglCursor = createThemedSvglIcon(Svgl.CursorLight, Svgl.CursorDark);
 const SvglExpressjs = createThemedSvglIcon(Svgl.ExpressjsLight, Svgl.ExpressjsDark);
 const SvglGitHub = createThemedSvglIcon(Svgl.GitHubLight, Svgl.GitHubDark);
+const SvglOpenCode = createThemedSvglIcon(Svgl.OpenCodeLight, Svgl.OpenCodeDark);
 const SvglPHP = createThemedSvglIcon(Svgl.PhpLight, Svgl.PhpDark);
 const SvglReact = createThemedSvglIcon(Svgl.ReactLight, Svgl.ReactDark);
 const SvglShadcnUi = createThemedSvglIcon(Svgl.ShadcnUiLight, Svgl.ShadcnUiDark);
@@ -48,27 +51,35 @@ export const TECH_ICON_MAP: Record<string, ComponentType<SVGProps<SVGSVGElement>
   Cursor: SvglCursor,
   "Express.js": SvglExpressjs,
   GitHub: SvglGitHub,
+  OpenCode: SvglOpenCode,
   PHP: SvglPHP,
   React: SvglReact,
   shadcn: SvglShadcnUi,
   Vercel: SvglVercel,
 
   // Single icons (no light/dark variants)
+  Claude: Svgl.ClaudeAI,
+  "Claude Code": Svgl.ClaudeAI,
   Cloudflare: Svgl.Cloudflare,
   CSS3: Svgl.CSSNew,
+  Discord: Svgl.Discord,
+  Excalidraw: Pencil,
   Git: Svgl.Git,
   Hono: Svgl.Hono,
   HTML5: Svgl.HTML5,
   JavaScript: Svgl.JavaScript,
+  Linear: Svgl.Linear,
   "Material UI": Svgl.MaterialUI,
   NestJS: Svgl.NestJS,
   "Next.js": Svgl.Nextjs,
   "Node.js": Svgl.Nodejs,
+  Notion: Svgl.Notion,
+  "Notion Calendar": Svgl.Notion,
   PostgreSQL: Svgl.PostgreSQL,
+  Slack: Svgl.Slack,
   Stripe: Svgl.Stripe,
   "Tailwind CSS": Svgl.TailwindCSS,
   TypeScript: Svgl.TypeScript,
-  "Claude Code": Svgl.ClaudeAI,
 };
 
 // ─── Fallback map: developer-icons ─────────────────────────────────────
@@ -80,6 +91,7 @@ const FALLBACK_ICON_MAP: Record<string, ComponentType | object> = {
   PHP,
   TypeScript,
   Astro,
+  "C++": CPlusPlus,
   "Material UI": MaterialUI,
   "Next.js": NextJs,
   React: DevReact,

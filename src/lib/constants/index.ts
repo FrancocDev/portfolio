@@ -1,9 +1,10 @@
 import { createThemedSvglIcon } from "@/components/ui/svgl-icon";
-import { GitHubLight, GitHubDark, LinkedIn, XLight, XDark } from "@ridemountainpig/svgl-react";
+import { GitHubLight, GitHubDark, XLight, XDark } from "@ridemountainpig/svgl-react";
+import { Linkedin } from "lucide-react";
 
 export const GithubIcon = createThemedSvglIcon(GitHubLight, GitHubDark);
 export const XIcon = createThemedSvglIcon(XLight, XDark);
-export const LinkedinIcon = LinkedIn;
+export const LinkedinIcon = Linkedin;
 
 export const NAV_LINKS = [
   {
