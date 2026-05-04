@@ -15,6 +15,8 @@ import type { GetStaticPaths } from "astro";
 import Pagination from "@/components/pagination.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
+export const prerender = true;
+
 const articles = await getCollection("blog");
 const categories = [...new Set(articles.map(article => article.data.category))];
 const series = [

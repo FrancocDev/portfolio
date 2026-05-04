@@ -11,6 +11,8 @@ import { getCollection } from "astro:content";
 import StackItem from "@/components/sections/stack/stack-item.astro";
 import StackSection from "@/components/sections/stack/stack-section.astro";
 
+export const prerender = true;
+
 const techs = await getCollection("techs");
 const tools = await getCollection("tools");
 

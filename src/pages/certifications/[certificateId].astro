@@ -11,6 +11,8 @@ import Badge from "../../components/ui/badge.astro";
 import LinkBtn from "../../components/ui/link-btn.astro";
 import { ExternalLink } from "lucide-react";
 
+export const prerender = true;
+
 export interface Props {
   certificate: CollectionEntry<"certifications">;
 }

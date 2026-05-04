@@ -4,6 +4,8 @@ import ArticleLayout from "@/layouts/article-layout.astro";
 import { render } from "astro:content";
 import { getReadingTime } from "@/lib/utils";
 
+export const prerender = true;
+
 export interface Props {
   post: CollectionEntry<"blog">;
 }

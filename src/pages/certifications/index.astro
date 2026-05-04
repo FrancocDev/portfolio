@@ -8,6 +8,8 @@ import BoxTitle from "@/components/box/title.astro";
 import { getCollection } from "astro:content";
 import CertificationItem from "@/components/sections/certifications/certification-item.astro";
 
+export const prerender = true;
+
 const certifications = await getCollection("certifications");
 
 function monthsOld(date: Date) {
