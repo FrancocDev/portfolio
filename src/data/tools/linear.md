@@ -4,5 +4,5 @@ url: "https://linear.app"
 category: "tools"
 subcategory: "project-management"
 description: "Issue tracking built for software teams"
-featured: true
+featured: false
 ---

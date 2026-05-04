@@ -1,5 +1,5 @@
 ---
 title: "JavaScript"
 category: "Languages"
-featured: true
+featured: false
 ---

@@ -1,5 +1,5 @@
 ---
 title: "Better Auth"
 category: "Auth & Services"
-featured: true
+featured: false
 ---

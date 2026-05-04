@@ -1,5 +1,5 @@
 ---
 title: "PHP"
 category: "Languages"
-featured: true
+featured: false
 ---

@@ -1,5 +1,5 @@
 ---
 title: "Astro"
 category: "Frontend"
-featured: true
+featured: false
 ---
