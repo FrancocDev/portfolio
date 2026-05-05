@@ -40,7 +40,7 @@ const pageTitle = `${title} | ${SITE.title}`;
 
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
       <Pattern className="h-14">
-        <div class="z-1 mx-2 mt-auto flex w-full items-center justify-between">
+        <div class="relative z-1 mx-2 mt-auto flex w-full items-center justify-between">
           <LinkBtn ariaLabel="Back btn" href="/projects">
             <ArrowLeft />
           </LinkBtn>
@@ -54,8 +54,8 @@ const pageTitle = `${title} | ${SITE.title}`;
                   variant="default"
                   href={sourceCode}
                 >
-                  Source
                   <GithubIcon className="size-3" />
+                  Source
                 </LinkBtn>
               )
             }
@@ -66,7 +66,6 @@ const pageTitle = `${title} | ${SITE.title}`;
                   variant="default"
                   target="_blank"
                   className="text-xs"
-                  variant="default"
                   href={preview}
                 >
                   Preview
