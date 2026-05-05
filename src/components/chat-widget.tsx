@@ -85,10 +85,10 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
           </div>
         )}
 
-        {messages.map((message) => {
+        {messages.map(message => {
           const text = message.parts
-            .filter((part) => part.type === "text")
-            .map((part) => part.text)
+            .filter(part => part.type === "text")
+            .map(part => part.text)
             .join("");
 
           const isUser = message.role === "user";
@@ -96,9 +96,7 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
           return (
             <div
               key={message.id}
-              className={`flex ${
-                isUser ? "justify-end" : "justify-start"
-              }`}
+              className={`flex ${isUser ? "justify-end" : "justify-start"}`}
             >
               <div
                 className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed ${
@@ -133,10 +131,16 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
                             </pre>
                           ),
                         ul: ({ node, ...props }) => (
-                          <ul {...props} className="my-1.5 list-disc space-y-0.5 pl-4" />
+                          <ul
+                            {...props}
+                            className="my-1.5 list-disc space-y-0.5 pl-4"
+                          />
                         ),
                         ol: ({ node, ...props }) => (
-                          <ol {...props} className="my-1.5 list-decimal space-y-0.5 pl-4" />
+                          <ol
+                            {...props}
+                            className="my-1.5 list-decimal space-y-0.5 pl-4"
+                          />
                         ),
                         li: ({ node, ...props }) => (
                           <li {...props} className="leading-relaxed" />
@@ -154,12 +158,15 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
                           <h2 {...props} className="mb-1.5 text-sm font-bold" />
                         ),
                         h3: ({ node, ...props }) => (
-                          <h3 {...props} className="mb-1 text-sm font-semibold" />
+                          <h3
+                            {...props}
+                            className="mb-1 text-sm font-semibold"
+                          />
                         ),
                         blockquote: ({ node, ...props }) => (
                           <blockquote
                             {...props}
-                            className="my-2 border-l-2 border-primary pl-3 italic text-muted-foreground"
+                            className="my-2 border-l-2 border-primary pl-3 text-muted-foreground italic"
                           />
                         ),
                         hr: ({ node, ...props }) => (
@@ -204,10 +211,10 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
         <input
           type="text"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={e => setInput(e.target.value)}
           placeholder="Ask something..."
           disabled={isLoading}
-          className="flex-1 rounded-lg bg-muted px-3 py-2 text-sm text-foreground placeholder-muted-foreground outline-none ring-0 focus:ring-1 focus:ring-ring"
+          className="flex-1 rounded-lg bg-muted px-3 py-2 text-sm text-foreground placeholder-muted-foreground ring-0 outline-none focus:ring-1 focus:ring-ring"
         />
         <button
           type="submit"

@@ -67,7 +67,9 @@ const hobbyProjects = projects
           <BoxHeader>
             <BoxTitle> Built to Last </BoxTitle>
           </BoxHeader>
-          {coreProjects.map(item => <ProjectItem project={item} />)}
+          {coreProjects.map(item => (
+            <ProjectItem project={item} />
+          ))}
         </Box>
       </>
     )
@@ -80,7 +82,9 @@ const hobbyProjects = projects
           <BoxHeader>
             <BoxTitle>Side Hustles</BoxTitle>
           </BoxHeader>
-          {sideProjects.map(item => <ProjectItem project={item} />)}
+          {sideProjects.map(item => (
+            <ProjectItem project={item} />
+          ))}
         </Box>
       </>
     )
@@ -93,11 +97,13 @@ const hobbyProjects = projects
           <BoxHeader>
             <BoxTitle>Hobby Projects</BoxTitle>
           </BoxHeader>
-          {hobbyProjects.map(item => <ProjectItem project={item} />)}
+          {hobbyProjects.map(item => (
+            <ProjectItem project={item} />
+          ))}
         </Box>
       </>
     )
   }
- 
+
   <Pattern />
 </PageLayout>

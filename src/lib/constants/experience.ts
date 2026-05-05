@@ -29,13 +29,7 @@ export const EXPERIENCES: Experience[] = [
 - ♦ Automated CI/CD pipelines for containerized deployments.
 - ♦ Owned high-concurrency Nest.js services on AWS, implementing auto-scaling and action idempotency.
             `,
-        skills: [
-          "AWS",
-          "CI/CD",
-          "GCP",
-          "NestJS",
-          "Next.js",
-        ],
+        skills: ["AWS", "CI/CD", "GCP", "NestJS", "Next.js"],
       },
     ],
   },
@@ -49,12 +43,7 @@ export const EXPERIENCES: Experience[] = [
         description: `
 - ♦ Built and maintained client-facing landing pages and internal management systems with role-based authentication, operational reporting, and automated PDF generation. Delivered production systems that replaced manual workflows for enterprise clients and remain in active use today.
           `,
-        skills: [
-          "CSS3",
-          "HTML5",
-          "JavaScript",
-          "PHP",
-        ],
+        skills: ["CSS3", "HTML5", "JavaScript", "PHP"],
       },
     ],
   },

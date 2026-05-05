@@ -9,20 +9,14 @@ import type { ComponentType, SVGProps } from "react";
  */
 export function createThemedSvglIcon(
   Light: ComponentType<SVGProps<SVGSVGElement>>,
-  Dark: ComponentType<SVGProps<SVGSVGElement>>,
+  Dark: ComponentType<SVGProps<SVGSVGElement>>
 ): ComponentType<SVGProps<SVGSVGElement>> {
   return function ThemedIcon(props: SVGProps<SVGSVGElement>) {
     const { className = "", ...rest } = props;
     return (
       <>
-        <Light
-          className={`${className} block dark:hidden`.trim()}
-          {...rest}
-        />
-        <Dark
-          className={`${className} hidden dark:block`.trim()}
-          {...rest}
-        />
+        <Light className={`${className} block dark:hidden`.trim()} {...rest} />
+        <Dark className={`${className} hidden dark:block`.trim()} {...rest} />
       </>
     );
   };

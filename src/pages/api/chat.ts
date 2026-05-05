@@ -22,23 +22,26 @@ async function buildSystemPrompt(): Promise<string> {
   ]);
 
   const projectsText = projects
-    .map((p) => {
+    .map(p => {
       const tags = p.data.tags?.length ? `Tags: ${p.data.tags.join(", ")}` : "";
       return `- **${p.data.name}** (${p.data.type} project) — ${p.data.description}. Technologies: ${p.data.technologies.join(", ")}. ${tags}`;
     })
     .join("\n");
 
   const articlesText = articles
-    .filter((a) => !a.data.draft)
-    .map((a) => {
+    .filter(a => !a.data.draft)
+    .map(a => {
       const series = a.data.series ? ` (Series: ${a.data.series})` : "";
       return `- **${a.data.title}** — ${a.data.description}. Category: ${a.data.category}.${series}`;
     })
     .join("\n");
 
   const certificationsText = certifications
-    .filter((c) => c.data.display !== false)
-    .map((c) => `- **${c.data.title}** by ${c.data.issuer} (${c.data.issueDate.getFullYear()})`)
+    .filter(c => c.data.display !== false)
+    .map(
+      c =>
+        `- **${c.data.title}** by ${c.data.issuer} (${c.data.issueDate.getFullYear()})`
+    )
     .join("\n");
 
   const techsByCategory = techs.reduce<Record<string, string[]>>((acc, t) => {
@@ -63,14 +66,16 @@ async function buildSystemPrompt(): Promise<string> {
     .map(([cat, items]) => `- **${cat}**: ${items.join("; ")}`)
     .join("\n");
 
-  const experienceText = EXPERIENCES.map((e) => {
-    const positions = e.positions.map((p) => {
-      return `  - **${p.title}** (${p.year}): ${p.description.trim()} Skills: ${p.skills.join(", ")}`;
-    }).join("\n");
+  const experienceText = EXPERIENCES.map(e => {
+    const positions = e.positions
+      .map(p => {
+        return `  - **${p.title}** (${p.year}): ${p.description.trim()} Skills: ${p.skills.join(", ")}`;
+      })
+      .join("\n");
     return `- **${e.company}**:\n${positions}`;
   }).join("\n");
 
-  const educationText = EDUCATION.map((e) => {
+  const educationText = EDUCATION.map(e => {
     return `- **${e.title}** at ${e.institution} (${e.year})\n  ${e.description.trim()}\n  Skills: ${e.skills.join(", ")}`;
   }).join("\n");
 

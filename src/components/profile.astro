@@ -135,7 +135,11 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
 
   function getRateLimit(): { timestamps: number[] } {
     try {
-      return JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) ?? "{}") ?? { timestamps: [] };
+      return (
+        JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) ?? "{}") ?? {
+          timestamps: [],
+        }
+      );
     } catch {
       return { timestamps: [] };
     }
@@ -145,7 +149,10 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
     const now = Date.now();
     const { timestamps = [] } = getRateLimit();
     const recent = timestamps.filter((t: number) => now - t < WINDOW_MS);
-    localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ timestamps: recent }));
+    localStorage.setItem(
+      RATE_LIMIT_KEY,
+      JSON.stringify({ timestamps: recent })
+    );
     return recent.length >= MAX_DOWNLOADS;
   }
 
@@ -154,7 +161,10 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
     const { timestamps = [] } = getRateLimit();
     const recent = timestamps.filter((t: number) => now - t < WINDOW_MS);
     recent.push(now);
-    localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ timestamps: recent }));
+    localStorage.setItem(
+      RATE_LIMIT_KEY,
+      JSON.stringify({ timestamps: recent })
+    );
   }
 
   document.addEventListener("astro:page-load", () => {
@@ -163,7 +173,10 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
 
     btn.addEventListener("click", () => {
       if (isRateLimited()) {
-        window.__toast?.("Too many downloads. Please wait a moment before trying again.", "error");
+        window.__toast?.(
+          "Too many downloads. Please wait a moment before trying again.",
+          "error"
+        );
         return;
       }
 
@@ -179,5 +192,3 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
     });
   });
 </script>
-
-

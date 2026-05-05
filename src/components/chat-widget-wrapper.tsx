@@ -24,7 +24,7 @@ export function ChatWidgetWrapper() {
   }, [uiState]);
 
   const handleToggle = useCallback(() => {
-    setUiState((prev) => {
+    setUiState(prev => {
       if (!prev.loaded) {
         return { loaded: true, isOpen: true };
       }
@@ -33,7 +33,7 @@ export function ChatWidgetWrapper() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed right-6 bottom-6 z-50 flex flex-col items-end gap-3">
       {loaded && (
         <Suspense fallback={null}>
           <ChatWidgetLazy isOpen={isOpen} onToggle={handleToggle} />

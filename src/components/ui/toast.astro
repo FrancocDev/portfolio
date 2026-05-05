@@ -5,27 +5,31 @@
 <div
   id="toast-container"
   aria-live="polite"
-  class="pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col gap-2"
+  class="pointer-events-none fixed right-6 bottom-6 z-50 flex flex-col gap-2"
 >
 </div>
 
 <script>
   type ToastType = "success" | "error" | "info";
 
-  function showToast(message: string, type: ToastType = "info", duration = 4000) {
+  function showToast(
+    message: string,
+    type: ToastType = "info",
+    duration = 4000
+  ) {
     const container = document.getElementById("toast-container");
     if (!container) return;
 
     const colors: Record<ToastType, string> = {
       success: "border-green-500/40 bg-green-500/10 text-green-400",
-      error:   "border-red-500/40 bg-red-500/10 text-red-400",
-      info:    "border-border bg-background text-foreground",
+      error: "border-red-500/40 bg-red-500/10 text-red-400",
+      info: "border-border bg-background text-foreground",
     };
 
     const icons: Record<ToastType, string> = {
       success: "✓",
-      error:   "✕",
-      info:    "ℹ",
+      error: "✕",
+      info: "ℹ",
     };
 
     const toast = document.createElement("div");
@@ -53,7 +57,9 @@
     // Auto-dismiss
     setTimeout(() => {
       toast.classList.add("translate-y-2", "opacity-0");
-      toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+      toast.addEventListener("transitionend", () => toast.remove(), {
+        once: true,
+      });
     }, duration);
   }
 

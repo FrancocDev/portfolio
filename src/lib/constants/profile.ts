@@ -1,7 +1,8 @@
 export const PROFILE_INFO = {
-  role: 'Full Stack Developer → Product Engineer |  Product-Minded | Next.js • NestJS • AWS',
-  logo: 'Franco Carrara',
-  slogan: 'From commit to customer impact — with code, AI, and product thinking.',
+  role: "Full Stack Developer → Product Engineer |  Product-Minded | Next.js • NestJS • AWS",
+  logo: "Franco Carrara",
+  slogan:
+    "From commit to customer impact — with code, AI, and product thinking.",
   displayName: "Franco Carrara",
   email: "me@francoc.dev",
   resumeUrl: "https://rxresu.me/francocdev/en",
@@ -13,4 +14,3 @@ I'm **Anthropic-certified** in applied AI development and ship AI-powered featur
 I'm looking for **Full Stack** or **Product Engineer** roles where I can **own features end-to-end**, from architecture to customer impact.
 `,
 } as const;
-

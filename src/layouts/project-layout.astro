@@ -32,7 +32,12 @@ const { title, technologies, description, preview, sourceCode, image } =
 const pageTitle = `${title} | ${SITE.title}`;
 ---
 
-<Layout title={pageTitle} ogImage={image} description={description} schemaType="CreativeWork">
+<Layout
+  title={pageTitle}
+  ogImage={image}
+  description={description}
+  schemaType="CreativeWork"
+>
   <div class="flex min-h-screen flex-col">
     <Navbar />
 

@@ -13,7 +13,9 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const articles = await getCollection("blog");
-  const uniqueCategories = [...new Set(articles.map(article => article.data.category))];
+  const uniqueCategories = [
+    ...new Set(articles.map(article => article.data.category)),
+  ];
   return uniqueCategories.map(category => ({
     params: { category },
   }));
@@ -31,7 +33,12 @@ const title = category;
 const description = `Exploring ${category} insights, lessons, and discoveries from my software engineering journey.`;
 ---
 
-<PageLayout backLink="/articles" description={description} title={title} ogImage="/og.png">
+<PageLayout
+  backLink="/articles"
+  description={description}
+  title={title}
+  ogImage="/og.png"
+>
   <Pattern />
 
   <Box>

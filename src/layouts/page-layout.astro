@@ -20,15 +20,31 @@ interface Props {
   description: string;
   backLink?: string;
   ogImage?: string;
-  schemaType?: "WebSite" | "Person" | "BlogPosting" | "CreativeWork" | "CollectionPage";
+  schemaType?:
+    | "WebSite"
+    | "Person"
+    | "BlogPosting"
+    | "CreativeWork"
+    | "CollectionPage";
 }
 
-const { title, description, backLink, ogImage, schemaType = "CollectionPage" } = Astro.props;
+const {
+  title,
+  description,
+  backLink,
+  ogImage,
+  schemaType = "CollectionPage",
+} = Astro.props;
 
 const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
 ---
 
-<Layout title={pageTitle} description={description} ogImage={ogImage} schemaType={schemaType}>
+<Layout
+  title={pageTitle}
+  description={description}
+  ogImage={ogImage}
+  schemaType={schemaType}
+>
   <div class="flex min-h-screen flex-col">
     <Navbar />
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">

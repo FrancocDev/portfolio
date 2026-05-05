@@ -24,35 +24,35 @@ const { className } = Astro.props;
       <h1 class="text-xl font-bold">{PROFILE_INFO.logo}</h1>
     </a>
 
-    <div class="hidden md:flex items-center justify-center gap-4">
+    <div class="hidden items-center justify-center gap-4 md:flex">
       <NavLinks />
       <ModeToggle />
     </div>
 
-    <div class="flex md:hidden items-center gap-2">
+    <div class="flex items-center gap-2 md:hidden">
       <ModeToggle />
       <button
         id="mobile-menu-toggle"
-        class="p-2 -mr-2 text-foreground/70 hover:text-primary transition-colors"
+        class="-mr-2 p-2 text-foreground/70 transition-colors hover:text-primary"
         aria-label="Toggle menu"
         aria-expanded="false"
       >
         <Menu id="menu-icon" className="h-6 w-6" />
-        <X id="close-icon" className="h-6 w-6 hidden" />
+        <X id="close-icon" className="hidden h-6 w-6" />
       </button>
     </div>
   </div>
 
   <div
     id="mobile-menu"
-    class="hidden absolute top-full left-0 w-full bg-background/98 border-b screen-line-after z-40 px-4 py-4 md:hidden"
+    class="screen-line-after absolute top-full left-0 z-40 hidden w-full border-b bg-background/98 px-4 py-4 md:hidden"
   >
     <NavLinks className="flex-col items-start gap-4" />
   </div>
 </nav>
 
 <script is:inline>
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", e => {
     const toggle = e.target.closest("#mobile-menu-toggle");
     if (!toggle) return;
 

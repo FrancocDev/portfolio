@@ -30,20 +30,38 @@ import {
 // ─── Themed SVGL wrappers (light + dark variants) ─────────────────────
 
 const SvglAstro = createThemedSvglIcon(Svgl.AstroLight, Svgl.AstroDark);
-const SvglAWS = createThemedSvglIcon(Svgl.AmazonWebServicesLight, Svgl.AmazonWebServicesDark);
-const SvglBetterAuth = createThemedSvglIcon(Svgl.BetterAuthLight, Svgl.BetterAuthDark);
+const SvglAWS = createThemedSvglIcon(
+  Svgl.AmazonWebServicesLight,
+  Svgl.AmazonWebServicesDark
+);
+const SvglBetterAuth = createThemedSvglIcon(
+  Svgl.BetterAuthLight,
+  Svgl.BetterAuthDark
+);
 const SvglCursor = createThemedSvglIcon(Svgl.CursorLight, Svgl.CursorDark);
-const SvglExpressjs = createThemedSvglIcon(Svgl.ExpressjsLight, Svgl.ExpressjsDark);
+const SvglExpressjs = createThemedSvglIcon(
+  Svgl.ExpressjsLight,
+  Svgl.ExpressjsDark
+);
 const SvglGitHub = createThemedSvglIcon(Svgl.GitHubLight, Svgl.GitHubDark);
-const SvglOpenCode = createThemedSvglIcon(Svgl.OpenCodeLight, Svgl.OpenCodeDark);
+const SvglOpenCode = createThemedSvglIcon(
+  Svgl.OpenCodeLight,
+  Svgl.OpenCodeDark
+);
 const SvglPHP = createThemedSvglIcon(Svgl.PhpLight, Svgl.PhpDark);
 const SvglReact = createThemedSvglIcon(Svgl.ReactLight, Svgl.ReactDark);
-const SvglShadcnUi = createThemedSvglIcon(Svgl.ShadcnUiLight, Svgl.ShadcnUiDark);
+const SvglShadcnUi = createThemedSvglIcon(
+  Svgl.ShadcnUiLight,
+  Svgl.ShadcnUiDark
+);
 const SvglVercel = createThemedSvglIcon(Svgl.VercelLight, Svgl.VercelDark);
 
 // ─── Primary icon map: SVGL logos ──────────────────────────────────────
 
-export const TECH_ICON_MAP: Record<string, ComponentType<SVGProps<SVGSVGElement>> | object> = {
+export const TECH_ICON_MAP: Record<
+  string,
+  ComponentType<SVGProps<SVGSVGElement>> | object
+> = {
   // Themed icons
   Astro: SvglAstro,
   AWS: SvglAWS,

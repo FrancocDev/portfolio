@@ -18,17 +18,22 @@ const isHome = Astro.url.pathname === "/";
 
     <div class="flex items-center justify-center gap-4">
       {
-        SOCIAL_LINKS.map(link => (
+        SOCIAL_LINKS.map(link =>
           isHome ? (
             <span aria-label={link.name}>
               <link.icon className="size-4" />
             </span>
           ) : (
-            <a href={link.url} aria-label={link.name} target="_blank" rel="noopener noreferrer me">
+            <a
+              href={link.url}
+              aria-label={link.name}
+              target="_blank"
+              rel="noopener noreferrer me"
+            >
               <link.icon className="size-4 duration-150 hover:text-primary" />
             </a>
           )
-        ))
+        )
       }
     </div>
   </div>

@@ -29,7 +29,17 @@ interface Props {
   tags?: string[];
 }
 
-const { title, readTime, description, date, headings, image, modDatetime, category, tags } = Astro.props;
+const {
+  title,
+  readTime,
+  description,
+  date,
+  headings,
+  image,
+  modDatetime,
+  category,
+  tags,
+} = Astro.props;
 
 const formattedDate = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
