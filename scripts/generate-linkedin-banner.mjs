@@ -75,7 +75,7 @@ async function generateLinkedInBanner() {
                   type: "div",
                   props: {
                     style: {
-                      fontSize: "56px",
+                      fontSize: "72px",
                       fontWeight: 700,
                       lineHeight: 1.1,
                       letterSpacing: "-0.02em",
@@ -114,7 +114,7 @@ async function generateLinkedInBanner() {
                   type: "div",
                   props: {
                     style: {
-                      fontSize: "20px",
+                      fontSize: "32px",
                       fontWeight: 400,
                       color: "#52525b",
                     },
