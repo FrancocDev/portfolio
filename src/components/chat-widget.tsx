@@ -9,11 +9,19 @@ const transport = new DefaultChatTransport({ api: "/api/chat" });
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [isAvailable, setIsAvailable] = useState<boolean | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const { messages, sendMessage, isLoading, error } = useChat({
     transport,
   });
+
+  useEffect(() => {
+    fetch("/api/health")
+      .then((res) => res.json())
+      .then((data) => setIsAvailable(data.ok === true))
+      .catch(() => setIsAvailable(false));
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -25,6 +33,8 @@ export function ChatWidget() {
     sendMessage({ text: input });
     setInput("");
   };
+
+  if (isAvailable === false) return null;
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
