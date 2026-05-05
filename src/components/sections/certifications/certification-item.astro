@@ -2,6 +2,7 @@
 import { AwardIcon, ExternalLink } from "lucide-react";
 import type { CollectionEntry } from "astro:content";
 import Badge from "@/components/ui/badge.astro";
+import LinkBtn from "@/components/ui/link-btn.astro";
 
 interface Props {
   certification: CollectionEntry<"certifications">;
@@ -21,15 +22,16 @@ const { certification } = Astro.props;
 
       {
         certification.data.sourceUrl && (
-          <a
+          <LinkBtn
+            ariaLabel="View certificate"
             href={certification.data.sourceUrl}
             target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            variant="default"
+            className="text-xs"
           >
             View certificate
             <ExternalLink className="size-3" />
-          </a>
+          </LinkBtn>
         )
       }
     </div>
