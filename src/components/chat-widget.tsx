@@ -91,7 +91,7 @@ export function ChatWidget() {
                     {isUser ? (
                       text
                     ) : (
-                      <div className="prose prose-sm max-w-none dark:prose-invert">
+                      <div className="prose prose-sm max-w-none dark:prose-invert [&_*]:text-sm">
                         <ReactMarkdown
                           components={{
                             a: ({ node, ...props }) => (
