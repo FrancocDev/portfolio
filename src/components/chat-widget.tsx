@@ -10,7 +10,7 @@ const CHAT_STORAGE_KEY = "chat-widget-messages";
 function getStoredMessages() {
   if (typeof window === "undefined") return [];
   try {
-    const stored = localStorage.getItem(CHAT_STORAGE_KEY);
+    const stored = sessionStorage.getItem(CHAT_STORAGE_KEY);
     return stored ? JSON.parse(stored) : [];
   } catch {
     return [];
@@ -33,7 +33,7 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
   });
 
   useEffect(() => {
-    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
+    sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
   }, [messages]);
 
   useEffect(() => {
