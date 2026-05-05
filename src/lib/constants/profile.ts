@@ -6,13 +6,11 @@ export const PROFILE_INFO = {
   email: "me@francoc.dev",
   resumeUrl: "https://rxresu.me/francocdev/en",
   about: `
-I'm a **Full Stack Developer** with a **Computer Engineering** background, specialized in building modern, scalable web applications and cloud infrastructure.
+I'm a Full Stack Developer with a Computer Engineering background and a product mindset. At Crombie, I inherited an early-stage B2B MVP as the sole developer, stabilized critical user flows, and shipped features — including QuickBooks integrations and billing optimizations — that contributed to a 566% MRR increase.
 
-At **Crombie**, I inherited an early-stage MVP and became the only developer on the project, owning all technical decisions from architecture to deployment. I shipped features that directly contributed to a **566% MRR increase**, integrating complex systems like **Stripe Connect** and **QuickBooks**, while modernizing the codebase for performance and scalability.
+I'm certified by Anthropic in applied AI development and ship AI-powered features in side projects alongside my core work.
 
-I work **AI-augmented**: I use **Claude Code** and **Cursor** to move faster without cutting corners, and I'm certified by **Anthropic** in applied AI development. For me, AI isn't just an autocomplete — it's a tool for rapid prototyping, data-driven product decisions, and shipping features that users actually need.
-
-My goal is to transition into a **Product Engineer** role, where I can combine deep technical expertise with user-centered design and strategic product thinking. I thrive in high-ownership environments, collaborating with teams to build impactful products.
+I'm looking for Full Stack or Product Engineer roles where I can own features end-to-end, from architecture to customer impact.
 `,
 } as const;
 
