@@ -8,12 +8,10 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "02.2025 - Present",
         description: `
-- ♦ Inherited an early-stage MVP as the only developer, taking full technical ownership from architecture to deployment. Shipped features that contributed to a 566.3% MRR increase.
-- ♦ Developed scalable features using Next.js, NestJS, and AWS, including complex Stripe Connect and QuickBooks integrations.
-- ♦ Proposed product changes and UX improvements based on user behavior insights, aligning technical implementation with real user needs.
-- ♦ Leveraged AI-assisted development (Claude Code, Cursor) to accelerate feature delivery and prototype product ideas faster.
-- ♦ Refactored legacy modules to improve API maintainability and system scalability.
-            `,
+- ♦ Inherited an early-stage B2B MVP as the sole developer, taking full technical ownership from architecture to deployment. The platform had critical stability issues across core user flows; I stabilized the codebase by reviewing existing analytics and user behavior patterns, then established a lightweight process to prioritize fixes based on actual product needs rather than assumptions.
+- ♦ Researched competing platforms and analyzed user workflows to identify feature gaps and inefficiencies. Proposed and shipped product improvements — including QuickBooks integrations and billing workflow optimizations — that reduced friction for users and contributed to a 566% MRR increase.
+- ♦ Developed scalable features using Next.js, NestJS, and AWS. Built and maintained cloud infrastructure, authentication flows, and third-party service integrations to support a growing user base while ensuring performance and reliability.
+- ♦ Refactored legacy modules to improve API maintainability and system scalability. Reduced technical debt, established cleaner architectural patterns, and improved the development workflow to enable faster, safer feature delivery.            `,
         skills: [
           "AWS",
           "NestJS",

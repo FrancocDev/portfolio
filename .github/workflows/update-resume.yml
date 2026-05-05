@@ -24,31 +24,54 @@ jobs:
       - name: Fetch PDF URL from rxresume
         id: fetch_url
         run: |
-          echo "→ Calling rxresume API..."
-          RESPONSE=$(curl -s -w "\n%{http_code}" \
-            -H "x-api-key: ${{ secrets.RXRESUME_API_KEY }}" \
-            "${{ secrets.RXRESUME_BASE_URL }}/api/openapi/resumes/${{ secrets.RXRESUME_RESUME_ID }}/pdf")
+          set -euo pipefail
 
-          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
-          BODY=$(echo "$RESPONSE" | head -n -1)
+          START_TIME=$(date +%s)
+          MAX_TOTAL_SECONDS=30
+          MAX_RETRIES=5
+          API_URL="${{ secrets.RXRESUME_BASE_URL }}/api/openapi/resumes/${{ secrets.RXRESUME_RESUME_ID }}/pdf"
 
-          echo "HTTP status: $HTTP_CODE"
-          echo "Response: $BODY"
+          for ((i=0; i<=MAX_RETRIES; i++)); do
+            ELAPSED=$(( $(date +%s) - START_TIME ))
+            if [ "$ELAPSED" -ge "$MAX_TOTAL_SECONDS" ]; then
+              echo "❌ Total elapsed time ($ELAPSED s) exceeded ${MAX_TOTAL_SECONDS}s budget"
+              exit 1
+            fi
 
-          if [ "$HTTP_CODE" != "200" ]; then
-            echo "❌ rxresume returned HTTP $HTTP_CODE"
-            exit 1
-          fi
+            echo "→ Attempt $((i+1))/$((MAX_RETRIES+1)) — calling rxresume API..."
+            RESPONSE=$(curl -s -w "\n%{http_code}" \
+              --max-time "$((MAX_TOTAL_SECONDS - ELAPSED))" \
+              -H "x-api-key: ${{ secrets.RXRESUME_API_KEY }}" \
+              "$API_URL" || true)
 
-          PDF_URL=$(echo "$BODY" | python3 -c "import sys,json; print(json.load(sys.stdin)['url'])")
+            HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+            BODY=$(echo "$RESPONSE" | head -n -1)
 
-          if [ -z "$PDF_URL" ]; then
-            echo "❌ No 'url' field in response"
-            exit 1
-          fi
+            echo "HTTP status: $HTTP_CODE"
+            echo "Response: $BODY"
 
-          echo "✅ PDF URL obtained"
-          echo "pdf_url=$PDF_URL" >> $GITHUB_OUTPUT
+            if [ "$HTTP_CODE" = "200" ]; then
+              PDF_URL=$(echo "$BODY" | python3 -c "import sys,json; print(json.load(sys.stdin)['url'])")
+              if [ -n "$PDF_URL" ]; then
+                echo "✅ PDF URL obtained after $((i+1)) attempt(s)"
+                echo "pdf_url=$PDF_URL" >> "$GITHUB_OUTPUT"
+                exit 0
+              else
+                echo "⚠️ HTTP 200 but no 'url' field"
+              fi
+            else
+              echo "⚠️ rxresume returned HTTP $HTTP_CODE"
+            fi
+
+            if [ "$i" -lt "$MAX_RETRIES" ]; then
+              BACKOFF=$(( 2 ** i ))
+              echo "⏳ Waiting ${BACKOFF}s before retry..."
+              sleep "$BACKOFF"
+            fi
+          done
+
+          echo "❌ All retries exhausted or total time exceeded 30s"
+          exit 1
 
       - name: Download PDF
         run: |
