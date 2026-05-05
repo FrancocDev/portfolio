@@ -9,7 +9,7 @@ const rootDir = path.join(__dirname, "..");
 
 const PROFILE = {
   displayName: "Franco Carrara",
-  role: "Full Stack Developer | Product Engineer | Next.js • NestJS • AWS | AI-Augmented | 566%+ MRR",
+  role: "Full Stack Developer → Product Engineer |  Product-Minded | Next.js • NestJS • AWS",
 };
 
 const fonts = [
@@ -99,25 +99,25 @@ async function generateOgImage(title = "") {
                 },
                 ...(showContext
                   ? [
-                      {
-                        type: "div",
-                        props: {
-                          style: {
-                            marginTop: "20px",
-                            padding: "20px 28px",
-                            backgroundColor: "#18181b",
-                            borderRadius: "12px",
-                            border: "1px solid #27272a",
-                            fontSize: "28px",
-                            fontWeight: 400,
-                            color: "#e4e4e7",
-                            maxWidth: "1000px",
-                            lineHeight: 1.3,
-                          },
-                          children: title,
+                    {
+                      type: "div",
+                      props: {
+                        style: {
+                          marginTop: "20px",
+                          padding: "20px 28px",
+                          backgroundColor: "#18181b",
+                          borderRadius: "12px",
+                          border: "1px solid #27272a",
+                          fontSize: "28px",
+                          fontWeight: 400,
+                          color: "#e4e4e7",
+                          maxWidth: "1000px",
+                          lineHeight: 1.3,
                         },
+                        children: title,
                       },
-                    ]
+                    },
+                  ]
                   : []),
               ],
             },

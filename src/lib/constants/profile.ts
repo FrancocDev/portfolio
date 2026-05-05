@@ -1,5 +1,5 @@
 export const PROFILE_INFO = {
-  role: 'Full Stack Developer | Product Engineer | Next.js • NestJS • AWS | AI-Augmented | 566%+ MRR',
+  role: 'Full Stack Developer → Product Engineer |  Product-Minded | Next.js • NestJS • AWS',
   logo: 'Franco Carrara',
   slogan: 'From commit to customer impact — with code, AI, and product thinking.',
   displayName: "Franco Carrara",
