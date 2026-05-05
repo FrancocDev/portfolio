@@ -1,11 +1,9 @@
 ---
 import { buttonVariants, capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Github } from "lucide-react";
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
-import { GithubIcon } from "@/lib/constants";
-
 import { ExternalLink } from "lucide-react";
 
 import Pattern from "@/components/ui/pattern.astro";
@@ -40,7 +38,7 @@ const pageTitle = `${title} | ${SITE.title}`;
 
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
       <Pattern className="h-14">
-        <div class="relative z-1 mx-2 mt-auto flex w-full items-center justify-between">
+        <div class="relative z-[1] mx-2 mt-auto flex w-full items-center justify-between">
           <LinkBtn ariaLabel="Back btn" href="/projects">
             <ArrowLeft />
           </LinkBtn>
@@ -54,7 +52,7 @@ const pageTitle = `${title} | ${SITE.title}`;
                   variant="default"
                   href={sourceCode}
                 >
-                  <GithubIcon className="size-3" />
+                  <Github className="size-3" />
                   Source
                 </LinkBtn>
               )

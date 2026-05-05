@@ -13,6 +13,7 @@ const { className } = Astro.props;
     // Replace the striped background with dotted pattern
     "before:bg-[image:radial-gradient(var(--pattern-foreground)_2px,_transparent_2px)] before:bg-[size:15px_15px]",
     "before:[--pattern-foreground:var(--color-black)]/5 dark:before:[--pattern-foreground:var(--color-white)]/5",
+    "before:pointer-events-none",
     className,
   ]}
 >
