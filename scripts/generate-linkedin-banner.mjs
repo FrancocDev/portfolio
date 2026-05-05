@@ -68,6 +68,7 @@ async function generateLinkedInBanner() {
                 justifyContent: "center",
                 flex: 1,
                 gap: "16px",
+                paddingLeft: "220px",
               },
               children: [
                 {
