@@ -58,11 +58,13 @@ export const TECH_ICON_MAP: Record<string, ComponentType<SVGProps<SVGSVGElement>
   Vercel: SvglVercel,
 
   // Single icons (no light/dark variants)
+  Appwrite: Svgl.Appwrite,
   Claude: Svgl.ClaudeAI,
   "Claude Code": Svgl.ClaudeAI,
   Cloudflare: Svgl.Cloudflare,
   CSS3: Svgl.CSSNew,
   Discord: Svgl.Discord,
+  Docker: Svgl.Docker,
   Excalidraw: Pencil,
   Git: Svgl.Git,
   Hono: Svgl.Hono,
