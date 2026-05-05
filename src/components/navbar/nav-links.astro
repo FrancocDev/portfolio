@@ -2,6 +2,12 @@
 import { NAV_LINKS } from "@/lib/constants/index";
 import { cn } from "@/lib/utils";
 
+interface Props {
+  className?: string;
+}
+
+const { className } = Astro.props;
+
 const pathname = Astro.url.pathname;
 
 // Remove trailing slash from current pathname if exists
@@ -16,7 +22,7 @@ const isActive = (path: string) => {
 };
 ---
 
-<div class="flex items-center justify-center gap-4">
+<div class={cn("flex items-center justify-center gap-4", className)}>
   {
     NAV_LINKS.map(link => (
       <a

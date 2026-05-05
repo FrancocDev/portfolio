@@ -18,7 +18,7 @@ import { SITE } from "@/lib/config";
 import "@/styles/global.css";
 import BackToTop from "@/components/back-to-top.astro";
 import Toast from "@/components/ui/toast.astro";
-import { ChatWidget } from "@/components/chat-widget";
+import { ChatWidgetWrapper } from "@/components/chat-widget-wrapper";
 
 export interface Props {
   title?: string;
@@ -236,7 +236,7 @@ const structuredData = buildStructuredData();
     <BackToTop />
     <Toast />
     <Analytics />
-    <ChatWidget client:load />
+    <ChatWidgetWrapper client:idle />
   </body>
   <script>
     function initToggleButtons() {
@@ -252,29 +252,21 @@ const structuredData = buildStructuredData();
 
         const content = container.querySelector<HTMLElement>(".description-content");
         const toggleText = button.querySelector<HTMLElement>(".toggle-text");
-        const iconDown = button.querySelector<HTMLElement>(".toggle-icon-down");
-        const iconUp = button.querySelector<HTMLElement>(".toggle-icon-up");
 
         button.addEventListener("click", () => {
           if (!content) return;
 
+          // Toggle the expanded state first — the visual change that matters most
+          const willExpand = !content.classList.contains("expanded");
           content.classList.toggle("expanded");
+          container.classList.toggle("expanded", willExpand);
 
-          if (content.classList.contains("expanded")) {
-            if (toggleText) toggleText.textContent = "Show less";
-            if (iconDown) iconDown.classList.add("hidden");
-            if (iconUp) {
-              iconUp.classList.remove("hidden");
-              iconUp.classList.add("visible");
+          // Yield to main thread before updating text to avoid blocking the paint
+          requestAnimationFrame(() => {
+            if (toggleText) {
+              toggleText.textContent = willExpand ? "Show less" : "Show more";
             }
-          } else {
-            if (toggleText) toggleText.textContent = "Show more";
-            if (iconDown) iconDown.classList.remove("hidden");
-            if (iconUp) {
-              iconUp.classList.add("hidden");
-              iconUp.classList.remove("visible");
-            }
-          }
+          });
         });
       });
     }

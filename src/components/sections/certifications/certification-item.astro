@@ -15,7 +15,7 @@ const { certification } = Astro.props;
   <AwardIcon className="mx-4.5 size-5 shrink-0 text-muted-foreground" />
 
   <div class="flex w-full flex-col gap-y-3 border-l p-4">
-    <div class="flex w-full items-center justify-between text-left select-none">
+    <div class="flex w-full items-start justify-between text-left select-none">
       <h3 class="text-lg font-semibold">
         {certification.data.title}
       </h3>
@@ -37,7 +37,7 @@ const { certification } = Astro.props;
     </div>
 
     <div
-      class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground md:text-sm"
+      class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
     >
       <span>{certification.data.issuer}</span>
       <span>•</span>

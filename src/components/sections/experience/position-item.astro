@@ -65,11 +65,12 @@ const { position } = Astro.props;
     max-height: fit-content;
   }
 
-  .description-container .toggle-icon-up.visible {
-    display: block;
+  /* Icon visibility driven by container state — no JS class toggling needed */
+  .description-container:not(.expanded) .toggle-icon-up {
+    display: none;
   }
 
-  .description-container .toggle-icon-down.hidden {
+  .description-container.expanded .toggle-icon-down {
     display: none;
   }
 </style>

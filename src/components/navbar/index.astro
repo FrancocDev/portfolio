@@ -2,6 +2,7 @@
 import ModeToggle from "@/components/mode-toggle.astro";
 import NavLinks from "./nav-links.astro";
 import { PROFILE_INFO } from "@/lib/constants/profile";
+import { Menu, X } from "lucide-react";
 
 interface Props {
   className?: string;
@@ -23,9 +24,56 @@ const { className } = Astro.props;
       <h1 class="text-xl font-bold">{PROFILE_INFO.logo}</h1>
     </a>
 
-    <div class="flex items-center justify-center gap-4">
+    <div class="hidden md:flex items-center justify-center gap-4">
       <NavLinks />
       <ModeToggle />
     </div>
+
+    <div class="flex md:hidden items-center gap-2">
+      <ModeToggle />
+      <button
+        id="mobile-menu-toggle"
+        class="p-2 -mr-2 text-foreground/70 hover:text-primary transition-colors"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <Menu id="menu-icon" className="h-6 w-6" />
+        <X id="close-icon" className="h-6 w-6 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b screen-line-after z-40 px-4 py-4 md:hidden"
+  >
+    <NavLinks className="flex-col items-start gap-4" />
   </div>
 </nav>
+
+<script is:inline>
+  document.addEventListener("click", (e) => {
+    const toggle = e.target.closest("#mobile-menu-toggle");
+    if (!toggle) return;
+
+    const menu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+    const closeIcon = document.getElementById("close-icon");
+    if (!menu) return;
+
+    const isOpen = !menu.classList.contains("hidden");
+    if (isOpen) {
+      menu.classList.add("hidden");
+      menu.classList.remove("flex");
+      menuIcon?.classList.remove("hidden");
+      closeIcon?.classList.add("hidden");
+      toggle.setAttribute("aria-expanded", "false");
+    } else {
+      menu.classList.remove("hidden");
+      menu.classList.add("flex");
+      menuIcon?.classList.add("hidden");
+      closeIcon?.classList.remove("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+</script>

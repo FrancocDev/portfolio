@@ -26,7 +26,7 @@ import { buttonVariants, cn } from "@/lib/utils";
 
       // Check scroll position on page load and scroll events
       handleScroll();
-      window.addEventListener("scroll", handleScroll);
+      window.addEventListener("scroll", handleScroll, { passive: true });
     }
 
     // Initialize the back to top functionality
