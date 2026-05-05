@@ -49,9 +49,8 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "10.2022 – 07.2024",
         description: `
-- ♦ Built landing pages and internal management systems (CRUDs) for enterprise clients, handling full development from requirements to deployment.
-- ♦ Delivered reliable business tools that streamlined internal operations and remain in active production today.
-            `,
+- ♦ Built and maintained client-facing landing pages and internal management systems with role-based authentication, operational reporting, and automated PDF generation. Delivered production systems that replaced manual workflows for enterprise clients and remain in active use today.
+          `,
         skills: [
           "CSS3",
           "HTML5",
