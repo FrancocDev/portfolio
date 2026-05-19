@@ -196,7 +196,7 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
 
       recordDownload();
 
-      window.va?.track("resume_download");
+      window.umami?.track("resume_download");
 
       const link = document.createElement("a");
       link.href = "/franco-carrara-resume.pdf";
@@ -216,6 +216,6 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
     if (!eventName) return;
     const props: Record<string, string> = {};
     if (el.dataset.trackName) props.name = el.dataset.trackName;
-    window.va?.track(eventName, props);
+    window.umami?.track(eventName, props);
   });
 </script>

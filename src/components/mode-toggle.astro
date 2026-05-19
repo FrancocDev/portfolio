@@ -53,7 +53,7 @@ import { cn, buttonVariants } from "@/lib/utils";
       const isDarkMode = document.documentElement.classList.contains("dark");
       const newTheme = isDarkMode ? "light" : "dark";
       setThemeAppearance(newTheme);
-      window.va?.track("theme_toggle", { theme: newTheme });
+      window.umami?.track("theme_toggle", { theme: newTheme });
     };
 
     // Add click event listener

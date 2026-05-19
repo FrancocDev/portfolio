@@ -54,6 +54,6 @@ const isActive = (path: string) => {
     const el = e.target.closest("a[data-track='nav_click']");
     if (!el) return;
     const label = el.dataset.trackName;
-    window.va?.track("nav_click", { link: label });
+    window.umami?.track("nav_click", { link: label });
   });
 </script>

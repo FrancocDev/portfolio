@@ -9,7 +9,6 @@ import { getImage } from "astro:assets";
 import ImgAvatar from "@/assets/franco-avatar.png";
 
 import { ClientRouter } from "astro:transitions";
-import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
 import { SITE } from "@/lib/config";
@@ -147,6 +146,7 @@ const avatarAvif = await getImage({
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={avatarAvif.src} fetchpriority="high" />
     <link rel="canonical" href={canonicalURL} />
+    <script defer src="https://umami.francoc.dev/script.js" data-website-id="577b51fd-d191-40f8-88a4-4417a1ad1d84"></script>
     <meta name="generator" content={Astro.generator} />
 
     <!-- General Meta Tags -->
@@ -268,7 +268,6 @@ const avatarAvif = await getImage({
     <slot />
     <BackToTop />
     <Toast />
-    <Analytics />
     <ChatWidgetRoot client:idle />
   </body><script>
     function initToggleButtons() {

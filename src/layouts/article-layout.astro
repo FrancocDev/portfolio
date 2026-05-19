@@ -142,7 +142,7 @@ const pageTitle = `${title} | ${SITE.title}`;
 
         if (!articleReadTracked && scrolled >= 90) {
           articleReadTracked = true;
-          window.va?.track("article_read", { title: articleTitle });
+          window.umami?.track("article_read", { title: articleTitle });
         }
 
         if (document) {
@@ -187,7 +187,7 @@ const pageTitle = `${title} | ${SITE.title}`;
 
       await navigator.clipboard.writeText(text || "");
 
-      window.va?.track("code_copy", { title: articleTitle });
+      window.umami?.track("code_copy", { title: articleTitle });
 
       button.innerText = "Copied!";
 

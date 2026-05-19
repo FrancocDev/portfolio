@@ -46,6 +46,6 @@ const isHome = Astro.url.pathname === "/";
     const el = e.target.closest("a[data-track='footer_social_click']");
     if (!el) return;
     const name = el.dataset.trackName;
-    window.va?.track("footer_social_click", { name });
+    window.umami?.track("footer_social_click", { name });
   });
 </script>

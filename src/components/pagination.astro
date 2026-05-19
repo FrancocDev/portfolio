@@ -46,6 +46,6 @@ const { page } = Astro.props;
     );
     if (!el) return;
     const direction = el.getAttribute("aria-label") === "Previous" ? "prev" : "next";
-    window.va?.track("pagination_click", { direction });
+    window.umami?.track("pagination_click", { direction });
   });
 </script>
