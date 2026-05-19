@@ -18,7 +18,7 @@ import { SITE } from "@/lib/config";
 import "@/styles/global.css";
 import BackToTop from "@/components/back-to-top.astro";
 import Toast from "@/components/ui/toast.astro";
-import { ChatWidgetWrapper } from "@/components/chat-widget-wrapper";
+import { ChatWidgetRoot } from "@/components/chat-widget-root";
 
 export interface Props {
   title?: string;
@@ -261,7 +261,7 @@ const structuredData = buildStructuredData();
     <BackToTop />
     <Toast />
     <Analytics />
-    <ChatWidgetWrapper client:idle />
+    <ChatWidgetRoot client:idle />
   </body><script>
     function initToggleButtons() {
       const toggleButtons = document.querySelectorAll<HTMLElement>(

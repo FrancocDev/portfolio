@@ -1,14 +1,8 @@
 import type { APIRoute } from "astro";
-import { createOpenAI } from "@ai-sdk/openai";
-import { convertToModelMessages, streamText } from "ai";
+import { createChatRoute } from "@francocdev/ai-chat-widget/server";
 import { getCollection } from "astro:content";
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { EDUCATION } from "@/lib/constants/education";
-
-const groq = createOpenAI({
-  baseURL: "https://api.groq.com/openai/v1",
-  apiKey: import.meta.env.GROQ_API_KEY,
-});
 
 export const prerender = false;
 
@@ -128,16 +122,11 @@ ${toolsText || "No tools listed."}
 - Keep responses warm and conversational. Use markdown for formatting when helpful.`;
 }
 
-export const POST: APIRoute = async ({ request }) => {
-  const { messages } = await request.json();
+const handler = createChatRoute({
+  apiKey: import.meta.env.GROQ_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1",
+  model: "llama-3.3-70b-versatile",
+  systemPrompt: buildSystemPrompt,
+});
 
-  const system = await buildSystemPrompt();
-
-  const result = streamText({
-    model: groq("llama-3.3-70b-versatile"),
-    system,
-    messages: await convertToModelMessages(messages),
-  });
-
-  return result.toUIMessageStreamResponse();
-};
+export const POST: APIRoute = ({ request }) => handler(request);
