@@ -8,7 +8,7 @@ const UI_STORAGE_KEY = "chat-widget-ui-state";
 function getInitialUIState() {
   if (typeof window === "undefined") return { isOpen: false, loaded: false };
   try {
-    const stored = sessionStorage.getItem(UI_STORAGE_KEY);
+    const stored = localStorage.getItem(UI_STORAGE_KEY);
     return stored ? JSON.parse(stored) : { isOpen: false, loaded: false };
   } catch {
     return { isOpen: false, loaded: false };
@@ -20,7 +20,7 @@ export function ChatWidgetWrapper() {
   const { isOpen, loaded } = uiState;
 
   useEffect(() => {
-    sessionStorage.setItem(UI_STORAGE_KEY, JSON.stringify(uiState));
+    localStorage.setItem(UI_STORAGE_KEY, JSON.stringify(uiState));
   }, [uiState]);
 
   const handleToggle = useCallback(() => {
@@ -34,7 +34,7 @@ export function ChatWidgetWrapper() {
 
   return (
     <div className="fixed right-6 bottom-6 z-50 flex flex-col items-end gap-3">
-      {loaded && (
+      {loaded && isOpen && (
         <Suspense fallback={null}>
           <ChatWidgetLazy isOpen={isOpen} onToggle={handleToggle} />
         </Suspense>

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 const transport = new DefaultChatTransport({ api: "/api/chat" });
@@ -10,7 +10,7 @@ const CHAT_STORAGE_KEY = "chat-widget-messages";
 function getStoredMessages() {
   if (typeof window === "undefined") return [];
   try {
-    const stored = sessionStorage.getItem(CHAT_STORAGE_KEY);
+    const stored = localStorage.getItem(CHAT_STORAGE_KEY);
     return stored ? JSON.parse(stored) : [];
   } catch {
     return [];
@@ -27,13 +27,13 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [initialMessages] = useState(getStoredMessages);
 
-  const { messages, sendMessage, isLoading, error } = useChat({
+  const { messages, sendMessage, isLoading, error, setMessages } = useChat({
     transport,
-    initialMessages,
+    messages: initialMessages,
   });
 
   useEffect(() => {
-    sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
   }, [messages]);
 
   useEffect(() => {
@@ -45,6 +45,11 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
     if (!input.trim() || isLoading) return;
     sendMessage({ text: input });
     setInput("");
+  };
+
+  const handleClear = () => {
+    setMessages([]);
+    localStorage.removeItem(CHAT_STORAGE_KEY);
   };
 
   return (
@@ -64,12 +69,21 @@ export default function ChatWidget({ onToggle }: ChatWidgetProps) {
             </p>
           </div>
         </div>
-        <button
-          onClick={onToggle}
-          className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            onClick={handleClear}
+            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            title="Clear chat"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+          <button
+            onClick={onToggle}
+            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
       {/* Messages */}
