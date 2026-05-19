@@ -6,7 +6,7 @@ export function ChatWidgetRoot() {
       config={{
         apiEndpoint: "/api/chat",
         title: "Ask about me",
-        subtitle: "Powered by my own NPM package",
+        subtitle: "Powered by @francocdev/ai-chat-widget",
         placeholder: "Ask something...",
         emptyStateMessage:
           "Ask me anything about Franco — his work, skills, or experience.",
