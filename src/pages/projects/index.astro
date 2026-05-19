@@ -52,6 +52,9 @@ const sideProjects = projects
 const hobbyProjects = projects
   .filter(project => project.data.type === "hobby")
   .sort(sortByRelevance);
+const libraryProjects = projects
+  .filter(project => project.data.type === "library")
+  .sort(sortByRelevance);
 ---
 
 <PageLayout
@@ -98,6 +101,21 @@ const hobbyProjects = projects
             <BoxTitle>Hobby Projects</BoxTitle>
           </BoxHeader>
           {hobbyProjects.map(item => (
+            <ProjectItem project={item} />
+          ))}
+        </Box>
+      </>
+    )
+  }
+  {
+    libraryProjects.length > 0 && (
+      <>
+        <Pattern />
+        <Box>
+          <BoxHeader>
+            <BoxTitle>Open Source</BoxTitle>
+          </BoxHeader>
+          {libraryProjects.map(item => (
             <ProjectItem project={item} />
           ))}
         </Box>

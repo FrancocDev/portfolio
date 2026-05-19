@@ -14,7 +14,7 @@
   },
   "files": ["dist/"],
   "scripts": {
-    "build": "bun build --target node --format esm --outdir dist src/brand.ts src/result.ts src/option.ts && tsc --project tsconfig.build.json --emitDeclarationOnly",
+    "build": "bun build --target node --format esm --outdir dist src/index.ts src/brand.ts src/result.ts src/option.ts src/builder.ts src/guards.ts src/match.ts && tsc --project tsconfig.build.json --emitDeclarationOnly",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "bun run build && bun run test && bun run typecheck"
