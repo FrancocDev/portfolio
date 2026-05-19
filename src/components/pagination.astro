@@ -38,3 +38,14 @@ const { page } = Astro.props;
     </nav>
   )
 }
+
+<script>
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest(
+      "nav[aria-label='Pagination'] a[aria-label]"
+    );
+    if (!el) return;
+    const direction = el.getAttribute("aria-label") === "Previous" ? "prev" : "next";
+    window.va?.track("pagination_click", { direction });
+  });
+</script>

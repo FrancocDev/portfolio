@@ -14,6 +14,7 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
   <div class="shrink-0">
     <div class="relative z-1 mx-0.5 my-1">
       <Avatar
+        priority
         className="size-20 rounded-full ring-1 ring-border ring-offset-2 ring-offset-background sm:size-28"
       />
     </div>
@@ -68,6 +69,8 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
         target="_blank"
         rel="noopener noreferrer"
         class="underline underline-offset-4"
+        data-track="external_link_click"
+        data-track-name="crombie"
       >
         Crombie
       </a>
@@ -80,6 +83,7 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
         target="_blank"
         rel="noopener noreferrer"
         class="underline underline-offset-4"
+        data-track="resume_view"
       >
         View
       </a>
@@ -100,6 +104,7 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
         target="_blank"
         rel="noopener noreferrer"
         class="underline underline-offset-4"
+        data-track="contact_email_click"
       >
         me@francoc.dev
       </a>
@@ -113,6 +118,8 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
         class="underline underline-offset-4"
         target="_blank"
         rel="noopener noreferrer me"
+        data-track="external_link_click"
+        data-track-name="linkedin"
       >
         LinkedIn
       </a>
@@ -126,6 +133,8 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
         class="underline underline-offset-4"
         target="_blank"
         rel="noopener noreferrer me"
+        data-track="external_link_click"
+        data-track-name="github"
       >
         GitHub
       </a>
@@ -187,6 +196,8 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
 
       recordDownload();
 
+      window.va?.track("resume_download");
+
       const link = document.createElement("a");
       link.href = "/franco-carrara-resume.pdf";
       link.download = "Franco Carrara - Resume.pdf";
@@ -195,5 +206,16 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
       document.body.removeChild(link);
       window.__toast?.("Downloading resume…", "success");
     });
+  });
+
+  // Track clicks on elements with data-track attribute
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-track]");
+    if (!el) return;
+    const eventName = el.dataset.track;
+    if (!eventName) return;
+    const props: Record<string, string> = {};
+    if (el.dataset.trackName) props.name = el.dataset.trackName;
+    window.va?.track(eventName, props);
   });
 </script>

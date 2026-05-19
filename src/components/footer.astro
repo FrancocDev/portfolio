@@ -29,6 +29,8 @@ const isHome = Astro.url.pathname === "/";
               aria-label={link.name}
               target="_blank"
               rel="noopener noreferrer me"
+              data-track="footer_social_click"
+              data-track-name={link.name}
             >
               <link.icon className="size-4 duration-150 hover:text-primary" />
             </a>
@@ -38,3 +40,12 @@ const isHome = Astro.url.pathname === "/";
     </div>
   </div>
 </footer>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a[data-track='footer_social_click']");
+    if (!el) return;
+    const name = el.dataset.trackName;
+    window.va?.track("footer_social_click", { name });
+  });
+</script>

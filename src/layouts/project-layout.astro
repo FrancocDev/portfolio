@@ -113,3 +113,20 @@ const pageTitle = `${title} | ${SITE.title}`;
     <Footer />
   </div>
 </Layout>
+
+<script define:vars={{ projectTitle: title }}>
+  document.addEventListener("astro:page-load", () => {
+    window.va?.track("project_view", { project: projectTitle });
+  });
+
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a[aria-label]");
+    if (!el) return;
+    const label = el.getAttribute("aria-label");
+    if (label === "Source code") {
+      window.va?.track("project_source_click", { project: projectTitle });
+    } else if (label === "Deployed App") {
+      window.va?.track("project_preview_click", { project: projectTitle });
+    }
+  });
+</script>

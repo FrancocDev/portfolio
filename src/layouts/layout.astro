@@ -1,13 +1,12 @@
 ---
 import "@fontsource/geist-sans";
-import "@fontsource/geist-sans/500.css";
-import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-sans/700.css";
-import "@fontsource/geist-sans/800.css";
-import "@fontsource/geist-sans/900.css";
-import "@fontsource/roboto-condensed/600.css";
-import "@fontsource/roboto-condensed/400.css";
-import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/roboto-condensed/latin-400.css";
+import "@fontsource/roboto-condensed/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+
+import { getImage } from "astro:assets";
+import ImgAvatar from "@/assets/franco-avatar.png";
 
 import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
@@ -131,6 +130,14 @@ function buildStructuredData() {
 }
 
 const structuredData = buildStructuredData();
+
+// Pre-compute optimized avatar URL for preload hint (LCP optimization)
+const avatarAvif = await getImage({
+  src: ImgAvatar,
+  format: "avif",
+  width: 200,
+  quality: "mid",
+});
 ---
 
 <html lang="en" class="scroll-smooth">
@@ -138,6 +145,7 @@ const structuredData = buildStructuredData();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href={avatarAvif.src} fetchpriority="high" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 

@@ -109,7 +109,9 @@ const pageTitle = `${title} | ${SITE.title}`;
   <Footer />
 </Layout>
 
-<script>
+<script define:vars={{ articleTitle: title }}>
+  let articleReadTracked = false;
+
   document.addEventListener("astro:page-load", () => {
     function createProgressBar() {
       const progressContainer = document.createElement("div");
@@ -137,6 +139,11 @@ const pageTitle = `${title} | ${SITE.title}`;
           document.documentElement.scrollHeight -
           document.documentElement.clientHeight;
         const scrolled = Math.ceil((winScroll / height) * 100);
+
+        if (!articleReadTracked && scrolled >= 90) {
+          articleReadTracked = true;
+          window.va?.track("article_read", { title: articleTitle });
+        }
 
         if (document) {
           const myBar = document.getElementById("myBar");
@@ -179,6 +186,8 @@ const pageTitle = `${title} | ${SITE.title}`;
       let text = code?.innerText;
 
       await navigator.clipboard.writeText(text || "");
+
+      window.va?.track("code_copy", { title: articleTitle });
 
       button.innerText = "Copied!";
 
