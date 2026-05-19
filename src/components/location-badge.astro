@@ -1,0 +1,42 @@
+---
+---
+
+<span
+  class="group cursor-default font-mono text-xs leading-none text-muted-foreground transition-colors hover:text-foreground"
+>
+  Santa Fe, Argentina ·
+  <span class="relative inline-block leading-none">
+    <span
+      class="opacity-100 transition-opacity duration-200 group-hover:opacity-0"
+    >
+      GMT-3
+    </span>
+    <span
+      class="absolute left-0 top-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+      id="argentina-time"
+    >
+      --:--
+    </span>
+  </span>
+</span>
+
+<script is:inline>
+  (function () {
+    const TZ = "America/Argentina/Buenos_Aires";
+
+    function update() {
+      const el = document.getElementById("argentina-time");
+      if (!el) return;
+      const time = new Date().toLocaleTimeString("en-US", {
+        timeZone: TZ,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      el.textContent = time;
+    }
+
+    update();
+    setInterval(update, 60_000);
+  })();
+</script>

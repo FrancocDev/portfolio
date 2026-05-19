@@ -2,6 +2,7 @@
 import Avatar from "@/components/ui/avatar.astro";
 import Box from "@/components/box/index.astro";
 import BoxContent from "@/components/box/content.astro";
+import LocationBadge from "@/components/location-badge.astro";
 
 import { PROFILE_INFO } from "@/lib/constants/profile";
 import { Briefcase, FileText, Mail } from "lucide-react";
@@ -34,6 +35,10 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
         <p class="text-sm !font-normal">
           {PROFILE_INFO.role}
         </p>
+      </div>
+
+      <div class="pl-4 pt-0.5">
+        <LocationBadge />
       </div>
     </div>
   </div>
