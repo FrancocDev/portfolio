@@ -14,7 +14,7 @@
         "@fontsource/geist-sans": "^5.2.5",
         "@fontsource/jetbrains-mono": "^5.2.5",
         "@fontsource/roboto-condensed": "^5.2.5",
-        "@francocdev/ai-chat-widget": "^0.4.1",
+        "@francocdev/ai-chat-widget": "^0.4.2",
         "@resvg/resvg-js": "^2.6.2",
         "@ridemountainpig/svgl-react": "^1.0.16",
         "@tailwindcss/typography": "^0.5.16",
@@ -202,7 +202,7 @@
 
     "@fontsource/roboto-condensed": ["@fontsource/roboto-condensed@5.2.5", "", {}, "sha512-FVubmVJpZ2js2+nCBEA3IOHhAgWmZ2/YKvTae0X25jlxbd85umOOvUIY6FL6OMpUvIgvwOImS9l0GJjzEPk+mg=="],
 
-    "@francocdev/ai-chat-widget": ["@francocdev/ai-chat-widget@0.4.1", "", { "dependencies": { "focus-trap-react": "^12.0.2", "react-markdown": "^10.1.0", "react-syntax-highlighter": "^16.1.1" }, "peerDependencies": { "@ai-sdk/openai": "^3.0.0", "@ai-sdk/react": "^3.0.0", "ai": "^6.0.0", "lucide-react": "^0.484.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" } }, "sha512-++4lNTkJyVWMudjZURNbbXfx2U2dvz5O6R5FSD0xhQ7ceayYfUXRv31PQIHYD/kLXYrmGwLJnhUHMbsiLnS7bg=="],
+    "@francocdev/ai-chat-widget": ["@francocdev/ai-chat-widget@0.4.2", "", { "dependencies": { "focus-trap-react": "^12.0.2", "react-markdown": "^10.1.0", "react-syntax-highlighter": "^16.1.1" }, "peerDependencies": { "@ai-sdk/openai": "^3.0.0", "@ai-sdk/react": "^3.0.0", "ai": "^6.0.0", "lucide-react": "^0.484.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" } }, "sha512-tenXHktcM0Cw4dtKKCbScXfwIn7X8sppNanONawy1wCDbYJcxJYECr7zXfeyi7CjxAL1gx+F5YYYsMfaObzUJg=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.1", "", {}, "sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA=="],
 
