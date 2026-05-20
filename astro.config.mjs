@@ -15,7 +15,7 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [react(), mdx(), sitemap()],
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
   vite: {
     plugins: [tailwindcss()],
