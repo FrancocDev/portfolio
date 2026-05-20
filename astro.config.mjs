@@ -18,6 +18,28 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: "fix-react-syntax-highlighter-imports",
+        enforce: "pre",
+        resolveId(source, importer) {
+          if (
+            importer?.includes("react-syntax-highlighter") &&
+            /^highlight\.js\/lib\//.test(source) &&
+            !source.endsWith(".js")
+          ) {
+            return this.resolve(source + ".js", importer, { skipSelf: true });
+          }
+        },
+      },
+    ],
+    ssr: {
+      noExternal: [
+        "@francocdev/ai-chat-widget",
+        "react-syntax-highlighter",
+        "highlight.js",
+      ],
+    },
   },
 });

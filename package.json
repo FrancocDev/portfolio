@@ -18,8 +18,8 @@
     "sync:all": "node scripts/rxresume-sync.mjs all"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^3.0.60",
-    "@ai-sdk/react": "^3.0.177",
+    "@ai-sdk/openai": "^3.0.64",
+    "@ai-sdk/react": "^3.0.187",
     "@astrojs/mdx": "^4.2.1",
     "@astrojs/react": "^4.2.1",
     "@astrojs/sitemap": "^3.7.1",
@@ -27,7 +27,7 @@
     "@fontsource/geist-sans": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/roboto-condensed": "^5.2.5",
-    "@francocdev/ai-chat-widget": "^0.3.6",
+    "@francocdev/ai-chat-widget": "^0.4.1",
     "@resvg/resvg-js": "^2.6.2",
     "@ridemountainpig/svgl-react": "^1.0.16",
     "@tailwindcss/typography": "^0.5.16",
@@ -37,7 +37,7 @@
     "@typescript-eslint/parser": "^8.28.0",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^2.0.0",
-    "ai": "^6.0.175",
+    "ai": "^6.0.185",
     "astro": "^5.5.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
