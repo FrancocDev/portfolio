@@ -147,7 +147,7 @@ const avatarAvif = await getImage({
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={avatarAvif.src} fetchpriority="high" />
     <link rel="canonical" href={canonicalURL} />
-    <script defer src="https://umami.francoc.dev/script.js" data-website-id="577b51fd-d191-40f8-88a4-4417a1ad1d84"></script>
+    <script defer src="/_umami/script.js" data-website-id="577b51fd-d191-40f8-88a4-4417a1ad1d84" data-host-url="/_umami"></script>
     <meta name="generator" content={Astro.generator} />
 
     <!-- General Meta Tags -->
@@ -161,12 +161,7 @@ const avatarAvif = await getImage({
       )
     }
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title="RSS Feed"
-      href="/rss.xml"
-    />
+
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={pageType} />

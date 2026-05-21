@@ -1,22 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-const blog = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/blog" }),
-  schema: () =>
-    z.object({
-      pubDatetime: z.date(),
-      series: z.string().optional(),
-      image: z.string().optional(),
-      title: z.string(),
-      draft: z.boolean().optional(),
-      modDatetime: z.date().optional(),
-      tags: z.array(z.string()).default(["others"]),
-      category: z.string(),
-      description: z.string(),
-    }),
-});
-
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/projects" }),
   schema: () =>
@@ -72,4 +56,4 @@ const tools = defineCollection({
     }),
 });
 
-export const collections = { blog, projects, certifications, techs, tools };
+export const collections = { projects, certifications, techs, tools };
