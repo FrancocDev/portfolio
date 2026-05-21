@@ -3,6 +3,7 @@ import Pattern from "@/components/ui/pattern.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
 import Box from "@/components/box/index.astro";
+import BoxContent from "@/components/box/content.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import { getCollection } from "astro:content";
@@ -62,6 +63,14 @@ const libraryProjects = projects
   title="My Projects"
   ogImage="/og.png"
 >
+  <Pattern />
+  <Box>
+    <BoxContent>
+      <p>
+        This is a collection of things I have built, ranging from production-grade applications to experimental side projects and open-source libraries. Projects are organized by category: Core projects are my main production work, Side Hustles are commercial or client-driven efforts, Hobby Projects explore new ideas and technologies, and Open Source libraries give back to the developer community.
+      </p>
+    </BoxContent>
+  </Box>
   {
     coreProjects.length > 0 && (
       <>

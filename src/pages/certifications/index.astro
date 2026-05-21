@@ -3,6 +3,7 @@ import Pattern from "@/components/ui/pattern.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
 import Box from "@/components/box/index.astro";
+import BoxContent from "@/components/box/content.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import { getCollection } from "astro:content";
@@ -49,6 +50,13 @@ const sortedCertifications = certifications.sort((a, b) => {
   ogImage="/og.png"
 >
   <Pattern />
+  <Box>
+    <BoxContent>
+      <p>
+        This page lists professional certifications I have earned across cloud platforms, development frameworks, and engineering practices. Each certification is ranked by a dynamic relevance score that combines the credential weight with recency, so the most current and valuable certifications always appear first. Use the sort to explore by issuer or category.
+      </p>
+    </BoxContent>
+  </Box>
   <Box>
     <BoxHeader>
       <BoxTitle>Verified Learning</BoxTitle>
