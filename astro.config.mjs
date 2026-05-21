@@ -12,8 +12,13 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
   site: 'https://francoc.dev',
   output: 'server',
+  trailingSlash: 'never',
   adapter: vercel(),
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap({
+    filter: (page) =>
+      page !== 'https://francoc.dev/api/chat' &&
+      !page.startsWith('https://francoc.dev/articles/'),
+  })],
   build: {
     inlineStylesheets: 'always',
   },
