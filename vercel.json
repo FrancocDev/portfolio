@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/_umami/:path*",
+      "destination": "https://umami.francoc.dev/:path*"
+    }
+  ]
+}
