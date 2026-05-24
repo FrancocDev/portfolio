@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { ChatWidgetProvider, ChatTrigger } from "@francocdev/ai-chat-widget";
-import { cn } from "@/lib/utils";
 import { ContactFormTool } from "./contact-form-tool";
 
 const lightTheme = {
@@ -64,28 +63,7 @@ export function ChatWidgetRoot() {
         },
       }}
     >
-      <ChatTrigger
-        className={cn(
-          "!fixed !z-50",
-          "!right-16 !bottom-[4rem]",
-          "lg:!left-[calc(100vw/2+400px-3rem)] lg:!right-auto",
-          "[&_button]:!h-10 [&_button]:!w-10",
-          "[&_button]:!rounded-md",
-          "[&_button]:!inline-flex [&_button]:!items-center [&_button]:!justify-center",
-          "[&_button]:!bg-primary [&_button]:!text-primary-foreground",
-          "[&_button]:hover:!bg-primary/90",
-          "[&_button]:!transition-colors [&_button]:!duration-150",
-          "[&_button]:!focus-visible:outline-none",
-          "[&_button]:!focus-visible:ring-2 [&_button]:!focus-visible:ring-ring",
-          "[&_button]:!focus-visible:ring-offset-2",
-          "[&_button]:disabled:!pointer-events-none [&_button]:disabled:!opacity-50",
-          "[&_button]:!cursor-pointer",
-          "[&_button]:!border-none [&_button]:!shadow-none",
-          "[&_button_svg]:!pointer-events-none",
-          "[&_button_svg]:!size-4",
-          "[&_button_svg]:!shrink-0"
-        )}
-      />
+      <ChatTrigger />
     </ChatWidgetProvider>
   );
 }
