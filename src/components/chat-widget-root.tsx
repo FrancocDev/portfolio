@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChatWidgetProvider, ChatTrigger } from "@francocdev/ai-chat-widget";
+import { cn } from "@/lib/utils";
 import { ContactFormTool } from "./contact-form-tool";
 
 const lightTheme = {
@@ -63,7 +64,20 @@ export function ChatWidgetRoot() {
         },
       }}
     >
-      <ChatTrigger />
+      <ChatTrigger
+        className={cn(
+          // Override button styles to match the portfolio design system
+          // Same size and colors as the back-to-top button
+          "[&_button]:!h-10 [&_button]:!w-10",
+          "[&_button]:!rounded-md",
+          "[&_button]:!bg-primary [&_button]:!text-primary-foreground",
+          "[&_button]:hover:!bg-primary/90",
+          "[&_button]:!border-none [&_button]:!shadow-none",
+          "[&_button]:!transition-colors [&_button]:!duration-150",
+          "[&_button]:disabled:!pointer-events-none [&_button]:disabled:!opacity-50",
+          "[&_button_svg]:!size-4"
+        )}
+      />
     </ChatWidgetProvider>
   );
 }
