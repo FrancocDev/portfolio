@@ -1,5 +1,7 @@
 import type { APIRoute } from "astro";
 import { createChatRoute } from "@francocdev/ai-chat-widget/server";
+import { tool } from "ai";
+import { z } from "zod";
 import { getCollection } from "astro:content";
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { EDUCATION } from "@/lib/constants/education";
@@ -7,9 +9,8 @@ import { EDUCATION } from "@/lib/constants/education";
 export const prerender = false;
 
 async function buildSystemPrompt(): Promise<string> {
-  const [projects, articles, certifications, techs, tools] = await Promise.all([
+  const [projects, certifications, techs, tools] = await Promise.all([
     getCollection("projects"),
-    getCollection("blog"),
     getCollection("certifications"),
     getCollection("techs"),
     getCollection("tools"),
@@ -19,14 +20,6 @@ async function buildSystemPrompt(): Promise<string> {
     .map(p => {
       const tags = p.data.tags?.length ? `Tags: ${p.data.tags.join(", ")}` : "";
       return `- **${p.data.name}** (${p.data.type} project) — ${p.data.description}. Technologies: ${p.data.technologies.join(", ")}. ${tags}`;
-    })
-    .join("\n");
-
-  const articlesText = articles
-    .filter(a => !a.data.draft)
-    .map(a => {
-      const series = a.data.series ? ` (Series: ${a.data.series})` : "";
-      return `- **${a.data.title}** — ${a.data.description}. Category: ${a.data.category}.${series}`;
     })
     .join("\n");
 
@@ -96,10 +89,6 @@ ${educationText || "No education listed."}
 
 ${projectsText || "No projects listed."}
 
-## Articles / Blog Posts
-
-${articlesText || "No articles listed."}
-
 ## Certifications
 
 ${certificationsText || "No certifications listed."}
@@ -119,14 +108,23 @@ ${toolsText || "No tools listed."}
 - **Do NOT list everything.** Pick only the most relevant 1-2 items. If asked about skills, mention 3-5 key ones, not the full list.
 - If asked something not covered by the portfolio data, say you don't have that information and offer to answer something you do know about.
 - Never make up facts about Franco that aren't in the data above.
-- Keep responses warm and conversational. Use markdown for formatting when helpful.`;
+- Keep responses warm and conversational. Use markdown for formatting when helpful.
+- **Contact**: If a visitor asks how to contact Franco, or wants to get in touch, send a message, collaborate, or anything related to contacting, you MUST use the showContactForm tool. Do NOT give an email address — the form is the preferred contact method.
+- After the user fills out and submits the contact form, acknowledge their message warmly and tell them you'll get back to them soon.`;
 }
+
+const showContactForm = tool({
+  description:
+    "Show an inline contact form when the visitor wants to get in touch with Franco. Use this for any question about contacting, collaborating, or sending a message. Do not give an email address directly.",
+  inputSchema: z.object({}),
+});
 
 const handler = createChatRoute({
   apiKey: import.meta.env.GROQ_API_KEY,
   baseURL: "https://api.groq.com/openai/v1",
   model: "llama-3.3-70b-versatile",
   systemPrompt: buildSystemPrompt,
+  tools: { showContactForm },
 });
 
 export const POST: APIRoute = ({ request }) => handler(request);

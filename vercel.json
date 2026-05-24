@@ -3,6 +3,14 @@
     {
       "source": "/_umami/:path*",
       "destination": "https://umami.francoc.dev/:path*"
+    },
+    {
+      "source": "/va/insights/:path*",
+      "destination": "/_vercel/insights/:path*"
+    },
+    {
+      "source": "/va/speed-insights/:path*",
+      "destination": "/_vercel/speed-insights/:path*"
     }
   ]
 }

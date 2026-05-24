@@ -43,6 +43,9 @@ export default defineConfig({
       noExternal: [
         "@francocdev/ai-chat-widget",
         "react-syntax-highlighter",
+      ],
+      external: [
+        "@babel/runtime",
         "highlight.js",
       ],
     },
