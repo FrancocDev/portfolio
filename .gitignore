@@ -30,3 +30,4 @@ pnpm-debug.log*
 # Generated OG images
 public/og.png
 public/og-images/**/*.png
+.vercel
