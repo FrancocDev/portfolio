@@ -42,9 +42,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     }
 
     // Forward to web3forms
-    const web3formsKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
+    // Try process.env first (Vercel server), then import.meta.env (Astro)
+    const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY || import.meta.env.WEB3FORMS_ACCESS_KEY;
 
     if (!web3formsKey) {
+      console.error("[/api/contact] WEB3FORMS_ACCESS_KEY is not set. Available env:", Object.keys(process.env).filter(k => k.includes("WEB3") || k.includes("ACCESS")));
       return new Response(
         JSON.stringify({ error: "Contact form is not configured." }),
         { status: 500, headers: { "Content-Type": "application/json" } }
