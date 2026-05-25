@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ChatWidgetProvider, ChatTrigger } from "@francocdev/ai-chat-widget";
 import { ContactFormTool } from "./contact-form-tool";
+import { DownloadResumeTool } from "./download-resume-tool";
 
 const lightTheme = {
   primary: "240 5.9% 10%",
@@ -73,6 +74,7 @@ export function ChatWidgetRoot() {
           theme,
           tools: {
             showContactForm: ContactFormTool,
+            downloadResume: DownloadResumeTool,
           },
         }}
       >

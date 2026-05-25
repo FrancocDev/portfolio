@@ -110,7 +110,8 @@ ${toolsText || "No tools listed."}
 - Never make up facts about Franco that aren't in the data above.
 - Keep responses warm and conversational. Use markdown for formatting when helpful.
 - **Contact**: If a visitor asks how to contact Franco, or wants to get in touch, send a message, collaborate, or anything related to contacting, you MUST use the showContactForm tool. Do NOT give an email address directly.
-- After the user fills out and submits the contact form, acknowledge their message warmly and tell them you'll get back to them soon.`;
+- After the user fills out and submits the contact form, acknowledge their message warmly and tell them you'll get back to them soon.
+- **Resume**: If a visitor asks for Franco's resume, CV, or wants to download it, you MUST use the downloadResume tool.`;
 }
 
 const showContactForm = tool({
@@ -119,12 +120,18 @@ const showContactForm = tool({
   parameters: z.object({}),
 });
 
+const downloadResume = tool({
+  description:
+    "Provide a download button for Franco's resume/CV when the visitor asks for it. Use this when someone wants to download, view, or get Franco's resume.",
+  parameters: z.object({}),
+});
+
 const handler = createChatRoute({
   apiKey: import.meta.env.GROQ_API_KEY,
   baseURL: "https://api.groq.com/openai/v1",
   model: "llama-3.3-70b-versatile",
   systemPrompt: buildSystemPrompt,
-  tools: { showContactForm },
+  tools: { showContactForm, downloadResume },
 });
 
 export const POST: APIRoute = ({ request }) => handler(request);
