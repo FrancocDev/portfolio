@@ -14,6 +14,12 @@ const schema = z.object({
 });
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
+  // Debug: log ALL env var keys at the very start
+  console.error("[/api/contact] DEBUG START");
+  console.error("[/api/contact] process.env keys:", Object.keys(process.env));
+  console.error("[/api/contact] WEB3FORMS_ACCESS_KEY from process.env:", process.env.WEB3FORMS_ACCESS_KEY ? "PRESENT" : "MISSING");
+  console.error("[/api/contact] WEB3FORMS_ACCESS_KEY from import.meta.env:", import.meta.env.WEB3FORMS_ACCESS_KEY ? "PRESENT" : "MISSING");
+
   try {
     // Parse and validate body
     const body = await request.json();
@@ -42,16 +48,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     }
 
     // Forward to web3forms
-    // Try process.env first (Vercel server), then import.meta.env (Astro)
-    const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY || import.meta.env.WEB3FORMS_ACCESS_KEY;
+    // In Vercel + Astro SSR, env vars are in process.env
+    const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY;
+
+    console.error("[/api/contact] web3formsKey resolved:", web3formsKey ? "YES (length: " + web3formsKey.length + ")" : "NO");
 
     if (!web3formsKey) {
-      console.error("[/api/contact] WEB3FORMS_ACCESS_KEY is not set. Available env:", Object.keys(process.env).filter(k => k.includes("WEB3") || k.includes("ACCESS")));
+      console.error("[/api/contact] KEY MISSING - aborting");
       return new Response(
         JSON.stringify({ error: "Contact form is not configured." }),
         { status: 500, headers: { "Content-Type": "application/json" } }
       );
     }
+
+    console.error("[/api/contact] Sending to web3forms...");
 
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -65,21 +75,24 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       }),
     });
 
+    console.error("[/api/contact] Web3Forms response status:", res.status);
+
     if (!res.ok) {
       const errorBody = await res.text().catch(() => "No response body");
-      console.error(`[/api/contact] Web3Forms error: status=${res.status}, body=${errorBody}`);
+      console.error("[/api/contact] Web3Forms error body:", errorBody);
       throw new Error(`Web3Forms submission failed. Status: ${res.status}`);
     }
 
     // Record submission for rate limiting
     rateLimitMap.set(ip, now);
 
+    console.error("[/api/contact] SUCCESS");
     return new Response(
       JSON.stringify({ success: true }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
   } catch (err) {
-    console.error("[/api/contact] Error:", err);
+    console.error("[/api/contact] CATCH ERROR:", err);
     return new Response(
       JSON.stringify({ error: "Failed to send message. Please try again later." }),
       { status: 500, headers: { "Content-Type": "application/json" } }
