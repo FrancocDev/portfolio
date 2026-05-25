@@ -50,27 +50,34 @@ export function ChatWidgetRoot() {
 
   // Override the widget's trigger CSS variables so the button matches the current theme
   const triggerStyle = {
-    // Override the variables used by .acw-trigger-btn
     ["--acw-primary" as string]: isDark ? "hsl(0 0% 98%)" : "hsl(220 20% 10%)",
     ["--acw-primary-foreground" as string]: isDark ? "hsl(220 20% 10%)" : "hsl(0 0% 98%)",
   };
 
   return (
-    <ChatWidgetProvider
-      config={{
-        apiEndpoint: "/api/chat",
-        title: "Ask about me",
-        subtitle: "Powered by @francocdev/ai-chat-widget",
-        placeholder: "Ask something...",
-        emptyStateMessage:
-          "Ask me anything about Franco — his work, skills, or experience.",
-        theme,
-        tools: {
-          showContactForm: ContactFormTool,
-        },
-      }}
-    >
-      <ChatTrigger style={triggerStyle} />
-    </ChatWidgetProvider>
+    <>
+      <style>{`
+        .acw-trigger-btn {
+          height: 2.5rem !important;
+          width: 2.5rem !important;
+        }
+      `}</style>
+      <ChatWidgetProvider
+        config={{
+          apiEndpoint: "/api/chat",
+          title: "Ask about me",
+          subtitle: "Powered by @francocdev/ai-chat-widget",
+          placeholder: "Ask something...",
+          emptyStateMessage:
+            "Ask me anything about Franco — his work, skills, or experience.",
+          theme,
+          tools: {
+            showContactForm: ContactFormTool,
+          },
+        }}
+      >
+        <ChatTrigger style={triggerStyle} />
+      </ChatWidgetProvider>
+    </>
   );
 }
