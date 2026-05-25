@@ -6,6 +6,7 @@ import BoxContent from "@/components/box/content.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import { ContactPageForm } from "@/components/contact-page-form";
+import { SOCIAL_LINKS } from "@/lib/constants/index";
 
 const title = "Contact";
 const description = "Get in touch with Franco Carrara for collaborations, opportunities, or just to say hi.";
@@ -19,6 +20,28 @@ const description = "Get in touch with Franco Carrara for collaborations, opport
     </BoxHeader>
     <BoxContent>
       <ContactPageForm client:load />
+
+      <div class="mt-8 border-t border-border pt-6">
+        <p class="mb-4 text-center text-sm text-muted-foreground">
+          Or reach out on social media
+        </p>
+        <div class="flex items-center justify-center gap-6">
+          {
+            SOCIAL_LINKS.map((link) => (
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 text-sm text-foreground/70 transition-colors hover:text-primary"
+                aria-label={link.name}
+              >
+                <link.icon className="size-5" />
+                <span>{link.name}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
     </BoxContent>
   </Box>
   <Pattern />
