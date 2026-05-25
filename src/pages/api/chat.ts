@@ -116,10 +116,7 @@ ${toolsText || "No tools listed."}
 const showContactForm = tool({
   description:
     "Show an inline contact form when the visitor wants to get in touch with Franco. Use this for any question about contacting, collaborating, or sending a message. Do not give an email address directly.",
-  inputSchema: z.object({}),
-  execute: async () => {
-    return { displayed: true };
-  },
+  parameters: z.object({}),
 });
 
 const handler = createChatRoute({
