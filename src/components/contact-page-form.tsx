@@ -64,7 +64,7 @@ export function ContactPageForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto flex max-w-md flex-col gap-4">
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-2">
       {/* Honeypot — hidden from real users */}
       <input
         type="text"
@@ -108,7 +108,7 @@ export function ContactPageForm() {
         />
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="col-span-1 flex flex-col gap-2 md:col-span-2">
         <label htmlFor="message" className="text-sm font-medium">
           Message
         </label>
@@ -125,24 +125,26 @@ export function ContactPageForm() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+        <div className="col-span-1 flex items-center gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive md:col-span-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
-      >
-        {status === "submitting" ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          <Send className="h-4 w-4" />
-        )}
-        Send message
-      </button>
+      <div className="col-span-1 md:col-span-2">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
+        >
+          {status === "submitting" ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Send className="h-4 w-4" />
+          )}
+          Send message
+        </button>
+      </div>
     </form>
   );
 }
