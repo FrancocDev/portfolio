@@ -1,7 +1,5 @@
 import type { APIRoute } from "astro";
 import { createChatRoute } from "@francocdev/ai-chat-widget/server";
-import { tool } from "ai";
-import { z } from "zod";
 import { getCollection } from "astro:content";
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { EDUCATION } from "@/lib/constants/education";
@@ -109,22 +107,14 @@ ${toolsText || "No tools listed."}
 - If asked something not covered by the portfolio data, say you don't have that information and offer to answer something you do know about.
 - Never make up facts about Franco that aren't in the data above.
 - Keep responses warm and conversational. Use markdown for formatting when helpful.
-- **Contact**: If a visitor asks how to contact Franco, or wants to get in touch, send a message, collaborate, or anything related to contacting, you MUST use the showContactForm tool. Do NOT give an email address directly.
-- After the user fills out and submits the contact form, acknowledge their message warmly and tell them you'll get back to them soon.`;
+- **Contact**: If a visitor asks how to contact Franco, or wants to get in touch, send a message, collaborate, or anything related to contacting, tell them they can send a message through the contact form at the bottom of the chat. Do NOT give an email address directly.`;
 }
-
-const showContactForm = tool({
-  description:
-    "Show an inline contact form when the visitor wants to get in touch with Franco. Use this for any question about contacting, collaborating, or sending a message. Do not give an email address directly.",
-  parameters: z.object({}),
-});
 
 const handler = createChatRoute({
   apiKey: import.meta.env.GROQ_API_KEY,
   baseURL: "https://api.groq.com/openai/v1",
   model: "llama-3.3-70b-versatile",
   systemPrompt: buildSystemPrompt,
-  tools: { showContactForm },
 });
 
 export const POST: APIRoute = ({ request }) => handler(request);
