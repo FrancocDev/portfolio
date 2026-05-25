@@ -1,0 +1,21 @@
+---
+import PageLayout from "@/layouts/page-layout.astro";
+import { ContactPageForm } from "@/components/contact-page-form";
+
+const title = "Contact";
+const description = "Get in touch with Franco Carrara for collaborations, opportunities, or just to say hi.";
+---
+
+<PageLayout title={title} description={description}>
+  <div class="mx-auto w-full max-w-lg px-4 py-8">
+    <div class="mb-8 text-center">
+      <h2 class="text-2xl font-bold">Let's work together</h2>
+      <p class="mt-2 text-muted-foreground">
+        Have a project in mind, a job opportunity, or just want to chat? 
+        Fill out the form below and I'll get back to you as soon as possible.
+      </p>
+    </div>
+
+    <ContactPageForm client:load />
+  </div>
+</PageLayout>

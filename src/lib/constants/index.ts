@@ -28,6 +28,10 @@ export const NAV_LINKS = [
     label: "Stack",
     href: "/stack",
   },
+  {
+    label: "Contact",
+    href: "/contact",
+  },
 ] as const;
 
 export const SOCIAL_LINKS = [
