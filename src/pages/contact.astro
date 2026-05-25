@@ -7,6 +7,7 @@ import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import { ContactPageForm } from "@/components/contact-page-form";
 import { SOCIAL_LINKS } from "@/lib/constants/index";
+import { Mail } from "lucide-react";
 
 const title = "Contact";
 const description = "Get in touch with Franco Carrara for collaborations, opportunities, or just to say hi.";
@@ -26,6 +27,14 @@ const description = "Get in touch with Franco Carrara for collaborations, opport
           Or reach out on social media
         </p>
         <div class="flex items-center justify-center gap-6">
+          <a
+            href="mailto:me@francoc.dev"
+            class="flex items-center gap-2 text-sm text-foreground/70 transition-colors hover:text-primary"
+            aria-label="Email"
+          >
+            <Mail className="size-5" />
+            <span>me@francoc.dev</span>
+          </a>
           {
             SOCIAL_LINKS.map((link) => (
               <a
