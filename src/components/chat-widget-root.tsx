@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { ChatWidgetProvider, ChatTrigger } from "@francocdev/ai-chat-widget";
-import { cn } from "@/lib/utils";
 import { ContactFormTool } from "./contact-form-tool";
 
 const lightTheme = {
@@ -49,6 +48,13 @@ export function ChatWidgetRoot() {
 
   const theme = isDark ? darkTheme : lightTheme;
 
+  // Override the widget's trigger CSS variables so the button matches the current theme
+  const triggerStyle = {
+    // Override the variables used by .acw-trigger-btn
+    ["--acw-primary" as string]: isDark ? "hsl(0 0% 98%)" : "hsl(220 20% 10%)",
+    ["--acw-primary-foreground" as string]: isDark ? "hsl(220 20% 10%)" : "hsl(0 0% 98%)",
+  };
+
   return (
     <ChatWidgetProvider
       config={{
@@ -64,20 +70,7 @@ export function ChatWidgetRoot() {
         },
       }}
     >
-      <ChatTrigger
-        className={cn(
-          // Override button styles to match the portfolio design system
-          // Same size and colors as the back-to-top button
-          "[&_button]:!h-10 [&_button]:!w-10",
-          "[&_button]:!rounded-md",
-          "[&_button]:!bg-primary [&_button]:!text-primary-foreground",
-          "[&_button]:hover:!bg-primary/90",
-          "[&_button]:!border-none [&_button]:!shadow-none",
-          "[&_button]:!transition-colors [&_button]:!duration-150",
-          "[&_button]:disabled:!pointer-events-none [&_button]:disabled:!opacity-50",
-          "[&_button_svg]:!size-4"
-        )}
-      />
+      <ChatTrigger style={triggerStyle} />
     </ChatWidgetProvider>
   );
 }
