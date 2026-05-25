@@ -64,7 +64,7 @@ export function ContactPageForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="mx-auto flex max-w-md flex-col gap-4">
       {/* Honeypot — hidden from real users */}
       <input
         type="text"
