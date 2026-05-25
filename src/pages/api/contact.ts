@@ -64,7 +64,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
 
     if (!res.ok) {
-      throw new Error("Web3Forms submission failed.");
+      const errorBody = await res.text().catch(() => "No response body");
+      console.error(`[/api/contact] Web3Forms error: status=${res.status}, body=${errorBody}`);
+      throw new Error(`Web3Forms submission failed. Status: ${res.status}`);
     }
 
     // Record submission for rate limiting
