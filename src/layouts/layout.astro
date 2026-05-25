@@ -265,7 +265,9 @@ const avatarAvif = await getImage({
     <BackToTop />
     <Toast />
     <Analytics />
-    <ChatWidgetRoot client:only="react" />
+    <div transition:persist="chat-widget">
+      <ChatWidgetRoot client:load />
+    </div>
   </body><script>
     function initToggleButtons() {
       const toggleButtons = document.querySelectorAll<HTMLElement>(

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ToolComponentProps } from "@francocdev/ai-chat-widget";
 import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { WEB3FORMS_KEY } from "@/lib/web3forms-config";
 
 export function ContactFormTool({ addToolResult }: ToolComponentProps) {
   const [name, setName] = useState("");
@@ -25,20 +26,32 @@ export function ContactFormTool({ addToolResult }: ToolComponentProps) {
       return;
     }
 
+    if (!WEB3FORMS_KEY) {
+      setStatus("error");
+      setError("Contact form is not configured.");
+      return;
+    }
+
     setStatus("submitting");
     setError("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name,
+          email,
+          message,
+          subject: `New contact from ${name}`,
+        }),
       });
 
       const data = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send message.");
+      if (!res.ok || data.success === false) {
+        throw new Error(data.message || "Failed to send message.");
       }
 
       setStatus("success");
