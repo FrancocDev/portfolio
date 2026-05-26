@@ -31,7 +31,7 @@ const isActive = (path: string) => {
           "group relative flex flex-col items-center justify-center text-xs font-medium text-foreground/70 duration-150 hover:text-primary lg:text-sm"
         )}
         data-track="nav_click"
-        data-track-name={link.label}
+        data-track-link={link.label}
       >
         <span class={cn("mb", isActive(link.href) && "text-primary")}>
           {link.label}
@@ -49,11 +49,4 @@ const isActive = (path: string) => {
   }
 </div>
 
-<script>
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("a[data-track='nav_click']");
-    if (!el) return;
-    const label = el.dataset.trackName;
-    window.umami?.track("nav_click", { link: label });
-  });
-</script>
+

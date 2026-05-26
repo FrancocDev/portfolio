@@ -111,28 +111,36 @@ const pageTitle = `${title} | ${SITE.title}`;
 
 <script define:vars={{ articleTitle: title }}>
   let articleReadTracked = false;
+  let scrollHandler = null;
 
-  document.addEventListener("astro:page-load", () => {
-    function createProgressBar() {
-      const progressContainer = document.createElement("div");
-      progressContainer.className =
-        "fixed duration-75 top-0 z-10 h-1 w-full bg-background";
+  if (!window.__articleLayoutInit) {
+    window.__articleLayoutInit = true;
+    document.addEventListener("astro:page-load", () => {
+      // Clean up old progress bar
+      const oldBar = document.getElementById("progress-container");
+      if (oldBar) oldBar.remove();
 
-      const progressBar = document.createElement("div");
-      progressBar.className = "h-1 w-0 bg-blue-500";
-      progressBar.id = "myBar";
+      function createProgressBar() {
+        const progressContainer = document.createElement("div");
+        progressContainer.id = "progress-container";
+        progressContainer.className =
+          "fixed duration-75 top-0 z-10 h-1 w-full bg-background";
 
-      progressContainer.appendChild(progressBar);
+        const progressBar = document.createElement("div");
+        progressBar.className = "h-1 w-0 bg-blue-500";
+        progressBar.id = "myBar";
 
-      document.body.appendChild(progressContainer);
-    }
-    createProgressBar();
+        progressContainer.appendChild(progressBar);
+        document.body.appendChild(progressContainer);
+      }
+      createProgressBar();
 
-    /**
-     * Update the progress bar when user scrolls
-     * */
-    function updateScrollProgress() {
-      document.addEventListener("scroll", () => {
+      // Remove old scroll listener before adding a new one
+      if (scrollHandler) {
+        document.removeEventListener("scroll", scrollHandler);
+      }
+
+      scrollHandler = () => {
         const winScroll =
           document.body.scrollTop || document.documentElement.scrollTop;
         const height =
@@ -145,55 +153,56 @@ const pageTitle = `${title} | ${SITE.title}`;
           window.umami?.track("article_read", { title: articleTitle });
         }
 
-        if (document) {
-          const myBar = document.getElementById("myBar");
-          if (myBar) {
-            myBar.style.width = scrolled + "%";
-          }
+        const myBar = document.getElementById("myBar");
+        if (myBar) {
+          myBar.style.width = scrolled + "%";
         }
-      });
-    }
-    updateScrollProgress();
+      };
+      document.addEventListener("scroll", scrollHandler);
 
-    /**
-     * Add copy button to code snippets in markdown
-     */
-    let copyButtonLabel = "Copy";
-    let codeBlocks = Array.from(document.querySelectorAll("pre"));
+      /**
+       * Add copy button to code snippets in markdown
+       */
+      let copyButtonLabel = "Copy";
+      let codeBlocks = Array.from(document.querySelectorAll("pre"));
 
-    if (!codeBlocks || codeBlocks.length === 0) return;
+      if (!codeBlocks || codeBlocks.length === 0) return;
 
-    for (let codeBlock of codeBlocks) {
-      let wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
+      for (let codeBlock of codeBlocks) {
+        // Skip if already initialized
+        if (codeBlock.querySelector(".copy-code")) continue;
 
-      let copyButton = document.createElement("button");
-      copyButton.className = "copy-code";
-      copyButton.innerHTML = copyButtonLabel;
+        let wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
 
-      codeBlock.appendChild(copyButton);
-      // wrap codebock with relative parent element
-      codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
+        let copyButton = document.createElement("button");
+        copyButton.className = "copy-code";
+        copyButton.innerHTML = copyButtonLabel;
 
-      copyButton.addEventListener("click", async () => {
-        await copyCode(codeBlock, copyButton);
-      });
-    }
+        codeBlock.appendChild(copyButton);
+        // wrap codebock with relative parent element
+        codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
+        wrapper.appendChild(codeBlock);
 
-    async function copyCode(block: HTMLPreElement, button: HTMLButtonElement) {
-      let code = block.querySelector("code");
-      let text = code?.innerText;
+        copyButton.addEventListener("click", async () => {
+          await copyCode(codeBlock, copyButton);
+        });
+      }
 
-      await navigator.clipboard.writeText(text || "");
+      async function copyCode(block, button) {
+        let code = block.querySelector("code");
+        let text = code?.innerText;
 
-      window.umami?.track("code_copy", { title: articleTitle });
+        await navigator.clipboard.writeText(text || "");
 
-      button.innerText = "Copied!";
+        window.umami?.track("code_copy", { title: articleTitle });
 
-      setTimeout(() => {
-        button.innerText = copyButtonLabel;
-      }, 1000);
-    }
-  });
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+          button.innerText = copyButtonLabel;
+        }, 1000);
+      }
+    });
+  }
 </script>

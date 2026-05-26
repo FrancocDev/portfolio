@@ -66,6 +66,8 @@ const pageTitle = `${title} | ${SITE.title}`;
                   className="text-xs"
                   variant="default"
                   href={sourceCode}
+                  data-track="project_source_click"
+                  data-track-project={title}
                 >
                   <Github className="size-3" />
                   Source
@@ -80,6 +82,8 @@ const pageTitle = `${title} | ${SITE.title}`;
                   target="_blank"
                   className="text-xs"
                   href={preview}
+                  data-track="project_preview_click"
+                  data-track-project={title}
                 >
                   Preview
                   <ExternalLink className="size-3" />
@@ -115,18 +119,10 @@ const pageTitle = `${title} | ${SITE.title}`;
 </Layout>
 
 <script define:vars={{ projectTitle: title }}>
-  document.addEventListener("astro:page-load", () => {
-    window.umami?.track("project_view", { project: projectTitle });
-  });
-
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("a[aria-label]");
-    if (!el) return;
-    const label = el.getAttribute("aria-label");
-    if (label === "Source code") {
-      window.umami?.track("project_source_click", { project: projectTitle });
-    } else if (label === "Deployed App") {
-      window.umami?.track("project_preview_click", { project: projectTitle });
-    }
-  });
+  if (!window.__projectLayoutTrackingInit) {
+    window.__projectLayoutTrackingInit = true;
+    document.addEventListener("astro:page-load", () => {
+      window.umami?.track("project_view", { project: projectTitle });
+    });
+  }
 </script>

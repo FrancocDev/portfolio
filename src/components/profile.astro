@@ -178,41 +178,34 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
     );
   }
 
-  document.addEventListener("astro:page-load", () => {
-    const btn = document.getElementById("download-resume-btn");
-    if (!btn) return;
+  if (!window.__profileDownloadInit) {
+    window.__profileDownloadInit = true;
+    document.addEventListener("astro:page-load", () => {
+      const btn = document.getElementById("download-resume-btn");
+      if (!btn || btn.dataset.downloadInit) return;
+      btn.dataset.downloadInit = "true";
 
-    btn.addEventListener("click", () => {
-      if (isRateLimited()) {
-        window.__toast?.(
-          "Too many downloads. Please wait a moment before trying again.",
-          "error"
-        );
-        return;
-      }
+      btn.addEventListener("click", () => {
+        if (isRateLimited()) {
+          window.__toast?.(
+            "Too many downloads. Please wait a moment before trying again.",
+            "error"
+          );
+          return;
+        }
 
-      recordDownload();
+        recordDownload();
 
-      window.umami?.track("resume_download");
+        window.umami?.track("resume_download");
 
-      const link = document.createElement("a");
-      link.href = "/franco-carrara-resume.pdf";
-      link.download = "Franco Carrara - Resume.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.__toast?.("Downloading resume…", "success");
+        const link = document.createElement("a");
+        link.href = "/franco-carrara-resume.pdf";
+        link.download = "Franco Carrara - Resume.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.__toast?.("Downloading resume…", "success");
+      });
     });
-  });
-
-  // Track clicks on elements with data-track attribute
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-track]");
-    if (!el) return;
-    const eventName = el.dataset.track;
-    if (!eventName) return;
-    const props: Record<string, string> = {};
-    if (el.dataset.trackName) props.name = el.dataset.trackName;
-    window.umami?.track(eventName, props);
-  });
+  }
 </script>

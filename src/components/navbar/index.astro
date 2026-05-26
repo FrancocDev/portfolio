@@ -52,28 +52,31 @@ const { className } = Astro.props;
 </nav>
 
 <script is:inline>
-  document.addEventListener("click", e => {
-    const toggle = e.target.closest("#mobile-menu-toggle");
-    if (!toggle) return;
+  if (!window.__mobileMenuInit) {
+    window.__mobileMenuInit = true;
+    document.addEventListener("click", e => {
+      const toggle = e.target.closest("#mobile-menu-toggle");
+      if (!toggle) return;
 
-    const menu = document.getElementById("mobile-menu");
-    const menuIcon = document.getElementById("menu-icon");
-    const closeIcon = document.getElementById("close-icon");
-    if (!menu) return;
+      const menu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+      const closeIcon = document.getElementById("close-icon");
+      if (!menu) return;
 
-    const isOpen = !menu.classList.contains("hidden");
-    if (isOpen) {
-      menu.classList.add("hidden");
-      menu.classList.remove("flex");
-      menuIcon?.classList.remove("hidden");
-      closeIcon?.classList.add("hidden");
-      toggle.setAttribute("aria-expanded", "false");
-    } else {
-      menu.classList.remove("hidden");
-      menu.classList.add("flex");
-      menuIcon?.classList.add("hidden");
-      closeIcon?.classList.remove("hidden");
-      toggle.setAttribute("aria-expanded", "true");
-    }
-  });
+      const isOpen = !menu.classList.contains("hidden");
+      if (isOpen) {
+        menu.classList.add("hidden");
+        menu.classList.remove("flex");
+        menuIcon?.classList.remove("hidden");
+        closeIcon?.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+      } else {
+        menu.classList.remove("hidden");
+        menu.classList.add("flex");
+        menuIcon?.classList.add("hidden");
+        closeIcon?.classList.remove("hidden");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
 </script>

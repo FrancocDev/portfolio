@@ -28,6 +28,8 @@ const { certification } = Astro.props;
             target="_blank"
             variant="default"
             className="text-xs"
+            data-track="certificate_view"
+            data-track-title={certification.data.title}
           >
             View certificate
             <ExternalLink className="size-3" />
@@ -63,10 +65,4 @@ const { certification } = Astro.props;
   </div>
 </div>
 
-<script define:vars={{ certTitle: certification.data.title }}>
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("a[aria-label='View certificate']");
-    if (!el) return;
-    window.umami?.track("certificate_view", { title: certTitle });
-  });
-</script>
+
