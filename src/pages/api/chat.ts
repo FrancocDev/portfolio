@@ -5,8 +5,15 @@ import { z } from "zod";
 import { getCollection } from "astro:content";
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { EDUCATION } from "@/lib/constants/education";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export const prerender = false;
+
+// Chat rate limit: 10 requests per minute per IP
+const CHAT_RATE_LIMIT = {
+  maxRequests: 10,
+  windowMs: 60 * 1000, // 1 minute
+};
 
 async function buildSystemPrompt(): Promise<string> {
   const [projects, certifications, techs, tools] = await Promise.all([
@@ -134,4 +141,36 @@ const handler = createChatRoute({
   tools: { showContactForm, downloadResume },
 });
 
-export const POST: APIRoute = ({ request }) => handler(request);
+function getClientIp(request: Request, fallback: string | undefined): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  return fallback ?? "unknown";
+}
+
+export const POST: APIRoute = async ({ request, clientAddress }) => {
+  const ip = getClientIp(request, clientAddress);
+
+  const result = await checkRateLimit(ip, "chat", CHAT_RATE_LIMIT);
+
+  if (result.limited) {
+    return new Response(
+      JSON.stringify({
+        error: "Too many messages. Please wait a moment before sending another.",
+      }),
+      {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(Math.ceil((result.resetAt - Date.now()) / 1000)),
+        },
+      }
+    );
+  }
+
+  return handler(request);
+};

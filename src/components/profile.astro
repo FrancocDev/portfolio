@@ -150,19 +150,6 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
       btn.addEventListener("click", async () => {
         try {
           const response = await fetch("/api/download-resume");
-          if (response.status === 429) {
-            const data = (await response
-              .json()
-              .catch(() => ({ error: "Too many downloads. Please wait before trying again." }))) as {
-              error?: string;
-            };
-            window.__toast?.(
-              data.error ?? "Too many downloads. Please wait before trying again.",
-              "error"
-            );
-            return;
-          }
-
           if (!response.ok) {
             window.__toast?.("Download failed", "error");
             return;
