@@ -11,7 +11,7 @@ export function DownloadResumeTool({ addToolResult }: ToolComponentProps) {
     document.body.removeChild(link);
 
     window.umami?.track("resume_download_chat");
-    addToolResult({ downloaded: true });
+    addToolResult({ downloaded: true, message: "The resume was downloaded successfully." });
   };
 
   return (

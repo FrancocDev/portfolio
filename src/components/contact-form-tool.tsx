@@ -55,7 +55,7 @@ export function ContactFormTool({ addToolResult }: ToolComponentProps) {
       }
 
       setStatus("success");
-      addToolResult({ submitted: true, name, email });
+      addToolResult({ submitted: true, name, email, message: "The contact form was successfully submitted." });
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong.");
