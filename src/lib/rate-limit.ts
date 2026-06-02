@@ -1,4 +1,4 @@
-import { kv } from "@vercel/kv";
+import { Redis } from "@upstash/redis";
 
 interface RateLimitConfig {
   maxRequests: number;
@@ -19,9 +19,16 @@ function nowMs(): number {
   return Date.now();
 }
 
+function getRedis(): Redis | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return new Redis({ url, token });
+}
+
 /**
- * Serverless-friendly rate limiting using Vercel KV (Redis).
- * Falls back to in-memory Map if KV is not configured.
+ * Serverless-friendly rate limiting using Upstash Redis (via Vercel Marketplace).
+ * Falls back to in-memory Map if Redis is not configured.
  */
 export async function checkRateLimit(
   ip: string,
@@ -32,39 +39,44 @@ export async function checkRateLimit(
   const now = nowMs();
   const windowStart = now - config.windowMs;
 
-  // Try KV first
-  try {
-    // Remove entries outside the window
-    await kv.zremrangebyscore(key, 0, windowStart);
+  const redis = getRedis();
 
-    // Count entries in current window
-    const count = await kv.zcard(key);
+  if (redis) {
+    try {
+      // Remove entries outside the window
+      await redis.zremrangebyscore(key, 0, windowStart);
 
-    if (count >= config.maxRequests) {
-      // Get oldest entry to calculate reset time
-      const oldest = await kv.zrange(key, 0, 0, { withScores: true });
-      const oldestEntry = oldest[0] as { score: number } | undefined;
-      const resetAt = oldestEntry ? oldestEntry.score + config.windowMs : now + config.windowMs;
+      // Count entries in current window
+      const count = await redis.zcard(key);
 
-      return { limited: true, remaining: 0, resetAt };
+      if (count >= config.maxRequests) {
+        // Get oldest entry to calculate reset time
+        const oldest = await redis.zrange(key, 0, 0, { withScores: true });
+        const oldestEntry = oldest[0] as { score: number } | undefined;
+        const resetAt = oldestEntry ? oldestEntry.score + config.windowMs : now + config.windowMs;
+
+        return { limited: true, remaining: 0, resetAt };
+      }
+
+      // Add current request timestamp
+      await redis.zadd(key, { score: now, member: String(now) });
+      await redis.expire(key, Math.ceil(config.windowMs / 1000));
+
+      return {
+        limited: false,
+        remaining: config.maxRequests - count - 1,
+        resetAt: now + config.windowMs,
+      };
+    } catch {
+      // Redis error — fallback to in-memory
     }
-
-    // Add current request timestamp
-    await kv.zadd(key, { score: now, member: String(now) });
-    await kv.expire(key, Math.ceil(config.windowMs / 1000));
-
-    return {
-      limited: false,
-      remaining: config.maxRequests - count - 1,
-      resetAt: now + config.windowMs,
-    };
-  } catch {
-    // KV not configured — fallback to in-memory (best effort, not shared across instances)
-    return memoryRateLimit(ip, prefix, config);
   }
+
+  // In-memory fallback for local dev or when Redis is not configured
+  return memoryRateLimit(ip, prefix, config);
 }
 
-// In-memory fallback for local dev or when KV is not configured
+// In-memory fallback for local dev or when Redis is not configured
 const memoryStore = new Map<string, number[]>();
 
 function memoryRateLimit(
