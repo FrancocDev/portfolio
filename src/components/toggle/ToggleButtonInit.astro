@@ -1,0 +1,42 @@
+---
+// Initializes .toggle-btn elements for expand/collapse inside .description-container.
+// Re-runs on every Astro page load so dynamically inserted content is wired up.
+---
+
+<script>
+  function initToggleButtons() {
+    const toggleButtons = document.querySelectorAll<HTMLElement>(
+      ".toggle-btn:not([data-initialized])"
+    );
+
+    toggleButtons.forEach((button) => {
+      button.setAttribute("data-initialized", "true");
+
+      const container = button.closest(".description-container");
+      if (!container) return;
+
+      const content = container.querySelector<HTMLElement>(
+        ".description-content"
+      );
+      const toggleText = button.querySelector<HTMLElement>(".toggle-text");
+
+      button.addEventListener("click", () => {
+        if (!content) return;
+
+        // Toggle the expanded state first — the visual change that matters most
+        const willExpand = !content.classList.contains("expanded");
+        content.classList.toggle("expanded");
+        container.classList.toggle("expanded", willExpand);
+
+        // Yield to main thread before updating text to avoid blocking the paint
+        requestAnimationFrame(() => {
+          if (toggleText) {
+            toggleText.textContent = willExpand ? "Show less" : "Show more";
+          }
+        });
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initToggleButtons);
+</script>

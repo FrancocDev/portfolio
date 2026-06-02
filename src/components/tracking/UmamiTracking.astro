@@ -1,0 +1,32 @@
+---
+// Initializes the global click-tracking handler for elements with [data-track].
+// Wires data-track* attributes to umami.track() events.
+---
+
+<script is:inline>
+  (function () {
+    if (window.__umamiTrackingInit) return;
+    window.__umamiTrackingInit = true;
+
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-track]");
+      if (!el) return;
+
+      var eventName = el.getAttribute("data-track");
+      if (!eventName) return;
+
+      var props = {};
+      var dataset = el.dataset;
+
+      if (dataset.trackName) props.name = dataset.trackName;
+      if (dataset.trackLink) props.link = dataset.trackLink;
+      if (dataset.trackDirection) props.direction = dataset.trackDirection;
+      if (dataset.trackProject) props.project = dataset.trackProject;
+      if (dataset.trackTitle) props.title = dataset.trackTitle;
+
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName, props);
+      }
+    });
+  })();
+</script>

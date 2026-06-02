@@ -1,0 +1,101 @@
+---
+import { getImage } from "astro:assets";
+import ImgAvatar from "@/assets/franco-avatar.png";
+import { SITE } from "@/lib/config";
+
+export interface Props {
+  title: string;
+  description: string;
+  author: string;
+  pageType: string;
+  canonicalURL: string | URL;
+  socialImageURL: string;
+  keywords?: string[];
+  datePublished?: Date;
+  dateModified?: Date;
+  category?: string;
+}
+
+const {
+  title,
+  description,
+  author,
+  pageType,
+  canonicalURL,
+  socialImageURL,
+  keywords,
+  datePublished,
+  dateModified,
+  category,
+} = Astro.props;
+
+// Pre-compute optimized avatar URL for preload hint (LCP optimization)
+const avatarAvif = await getImage({
+  src: ImgAvatar,
+  format: "avif",
+  width: 200,
+  quality: "mid",
+});
+---
+
+<link
+  rel="preload"
+  as="image"
+  href={avatarAvif.src}
+  fetchpriority="high"
+/>
+<link rel="canonical" href={canonicalURL} />
+
+<!-- General Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="author" content={author} />
+{
+  keywords && keywords.length > 0 && (
+    <meta name="keywords" content={keywords.join(", ")} />
+  )
+}
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={pageType} />
+<meta property="og:site_name" content={SITE.siteName} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={socialImageURL} />
+<meta property="og:image:alt" content={title} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content={canonicalURL} />
+
+<!-- Article-specific Open Graph -->
+{
+  datePublished && (
+    <>
+      <meta
+        property="article:published_time"
+        content={datePublished.toISOString()}
+      />
+      <meta
+        property="article:modified_time"
+        content={(dateModified || datePublished).toISOString()}
+      />
+      {category && <meta property="article:section" content={category} />}
+      {keywords &&
+        keywords.map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
+    </>
+  )
+}
+
+<!-- X / Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:site" content={SITE.twitterHandle} />
+<meta property="twitter:creator" content={SITE.twitterHandle} />
+<meta property="twitter:url" content={canonicalURL} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={socialImageURL} />

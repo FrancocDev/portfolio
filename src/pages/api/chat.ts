@@ -117,13 +117,13 @@ ${toolsText || "No tools listed."}
 const showContactForm = tool({
   description:
     "Show an inline contact form when the visitor wants to get in touch with Franco. Use this for any question about contacting, collaborating, or sending a message. Do not give an email address directly.",
-  parameters: z.object({}),
+  inputSchema: z.object({}),
 });
 
 const downloadResume = tool({
   description:
     "Provide a download button for Franco's resume/CV when the visitor asks for it. Use this when someone wants to download, view, or get Franco's resume.",
-  parameters: z.object({}),
+  inputSchema: z.object({}),
 });
 
 const handler = createChatRoute({
