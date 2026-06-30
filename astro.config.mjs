@@ -15,7 +15,9 @@ export default defineConfig({
   site: 'https://francoc.dev',
   output: 'server',
   trailingSlash: 'never',
-  adapter: vercel(),
+  adapter: vercel({
+    imageService: true,
+  }),
   integrations: [react(), mdx(), ogImages(), sitemap({
     filter: (page) =>
       page !== 'https://francoc.dev/api/chat' &&

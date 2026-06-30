@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const prerender = false;
+export const prerender = true;
 
 const RESUME_PATH = join(process.cwd(), "public", "franco-carrara-resume.pdf");
 

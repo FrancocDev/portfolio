@@ -28,9 +28,8 @@ export const EDUCATION: Education[] = [
     year: "03.2023 - 12.2025",
     description: `
 - Three years of foundational studies in software engineering and computer science.
-- ♦ Built a strong foundation in software engineering and computer science principles over three years of study.
-- ♦ Developed expertise in algorithms, data structures, and relational databases, applying concepts to real-world applications.
-- ♦ Completed coursework in software architecture, networking, and database design before pivoting to a more applied, web-focused program.
+- ♦ Built expertise in algorithms, data structures, relational databases, and software architecture.
+- ♦ Completed coursework in networking and database design before transitioning to a web-focused program.
     `,
     skills: [
       "Algorithms",

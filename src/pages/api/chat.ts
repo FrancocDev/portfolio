@@ -15,6 +15,8 @@ const CHAT_RATE_LIMIT = {
   windowMs: 60 * 1000, // 1 minute
 };
 
+let cachedSystemPrompt: string | null = null;
+
 async function buildSystemPrompt(): Promise<string> {
   const [projects, certifications, techs, tools] = await Promise.all([
     getCollection("projects"),
@@ -150,11 +152,17 @@ const downloadResume = tool({
   inputSchema: z.object({}),
 });
 
+const getSystemPrompt = async (): Promise<string> => {
+  if (cachedSystemPrompt) return cachedSystemPrompt;
+  cachedSystemPrompt = await buildSystemPrompt();
+  return cachedSystemPrompt;
+};
+
 const handler = createChatRoute({
   apiKey: import.meta.env.GROQ_API_KEY,
   baseURL: "https://api.groq.com/openai/v1",
   model: "llama-3.3-70b-versatile",
-  systemPrompt: buildSystemPrompt,
+  systemPrompt: getSystemPrompt,
   tools: { showContactForm, downloadResume },
 });
 

@@ -1,5 +1,5 @@
 export const PROFILE_INFO = {
-  role: "Full Stack Developer → Product Engineer |  Product-Minded | Next.js • NestJS • AWS",
+  role: "Full Stack Developer → Product Engineer | Product-Minded | Next.js • NestJS • AWS",
   logo: "Franco Carrara",
   slogan:
     "From commit to customer impact — with code, AI, and product thinking.",
@@ -7,10 +7,12 @@ export const PROFILE_INFO = {
   email: "me@francoc.dev",
   resumeUrl: "https://rxresu.me/francocdev/en",
   about: `
-I'm a **Full Stack Developer** with a **strong technical foundation** and a product mindset. At Crombie, I inherited an early-stage B2B MVP as the **sole developer**, stabilized critical user flows, and shipped features — including QuickBooks integrations and billing optimizations — that contributed to a **566% MRR increase**.
+I'm a **Product-minded Full Stack Developer**. At Crombie, I inherited an early-stage B2B MVP as the **sole developer**, stabilized critical user flows, and shipped features — including QuickBooks integrations and billing optimizations — that contributed to a **566% MRR increase**.
 
 I'm **Anthropic-certified** in applied AI development and ship AI-powered features in side projects alongside my core work.
 
+My background blends **Computer Engineering** (3 years) with an **Associate Degree in Applied Computer Science** — giving me the analytical depth to architect systems and the pragmatic focus to ship.
+
 I'm looking for **Full Stack** or **Product Engineer** roles where I can **own features end-to-end**, from architecture to customer impact.
-`,
+ `,
 } as const;
