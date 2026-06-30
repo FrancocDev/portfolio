@@ -4,7 +4,7 @@ export const EDUCATION: Education[] = [
   {
     title:
       "Associate Degree in Applied Computer Science — Multimedia & Web Design",
-    institution: "UNL - Faculty of Engineering and Water Sciences",
+    institution: "Universidad Nacional del Litoral (UNL), Argentina",
     year: "03.2026 - Present",
     description: `
 - Argentine program: *Tecnicatura Universitaria en Informática Aplicada al Diseño Multimedia y de Sitios Web*.
@@ -24,7 +24,7 @@ export const EDUCATION: Education[] = [
   },
   {
     title: "Computer Engineering (Ingeniería en Informática)",
-    institution: "UNL - Faculty of Engineering and Water Sciences",
+    institution: "Universidad Nacional del Litoral (UNL), Argentina",
     year: "03.2023 - 12.2025",
     description: `
 - Three years of foundational studies in software engineering and computer science.
