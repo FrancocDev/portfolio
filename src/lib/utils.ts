@@ -42,6 +42,13 @@ export const buttonVariants = cva(
   }
 );
 
+export function calculateYearsSince(startDate: string): number {
+  const start = new Date(startDate);
+  const now = new Date();
+  const diffMs = now.getTime() - start.getTime();
+  return Math.round(diffMs / (365.25 * 24 * 60 * 60 * 1000));
+}
+
 export const getReadingTime = (text: string): string | undefined => {
   if (!text || !text.length) return undefined;
   try {
