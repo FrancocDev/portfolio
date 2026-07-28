@@ -3,7 +3,7 @@ import { calculateYearsSince } from "@/lib/utils";
 export const CAREER_START_DATE = "2022-10-01";
 
 export const PROFILE_INFO = {
-  role: "Full Stack Developer → Product Engineer | Product-Minded | Next.js • NestJS • AWS",
+  role: "Full-Stack Engineer | Product Engineering & Applied AI | Next.js • NestJS • AWS",
   logo: "Franco Carrara",
   slogan:
     "From commit to customer impact — with code, AI, and product thinking.",
@@ -14,15 +14,10 @@ export const PROFILE_INFO = {
     return calculateYearsSince(CAREER_START_DATE);
   },
   get about() {
-    const years = this.yearsOfExperience;
     return `
-I'm a **Product-minded Full Stack Developer** with **${years}+ years of professional experience**. At Crombie, I inherited an early-stage B2B MVP as the **sole developer**, stabilized critical user flows, and shipped features — including QuickBooks integrations and billing optimizations — that contributed to a **566% MRR increase**.
+I'm a **Full-Stack Engineer** who takes products from architecture and customer needs through deployment. At Crombie, I took **sole technical ownership** of an early-stage B2B SaaS for a US-based client, helped scale core **MRR to more than 6x**, and built a **CRM integration** that established a major new recurring-revenue channel.
 
-I'm **Anthropic-certified** in applied AI development and ship AI-powered features in side projects alongside my core work.
-
-My background blends **Computer Engineering** (3 years) with an **Associate Degree in Applied Computer Science** — giving me the analytical depth to architect systems and the pragmatic focus to ship.
-
-I'm looking for **Full Stack** or **Product Engineer** roles where I can **own features end-to-end**, from architecture to customer impact.
+I combine product judgment with hands-on engineering across TypeScript, Next.js, NestJS, AWS, APIs, integrations, and applied AI to turn customer problems into reliable production software.
  `;
   },
 } as const;
