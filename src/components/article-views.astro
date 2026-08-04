@@ -18,10 +18,66 @@ const { path } = Astro.props;
 </span>
 
 <script>
+  const UMAMI_BASE = "https://umami.francoc.dev";
+  const SHARE_SLUG = "QPthOGrpFqqAalSV";
+
   const formatter = new Intl.NumberFormat("en", {
     notation: "compact",
     maximumFractionDigits: 1,
   });
+
+  let cachedViews: Record<string, number> | null = null;
+
+  async function fetchViews(): Promise<Record<string, number>> {
+    if (cachedViews) return cachedViews;
+
+    // Get share token from Umami (public, no auth)
+    const shareRes = await fetch(`${UMAMI_BASE}/api/share/${SHARE_SLUG}`);
+    if (!shareRes.ok) return {};
+
+    const shareData = (await shareRes.json()) as {
+      token?: string;
+      websiteId?: string;
+    };
+    if (!shareData.token || !shareData.websiteId) return {};
+
+    // Fetch metrics using share headers
+    const params = new URLSearchParams({
+      startAt: "0",
+      endAt: String(Date.now()),
+      type: "path",
+      limit: "500",
+    });
+
+    const metricsRes = await fetch(
+      `${UMAMI_BASE}/api/websites/${shareData.websiteId}/metrics?${params}`,
+      {
+        headers: {
+          "x-umami-share-token": shareData.token,
+          "x-umami-share-context": "1",
+        },
+      }
+    );
+
+    if (!metricsRes.ok) return {};
+
+    const payload = (await metricsRes.json()) as { x: string; y: number }[];
+    if (!Array.isArray(payload)) return {};
+
+    const views: Record<string, number> = {};
+    for (const metric of payload) {
+      if (
+        typeof metric.x === "string" &&
+        metric.x.startsWith("/articles/") &&
+        typeof metric.y === "number"
+      ) {
+        views[metric.x] = metric.y;
+      }
+    }
+
+    cachedViews = views;
+    return views;
+  }
 
   async function hydrateArticleViews() {
     const elements = document.querySelectorAll<HTMLElement>(
@@ -30,17 +86,11 @@ const { path } = Astro.props;
     if (!elements.length) return;
 
     try {
-      const response = await fetch("/api/umami-views");
-      if (!response.ok) return;
-
-      const payload = (await response.json()) as {
-        views?: Record<string, number>;
-      };
-      if (!payload.views) return;
+      const views = await fetchViews();
 
       for (const element of elements) {
         const path = element.dataset.articleViewPath;
-        const count = path ? payload.views[path] : undefined;
+        const count = path ? views[path] : undefined;
         const target = element.querySelector("[data-article-view-count]");
 
         if (typeof count !== "number" || !target) continue;
