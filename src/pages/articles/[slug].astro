@@ -1,0 +1,38 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+
+import ArticleLayout from "@/layouts/article-layout.astro";
+import { getReadingTime } from "@/lib/utils";
+
+export const prerender = true;
+
+export interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const rendered = await render(post);
+---
+
+<ArticleLayout
+  headings={rendered.headings}
+  title={post.data.title}
+  date={post.data.pubDatetime}
+  readTime={getReadingTime(post.body!) || "unknown"}
+  image={post.data.image}
+  description={post.data.description}
+  modDatetime={post.data.modDatetime}
+  category={post.data.category}
+  tags={post.data.tags}
+>
+  <rendered.Content />
+</ArticleLayout>

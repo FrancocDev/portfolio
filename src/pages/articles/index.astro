@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+
+import ArticleItem from "@/components/article-item.astro";
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import Pattern from "@/components/ui/pattern.astro";
+import PageLayout from "@/layouts/page-layout.astro";
+
+export const prerender = true;
+
+const articles = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+);
+---
+
+<PageLayout
+  description="Production engineering stories about APIs, integrations, product systems, and the decisions behind them."
+  title="Engineering Notes"
+  ogImage="/og.png"
+>
+  <Pattern />
+
+  <Box>
+    <BoxHeader>
+      <BoxTitle>Articles</BoxTitle>
+    </BoxHeader>
+    <div
+      class="flex w-full flex-col items-start justify-start divide-y divide-border"
+    >
+      {articles.map(article => <ArticleItem article={article} />)}
+    </div>
+  </Box>
+
+  <Pattern />
+</PageLayout>

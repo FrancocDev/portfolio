@@ -5,18 +5,24 @@ export const EXPERIENCES: Experience[] = [
     company: "Crombie",
     positions: [
       {
-        title: "Full-Stack Developer",
+        title: "Full-Stack Engineer",
         year: "02.2025 - Present",
         description: `
-- ♦ Inherited an early-stage B2B MVP as the sole developer, taking full technical ownership from architecture to deployment. The platform had critical stability issues across core user flows; I stabilized the codebase by reviewing existing analytics and user behavior patterns, then established a lightweight process to prioritize fixes based on actual product needs rather than assumptions.
-- ♦ Researched competing platforms and analyzed user workflows to identify feature gaps and inefficiencies. Proposed and shipped product improvements — including QuickBooks integrations and billing workflow optimizations — that reduced friction for users and contributed to a 566% MRR increase.
-- ♦ Developed scalable features using Next.js, NestJS, and AWS. Built and maintained cloud infrastructure, authentication flows, and third-party service integrations to support a growing user base while ensuring performance and reliability.
-- ♦ Refactored legacy modules to improve API maintainability and system scalability. Reduced technical debt, established cleaner architectural patterns, and improved the development workflow to enable faster, safer feature delivery.            `,
+- ♦ Inherited an early-stage B2B SaaS and worked directly with a US-based client as the sole developer, taking ownership from architecture to deployment. Stabilized critical user flows by using analytics and user-behavior evidence to prioritize the work that mattered.
+- ♦ Designed and built a reusable integration engine for event-driven workflows, enabling QuickBooks and Zapier integrations across billing and operational workflows.
+- ♦ Helped scale core monthly recurring revenue to more than 6x its starting level through product improvements across billing, integrations, and critical user workflows.
+- ♦ Built and launched a GoHighLevel CRM integration that established a major new recurring-revenue channel within six months.
+- ♦ Opened the platform to partners through permission-scoped API keys and endpoints, documented with OpenAPI; then mounted an MCP server on the same NestJS service layer so AI agents can safely query data and execute business actions.
+- ♦ Developed and refactored scalable Next.js, NestJS, and AWS capabilities across authentication, cloud infrastructure, APIs, and third-party services, improving maintainability and enabling safer feature delivery.            `,
         skills: [
           "AWS",
           "NestJS",
           "Next.js",
+          "MCP",
+          "OpenAPI",
           "QuickBooks API",
+          "Zapier",
+          "GoHighLevel CRM",
           "Stripe",
           "Stripe Connect",
         ],

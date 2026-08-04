@@ -1,6 +1,25 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+const blog = defineCollection({
+  loader: glob({
+    pattern: "[0-9][0-9]-*.{md,mdx}",
+    base: "./src/data/blog",
+  }),
+  schema: () =>
+    z.object({
+      pubDatetime: z.coerce.date(),
+      author: z.string().optional(),
+      image: z.string().optional(),
+      title: z.string(),
+      draft: z.boolean().default(false),
+      modDatetime: z.coerce.date().optional(),
+      tags: z.array(z.string()).default(["engineering"]),
+      category: z.string().default("engineering"),
+      description: z.string(),
+    }),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/projects" }),
   schema: () =>
@@ -12,7 +31,12 @@ const projects = defineCollection({
       image: z.string().optional(),
       sourceCode: z.string().optional(),
       preview: z.string().optional(),
-      type: z.union([z.literal("core"), z.literal("side"), z.literal("hobby"), z.literal("library")]),
+      type: z.union([
+        z.literal("core"),
+        z.literal("side"),
+        z.literal("hobby"),
+        z.literal("library"),
+      ]),
       score: z.number().default(0),
       date: z.coerce.date().optional(),
     }),
@@ -56,4 +80,4 @@ const tools = defineCollection({
     }),
 });
 
-export const collections = { projects, certifications, techs, tools };
+export const collections = { blog, projects, certifications, techs, tools };

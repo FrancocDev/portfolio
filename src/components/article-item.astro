@@ -2,12 +2,14 @@
 import type { CollectionEntry } from "astro:content";
 import { ChevronRightIcon, NotebookPen } from "lucide-react";
 import getReadingTime from "reading-time";
+import ArticleViews from "@/components/article-views.astro";
 
 interface Props {
   article: CollectionEntry<"blog">;
 }
 
 const { article } = Astro.props;
+const articlePath = `/articles/${article.id}`;
 
 const formattedDate = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -16,10 +18,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 }).format(article.data.pubDatetime);
 ---
 
-<a
-  href={`/articles/${article.id}`}
-  class="group flex w-full cursor-pointer items-center"
->
+<a href={articlePath} class="group flex w-full cursor-pointer items-center">
   <NotebookPen className="mx-5 size-5 shrink-0 text-muted-foreground" />
 
   <div
@@ -44,8 +43,14 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
         ))
       }
     </ul>
-    <p class="text-sm text-muted-foreground">
-      {formattedDate} | {getReadingTime(article.body!).text}
+    <p
+      class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
+    >
+      <span>{formattedDate}</span>
+      <span aria-hidden="true">•</span>
+      <span>{getReadingTime(article.body!).text}</span>
+      <span aria-hidden="true">•</span>
+      <ArticleViews path={articlePath} />
     </p>
   </div>
 </a>

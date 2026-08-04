@@ -16,6 +16,7 @@ import BoxContent from "@/components/box/content.astro";
 import type { MarkdownHeading } from "astro";
 import LinkBtn from "@/components/ui/link-btn.astro";
 import { SITE } from "@/lib/config";
+import ArticleViews from "@/components/article-views.astro";
 
 interface Props {
   title: string;
@@ -50,6 +51,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
   .replace(/\//g, ".");
 
 const pageTitle = `${title} | ${SITE.title}`;
+const articlePath = Astro.url.pathname;
 ---
 
 <Layout
@@ -77,8 +79,14 @@ const pageTitle = `${title} | ${SITE.title}`;
       </Pattern>
 
       <Box>
-        <BoxHeader class="text-sm !font-medium text-muted-foreground">
-          {formattedDate} • {readTime}
+        <BoxHeader
+          class="flex items-center gap-1.5 text-sm !font-medium text-muted-foreground"
+        >
+          <span>{formattedDate}</span>
+          <span aria-hidden="true">•</span>
+          <span>{readTime}</span>
+          <span aria-hidden="true">•</span>
+          <ArticleViews path={articlePath} />
         </BoxHeader>
 
         <Pattern className="screen-line-after" />
