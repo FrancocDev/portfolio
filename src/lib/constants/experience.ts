@@ -8,7 +8,7 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Engineer",
         year: "02.2025 - Present",
         description: `
-- ♦ Inherited an early-stage B2B SaaS and worked directly with a US-based client as the sole developer, taking ownership from architecture to deployment. Stabilized critical user flows by using analytics and user-behavior evidence to prioritize the work that mattered.
+- ♦ Took product engineering ownership of an early-stage B2B SaaS — worked directly with a US-based client as the sole developer, leading discovery, prioritization, architecture, and deployment. Stabilized critical user flows by using analytics and user-behavior evidence to prioritize the work that mattered.
 - ♦ Designed and built a reusable integration engine for event-driven workflows, enabling QuickBooks and Zapier integrations across billing and operational workflows.
 - ♦ Helped scale core monthly recurring revenue to more than 6x its starting level through product improvements across billing, integrations, and critical user workflows.
 - ♦ Built and launched a GoHighLevel CRM integration that established a major new recurring-revenue channel within six months.
