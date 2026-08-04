@@ -143,6 +143,7 @@ h3 {
 pre {
   font-family: JetBrains Mono;
   border: 0;
+  color: hsl(var(--foreground));
 }
 
 /* Custom scrollbar styling */
