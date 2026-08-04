@@ -36,4 +36,16 @@
     white-space: pre;
     color: hsl(var(--foreground));
   }
+
+  /* Shiki dual-theme: light by default, dark when .dark is active */
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-light) !important;
+    background-color: var(--shiki-light-bg) !important;
+  }
+  .dark .astro-code,
+  .dark .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
 }

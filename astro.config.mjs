@@ -18,6 +18,14 @@ export default defineConfig({
   adapter: vercel({
     imageService: true,
   }),
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: 'github-light',
+        dark: 'github-dark',
+      },
+    },
+  },
   integrations: [react(), mdx(), ogImages(), sitemap({
     filter: (page) =>
       page !== 'https://francoc.dev/api/chat' &&
