@@ -30,7 +30,7 @@ const { path } = Astro.props;
     if (!elements.length) return;
 
     try {
-      const response = await fetch("/api/article-views");
+      const response = await fetch("/api/umami-views");
       if (!response.ok) return;
 
       const payload = (await response.json()) as {
