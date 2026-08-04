@@ -9,7 +9,7 @@ export const PROFILE_INFO = {
     "From commit to customer impact — with code, AI, and product thinking.",
   displayName: "Franco Carrara",
   email: "me@francoc.dev",
-  resumeUrl: "https://rxresu.me/francocdev/en",
+  resumeUrl: "https://rxresu.me/francocdev/franco-carrara-full-stack-engineer",
   get yearsOfExperience() {
     return calculateYearsSince(CAREER_START_DATE);
   },
