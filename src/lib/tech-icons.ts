@@ -9,6 +9,7 @@ import {
   siZapier,
   siOpenapiinitiative,
   siGithubactions,
+  siQuickbooks,
 } from "simple-icons";
 
 /** Convert a simple-icons icon to a React SVG component */
@@ -34,6 +35,7 @@ function simpleIconToComponent(
 const SimpleZapier = simpleIconToComponent(siZapier);
 const SimpleOpenAPI = simpleIconToComponent(siOpenapiinitiative);
 const SimpleCI = simpleIconToComponent(siGithubactions);
+const SimpleQuickBooks = simpleIconToComponent(siQuickbooks);
 
 // Fallback: developer-icons for any tech not covered by SVGL
 import {
@@ -138,6 +140,7 @@ export const TECH_ICON_MAP: Record<
   "Notion Calendar": Svgl.Notion,
   OpenAPI: SimpleOpenAPI,
   PostgreSQL: Svgl.PostgreSQL,
+  "QuickBooks API": SimpleQuickBooks,
   Slack: Svgl.Slack,
   Stripe: Svgl.Stripe,
   Supabase: Svgl.Supabase,
