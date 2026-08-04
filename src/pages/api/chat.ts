@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getCollection } from "astro:content";
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { EDUCATION } from "@/lib/constants/education";
+import { PROFILE_INFO } from "@/lib/constants/profile";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 export const prerender = false;
@@ -79,12 +80,13 @@ async function buildSystemPrompt(): Promise<string> {
 
 ## About Franco Carrara
 
-- Full-Stack Developer from Argentina, passionate about clean architecture, testing, and building solid foundations.
+${PROFILE_INFO.about.trim()}
+
+- Current positioning: ${PROFILE_INFO.role}.
 - Works at Crombie (https://crombie.dev).
-- Believes in concepts over code — frameworks and languages are just tools.
-- Values SOLID foundations, design patterns, and architecture.
-- Against immediacy and shortcuts — real learning takes effort and time.
-- Twitter: @FrancocDev. GitHub: FrancocDev.
+- Portfolio: https://francoc.dev.
+- LinkedIn: https://www.linkedin.com/in/francocarrara/.
+- GitHub: https://github.com/FrancocDev.
 
 ## Work Experience
 
@@ -185,13 +187,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (result.limited) {
     return new Response(
       JSON.stringify({
-        error: "Too many messages. Please wait a moment before sending another.",
+        error:
+          "Too many messages. Please wait a moment before sending another.",
       }),
       {
         status: 429,
         headers: {
           "Content-Type": "application/json",
-          "Retry-After": String(Math.ceil((result.resetAt - Date.now()) / 1000)),
+          "Retry-After": String(
+            Math.ceil((result.resetAt - Date.now()) / 1000)
+          ),
         },
       }
     );
