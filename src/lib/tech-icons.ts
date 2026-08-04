@@ -55,6 +55,10 @@ const SvglShadcnUi = createThemedSvglIcon(
   Svgl.ShadcnUiDark
 );
 const SvglVercel = createThemedSvglIcon(Svgl.VercelLight, Svgl.VercelDark);
+const SvglMCP = createThemedSvglIcon(
+  Svgl.ModelContextProtocolLight,
+  Svgl.ModelContextProtocolDark
+);
 
 // ─── Primary icon map: SVGL logos ──────────────────────────────────────
 
@@ -69,21 +73,26 @@ export const TECH_ICON_MAP: Record<
   Cursor: SvglCursor,
   "Express.js": SvglExpressjs,
   GitHub: SvglGitHub,
+  "Model Context Protocol (MCP)": SvglMCP,
   OpenCode: SvglOpenCode,
   PHP: SvglPHP,
   React: SvglReact,
   shadcn: SvglShadcnUi,
   Vercel: SvglVercel,
+  "Vercel AI SDK": SvglVercel,
 
   // Single icons (no light/dark variants)
   Appwrite: Svgl.Appwrite,
+  "CI/CD": SvglGitHub,
   Claude: Svgl.ClaudeAI,
   "Claude Code": Svgl.ClaudeAI,
   Cloudflare: Svgl.Cloudflare,
+  Convex: Svgl.Convex,
   CSS3: Svgl.CSSNew,
   Discord: Svgl.Discord,
   Docker: Svgl.Docker,
   Excalidraw: Pencil,
+  GCP: Svgl.GoogleCloud,
   Git: Svgl.Git,
   Hono: Svgl.Hono,
   HTML5: Svgl.HTML5,
@@ -95,11 +104,14 @@ export const TECH_ICON_MAP: Record<
   "Node.js": Svgl.Nodejs,
   Notion: Svgl.Notion,
   "Notion Calendar": Svgl.Notion,
+  OpenAPI: Svgl.Swagger,
   PostgreSQL: Svgl.PostgreSQL,
   Slack: Svgl.Slack,
   Stripe: Svgl.Stripe,
+  Supabase: Svgl.Supabase,
   "Tailwind CSS": Svgl.TailwindCSS,
   TypeScript: Svgl.TypeScript,
+  Zapier: Svgl.N8n,
 };
 
 // ─── Fallback map: developer-icons ─────────────────────────────────────
