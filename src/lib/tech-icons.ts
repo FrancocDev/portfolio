@@ -1,7 +1,39 @@
 import type { ComponentType, SVGProps } from "react";
+import { createElement } from "react";
 import * as Svgl from "@ridemountainpig/svgl-react";
 import { createThemedSvglIcon } from "@/components/ui/svgl-icon";
 import { Pencil } from "lucide-react";
+
+// Simple Icons (brand icons not in SVGL)
+import {
+  siZapier,
+  siOpenapiinitiative,
+  siGithubactions,
+} from "simple-icons";
+
+/** Convert a simple-icons icon to a React SVG component */
+function simpleIconToComponent(
+  icon: { title: string; hex: string; path: string }
+): ComponentType<SVGProps<SVGSVGElement>> {
+  return function SimpleIconComponent(props: SVGProps<SVGSVGElement>) {
+    return createElement(
+      "svg",
+      {
+        role: "img",
+        viewBox: "0 0 24 24",
+        xmlns: "http://www.w3.org/2000/svg",
+        fill: `#${icon.hex}`,
+        ...props,
+      },
+      createElement("title", null, icon.title),
+      createElement("path", { d: icon.path })
+    );
+  };
+}
+
+const SimpleZapier = simpleIconToComponent(siZapier);
+const SimpleOpenAPI = simpleIconToComponent(siOpenapiinitiative);
+const SimpleCI = simpleIconToComponent(siGithubactions);
 
 // Fallback: developer-icons for any tech not covered by SVGL
 import {
@@ -83,7 +115,7 @@ export const TECH_ICON_MAP: Record<
 
   // Single icons (no light/dark variants)
   Appwrite: Svgl.Appwrite,
-  "CI/CD": SvglGitHub,
+  "CI/CD": SimpleCI,
   Claude: Svgl.ClaudeAI,
   "Claude Code": Svgl.ClaudeAI,
   Cloudflare: Svgl.Cloudflare,
@@ -104,14 +136,14 @@ export const TECH_ICON_MAP: Record<
   "Node.js": Svgl.Nodejs,
   Notion: Svgl.Notion,
   "Notion Calendar": Svgl.Notion,
-  OpenAPI: Svgl.Swagger,
+  OpenAPI: SimpleOpenAPI,
   PostgreSQL: Svgl.PostgreSQL,
   Slack: Svgl.Slack,
   Stripe: Svgl.Stripe,
   Supabase: Svgl.Supabase,
   "Tailwind CSS": Svgl.TailwindCSS,
   TypeScript: Svgl.TypeScript,
-  Zapier: Svgl.N8n,
+  Zapier: SimpleZapier,
 };
 
 // ─── Fallback map: developer-icons ─────────────────────────────────────
