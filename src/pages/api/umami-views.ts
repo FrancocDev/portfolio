@@ -14,17 +14,17 @@ function json(body: unknown, status = 200) {
   });
 }
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ url }) => {
+  const debug = new URL(url).searchParams.has("debug");
+
   try {
     // Get share token — no auth needed
     const shareUrl = `${UMAMI_BASE}/api/share/${SHARE_SLUG}`;
-    console.log(`[umami] Fetching share from: ${shareUrl}`);
     const shareRes = await fetch(shareUrl);
-    console.log(`[umami] Share response: ${shareRes.status} ${shareRes.headers.get("content-type")}`);
 
     if (!shareRes.ok) {
       const body = await shareRes.text().catch(() => "");
-      console.error(`[umami] Share failed: ${shareRes.status} — body: ${body.slice(0, 200)}`);
+      if (debug) return json({ error: "share_failed", status: shareRes.status, body: body.slice(0, 300) });
       return json({ views: {} });
     }
 
@@ -33,8 +33,8 @@ export const GET: APIRoute = async () => {
       websiteId?: string;
     };
     const { token, websiteId } = shareData;
-    console.log(`[umami] Got token: ${!!token}, websiteId: ${websiteId}`);
     if (!token || !websiteId) {
+      if (debug) return json({ error: "no_token_or_website", shareData });
       return json({ views: {} });
     }
 
@@ -46,24 +46,22 @@ export const GET: APIRoute = async () => {
       limit: "500",
     });
     const metricsUrl = `${UMAMI_BASE}/api/websites/${websiteId}/metrics?${query}`;
-    console.log(`[umami] Fetching metrics from: ${metricsUrl}`);
     const metricsRes = await fetch(metricsUrl, {
       headers: {
         "x-umami-share-token": token,
         "x-umami-share-context": "1",
       },
     });
-    console.log(`[umami] Metrics response: ${metricsRes.status}`);
 
     if (!metricsRes.ok) {
       const body = await metricsRes.text().catch(() => "");
-      console.error(`[umami] Metrics failed: ${metricsRes.status} — body: ${body.slice(0, 200)}`);
+      if (debug) return json({ error: "metrics_failed", status: metricsRes.status, body: body.slice(0, 300) });
       return json({ views: {} });
     }
 
     const payload = (await metricsRes.json()) as unknown;
-    console.log(`[umami] Metrics payload type: ${typeof payload}, isArray: ${Array.isArray(payload)}, length: ${Array.isArray(payload) ? payload.length : "n/a"}`);
     if (!Array.isArray(payload)) {
+      if (debug) return json({ error: "not_array", payload: String(payload).slice(0, 300) });
       return json({ views: {} });
     }
 
