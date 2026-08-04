@@ -15,46 +15,31 @@ function json(body: unknown, status = 200) {
 
 export const GET: APIRoute = async () => {
   const websiteId = process.env.UMAMI_WEBSITE_ID;
-  if (!websiteId) return json({ error: "UMAMI_WEBSITE_ID not set" }, 503);
+  const token = process.env.UMAMI_API_TOKEN;
+  if (!websiteId || !token) return json({ error: "Umami not configured" }, 503);
 
   try {
-    // Use the public share endpoint — no auth needed
-    // First get a share token, then fetch stats
-    const shareResponse = await fetch(
-      `${UMAMI_BASE}/api/share/${websiteId}`
-    );
-
-    if (!shareResponse.ok) {
-      // Fallback: return empty views so the page still works
-      console.warn(`Umami share endpoint returned ${shareResponse.status}`);
-      return json({ views: {}, updatedAt: new Date().toISOString() });
-    }
-
-    const shareData = (await shareResponse.json()) as { share_id?: string };
-    const shareId = shareData?.share_id;
-    if (!shareId) {
-      return json({ views: {}, updatedAt: new Date().toISOString() });
-    }
-
     const query = new URLSearchParams({
       startAt: "0",
       endAt: String(Date.now()),
       type: "path",
       limit: "500",
     });
+    const url =
+      `${UMAMI_BASE}/api/websites/${websiteId}/metrics?${query}`;
 
-    const statsResponse = await fetch(
-      `${UMAMI_BASE}/api/share/${shareId}/metrics?${query}`
-    );
+    const response = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
 
-    if (!statsResponse.ok) {
-      console.warn(`Umami stats returned ${statsResponse.status}`);
-      return json({ views: {}, updatedAt: new Date().toISOString() });
+    if (!response.ok) {
+      console.error(`Umami metrics failed: ${response.status}`);
+      return json({ views: {} });
     }
 
-    const payload = (await statsResponse.json()) as unknown;
+    const payload = (await response.json()) as unknown;
     if (!Array.isArray(payload)) {
-      return json({ views: {}, updatedAt: new Date().toISOString() });
+      return json({ views: {} });
     }
 
     const views: Record<string, number> = {};
@@ -74,7 +59,7 @@ export const GET: APIRoute = async () => {
 
     return json({ views, updatedAt: new Date().toISOString() });
   } catch (error) {
-    console.error("Umami proxy error:", error);
-    return json({ views: {}, updatedAt: new Date().toISOString() });
+    console.error("Umami error:", error);
+    return json({ views: {} });
   }
 };
