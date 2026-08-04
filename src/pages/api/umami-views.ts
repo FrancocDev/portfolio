@@ -13,52 +13,48 @@ function json(body: unknown, status = 200) {
   });
 }
 
-async function getBearerToken(): Promise<string> {
-  const username = process.env.UMAMI_USERNAME;
-  const password = process.env.UMAMI_PASSWORD;
-  if (!username || !password) throw new Error("Missing Umami credentials");
-
-  const response = await fetch(`${UMAMI_BASE}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Umami auth failed: ${response.status}`);
-  }
-
-  const payload = (await response.json()) as { token?: string };
-  if (!payload.token) throw new Error("Umami returned no token");
-  return payload.token;
-}
-
 export const GET: APIRoute = async () => {
   const websiteId = process.env.UMAMI_WEBSITE_ID;
   if (!websiteId) return json({ error: "UMAMI_WEBSITE_ID not set" }, 503);
 
   try {
-    const token = await getBearerToken();
+    // Use the public share endpoint — no auth needed
+    // First get a share token, then fetch stats
+    const shareResponse = await fetch(
+      `${UMAMI_BASE}/api/share/${websiteId}`
+    );
+
+    if (!shareResponse.ok) {
+      // Fallback: return empty views so the page still works
+      console.warn(`Umami share endpoint returned ${shareResponse.status}`);
+      return json({ views: {}, updatedAt: new Date().toISOString() });
+    }
+
+    const shareData = (await shareResponse.json()) as { share_id?: string };
+    const shareId = shareData?.share_id;
+    if (!shareId) {
+      return json({ views: {}, updatedAt: new Date().toISOString() });
+    }
+
     const query = new URLSearchParams({
       startAt: "0",
       endAt: String(Date.now()),
       type: "path",
       limit: "500",
     });
-    const url =
-      `${UMAMI_BASE}/api/websites/${websiteId}/metrics/expanded?${query}`;
 
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const statsResponse = await fetch(
+      `${UMAMI_BASE}/api/share/${shareId}/metrics?${query}`
+    );
 
-    if (!response.ok) {
-      throw new Error(`Umami metrics failed: ${response.status}`);
+    if (!statsResponse.ok) {
+      console.warn(`Umami stats returned ${statsResponse.status}`);
+      return json({ views: {}, updatedAt: new Date().toISOString() });
     }
 
-    const payload = (await response.json()) as unknown;
+    const payload = (await statsResponse.json()) as unknown;
     if (!Array.isArray(payload)) {
-      throw new Error("Umami metrics response was not an array");
+      return json({ views: {}, updatedAt: new Date().toISOString() });
     }
 
     const views: Record<string, number> = {};
@@ -66,20 +62,19 @@ export const GET: APIRoute = async () => {
       if (
         typeof metric === "object" &&
         metric !== null &&
-        "name" in metric &&
-        "pageviews" in metric &&
-        typeof metric.name === "string" &&
-        metric.name.startsWith("/articles/") &&
-        typeof metric.pageviews === "number" &&
-        Number.isFinite(metric.pageviews)
+        "x" in metric &&
+        "y" in metric &&
+        typeof metric.x === "string" &&
+        metric.x.startsWith("/articles/") &&
+        typeof metric.y === "number"
       ) {
-        views[metric.name] = metric.pageviews;
+        views[metric.x] = metric.y;
       }
     }
 
     return json({ views, updatedAt: new Date().toISOString() });
   } catch (error) {
     console.error("Umami proxy error:", error);
-    return json({ error: "Unable to retrieve article views" }, 502);
+    return json({ views: {}, updatedAt: new Date().toISOString() });
   }
 };
