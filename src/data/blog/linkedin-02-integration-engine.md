@@ -4,14 +4,14 @@
 
 Every Stripe payment meant syncing an invoice, recording a payment, and reconciling the deposit. All inside one monster service.
 
-Then a second integration showed up (GoHighLevel CRM). My options: add 800 more lines, or design an engine.
+Then a second integration showed up (an external CRM). My options: add 800 more lines, or design an engine.
 
 The engine won.
 
 How it works now:
 • Domain services publish business events (`client.created`, `proposal.updated`)
 • Provider modules subscribe and react only if that integration is connected
-• QuickBooks handles accounting. GoHighLevel handles contacts. Same events, different consumers.
+• QuickBooks handles accounting. The CRM handles contacts. Same events, different consumers.
 
 Rules that shaped the design:
 • Two-step money flow: Undeposited Funds → Deposit when the payout settles

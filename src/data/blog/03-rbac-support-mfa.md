@@ -57,7 +57,7 @@ team:transfer                → SUPERADMIN, OWNER
 support:access               → SUPERADMIN
 ```
 
-Undecorated endpoints stay authenticated-only. Any role can reach them. Enforcement is behind a single switch: `RBAC_ENFORCEMENT_ENABLED !== 'false'`. Setting it to `'false'` turns the guard into a no-op, which was our escape hatch during rollout.
+Undecorated endpoints stay authenticated-only. Any role can reach them. Enforcement is behind a single environment switch: when the RBAC flag is set to `false`, the guard becomes a no-op. That was our escape hatch during rollout.
 
 ### Invite and ownership rules
 
@@ -74,20 +74,21 @@ So Cognito stays the identity provider, while the app owns session gates, org co
 SUPERADMIN has `organizationId = null` in the database. Acting as an org is an explicit, time-boxed session:
 
 ```text
-SUPERADMIN opens /dashboard/support
+SUPERADMIN opens the support panel
           │
           ▼
-GET /organization/all?search=        (lists orgs)
+Search organizations (org picker)
           │
           ▼
-POST /auth/act-as { organizationId }
+POST act-as { organizationId }
           │
           ▼
 SuperadminSession upserted → signed JWT
 { sub, actingOrganizationId, type: 'act-as' }
           │
           ▼
-FE stores session, sends X-Acting-As: <token> on API calls
+Frontend stores the session, sends an act-as token
+with each API call
           │
           ▼
 AuthGuard verifies JWT + DB session
@@ -96,9 +97,9 @@ AuthContext.organizationId = actingOrganizationId
 
 While acting as, a SUPERADMIN gets OWNER-equivalent privileges **on that org only**. Without an act-as session, they have no effective org for org-scoped operations. Support access and org access are different axes.
 
-The session has a sliding TTL: activity refreshes `expiresAt` (default 60 minutes, env `SUPERADMIN_ACT_AS_TTL_MINUTES`). The frontend shows a persistent banner, `{Org Name} · Acting as · {N}m left`, with an Exit action that clears the session. A time-boxed, visible, revocable session keeps "acting as a customer" from becoming "living as a customer."
+The session has a sliding TTL: activity refreshes `expiresAt` (default 60 minutes, configurable by env). The frontend shows a persistent banner, `{Org Name} · Acting as · {N}m left`, with an Exit action that clears the session. A time-boxed, visible, revocable session keeps "acting as a customer" from becoming "living as a customer."
 
-SUPERADMIN provisioning is deliberately off the public register path: `POST /auth/superadmin`, authenticated by an existing SUPERADMIN JWT or a bootstrap secret, creates the Cognito user plus a Prisma user with no org. Orgs themselves are bootstrapped by SUPERADMIN creating the org and inviting an OWNER by email. The SUPERADMIN is never a member.
+SUPERADMIN provisioning is deliberately off the public register path: a dedicated endpoint, authenticated by an existing SUPERADMIN JWT or a provisioning secret, creates the Cognito user plus a Prisma user with no org. Orgs themselves are bootstrapped by SUPERADMIN creating the org and inviting an OWNER by email. The SUPERADMIN is never a member.
 
 ## MFA: Mandatory, but Email First
 
@@ -112,7 +113,7 @@ Zero methods  → MFA_ENROLL    (Email OTP highlighted first)
 Has methods   → MFA_CHALLENGE (preferred method, email auto-sent)
           │
           ▼
-POST /auth/mfa/verify { mfaSessionId, code, method }
+MFA verify { mfaSessionId, code, method }
           │
           ▼
 Tokens released to client → dashboard
@@ -142,7 +143,7 @@ Every design decision here is a lockout prevention story:
 
 - Email OTP first means a new hire enrolls in 30 seconds, not "download an authenticator app and scan a QR."
 - Backup codes are regenerable from My Account → Security.
-- A SUPERADMIN-only `POST /auth/mfa/reset/:userId` clears methods, backup codes, and pending challenges. The next login is `MFA_ENROLL`: a reset that re-enrolls, not a bypass.
+- A SUPERADMIN-only MFA reset endpoint clears methods, backup codes, and pending challenges. The next login is `MFA_ENROLL`: a reset that re-enrolls, not a bypass.
 
 ## Trade-offs I'd Make Again
 

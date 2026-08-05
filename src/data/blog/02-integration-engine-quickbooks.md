@@ -214,13 +214,13 @@ The important outcome is not a smaller file by itself. It is making customer map
 
 But the most important lesson appeared when we added another provider.
 
-QuickBooks models accounting. GoHighLevel models CRM contacts and opportunities. Trying to force both behind the same provider methods would create an interface so generic that it explained neither integration.
+QuickBooks models accounting. An external CRM models contacts and opportunities. Trying to force both behind the same provider methods would create an interface so generic that it explained neither integration.
 
 The reusable boundary was not the provider API. It was the business event that should cause an integration to react.
 
 ## Building the Event-Driven Integration Engine
 
-Instead of making client and proposal services call GoHighLevel directly, I introduced neutral domain events with NestJS `EventEmitter2`:
+Instead of making client and proposal services call the CRM directly, I introduced neutral domain events with NestJS `EventEmitter2`:
 
 ```typescript
 export const CLIENT_CREATED = "client.created";
@@ -240,13 +240,13 @@ Provider-specific modules subscribe independently:
 
 ```text
                          ┌──────────────────────┐
-client.created ─────────►│ GoHighLevel listener │──► create/update contact
+client.created ─────────►│    CRM listener      │──► create/update contact
 proposal.created ───────►│                      │──► create opportunity
 proposal.updated ───────►│                      │──► update opportunity
                          └──────────────────────┘
 ```
 
-The client service does not know whether an organization uses GoHighLevel. It publishes the business event once. The integration listener checks the organization's configuration and reacts only when that provider is connected.
+The client service does not know whether an organization uses a CRM. It publishes the business event once. The integration listener checks the organization's configuration and reacts only when that provider is connected.
 
 Each organization's provider configuration is stored through a shared `Integration` record, while credentials and provider behavior remain inside the provider module.
 
@@ -264,7 +264,7 @@ Without the event boundary, adding a provider usually means editing core product
 
 ```typescript
 await this.quickBooks.syncClient(client);
-await this.goHighLevel.syncContact(client);
+await this.crm.syncContact(client);
 await this.futureProvider.syncCustomer(client);
 ```
 
