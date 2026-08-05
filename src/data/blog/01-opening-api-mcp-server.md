@@ -2,7 +2,7 @@
 title: "Designing a Secure REST + MCP API for a Multi-Tenant SaaS"
 description: "How scoped API keys, shared application services, and request-scoped authentication let one NestJS application support both REST integrations and AI clients."
 author: "Franco Carrara"
-pubDatetime: 2026-07-28
+pubDatetime: 2026-07-28T00:00:00.100Z
 category: engineering
 tags: [api-design, mcp, nestjs, developer-experience, ai-agents, typescript]
 ---
