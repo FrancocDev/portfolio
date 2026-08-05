@@ -10,11 +10,11 @@ The problem: everything lived in one service. OAuth, invoice sync, deposit recon
 
 Rules that shaped the design:
 • Two-step money flow: Undeposited Funds → Deposit when payout settles
-• All-or-nothing deposits — accounting doesn't do partial state
-• Error 6000 auto-recovery — "already in another deposit" becomes a reconciliation, not a failure
-• Stripe fees as QBO line items — gross, fee, net, all in the books
+• All-or-nothing deposits: accounting doesn't do partial state
+• Error 6000 auto-recovery: "already in another deposit" becomes a reconciliation, not a failure
+• Stripe fees as QBO line items: gross, fee, net, all in the books
 
-Result: 1,689 → ~200 lines. Support tickets dropped ~80%. The migration was iterative — each step deployable, each step reversible, real payments flowing the entire time.
+Result: 1,689 → ~200 lines. Support tickets dropped ~80%. The migration was iterative: each step deployable, each step reversible, real payments flowing the entire time.
 
 Full deep-dive 👇
 https://francoc.dev/articles/02-integration-engine-quickbooks

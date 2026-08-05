@@ -1,5 +1,5 @@
 ---
-title: "Building a Production QuickBooks Integration—and an Event-Driven Engine for What Came Next"
+title: "Building a Production QuickBooks Integration, Then an Event-Driven Engine for What Came Next"
 description: "How I connected Stripe payments to QuickBooks invoices, payments, deposits, and fees, then used those lessons to make future integrations easier to add."
 author: "Franco Carrara"
 pubDatetime: 2026-07-28
@@ -16,7 +16,7 @@ tags:
   ]
 ---
 
-> **TL;DR:** I built a QuickBooks Online integration for a multi-tenant proposal-to-billing SaaS. When a client pays through Stripe, it maps the customer and services, synchronizes the invoice and payment, and later reconciles the payout as a QuickBooks deposit—including processing fees and recovery from inconsistent remote state. Those lessons then shaped an event-driven integration engine: domain services publish neutral business events, while provider-specific listeners decide how each connected integration should react.
+> **TL;DR:** I built a QuickBooks Online integration for a multi-tenant proposal-to-billing SaaS. When a client pays through Stripe, it maps the customer and services, synchronizes the invoice and payment, and later reconciles the payout as a QuickBooks deposit, including processing fees and recovery from inconsistent remote state. Those lessons then shaped an event-driven integration engine: domain services publish neutral business events, while provider-specific listeners decide how each connected integration should react.
 
 ## The Product Problem
 
@@ -293,7 +293,7 @@ That distinction matters:
 - It does not guarantee delivery after a process crash
 - It does not provide persisted retries by itself
 
-If an integration workflow requires durable delivery across process boundaries, the next step is a transactional outbox and idempotent asynchronous consumers. That should be added for the reliability guarantee it provides—not merely to label the architecture “event-driven.”
+If an integration workflow requires durable delivery across process boundaries, the next step is a transactional outbox and idempotent asynchronous consumers. That should be added for the reliability guarantee it provides, not merely to label the architecture “event-driven.”
 
 ## What I Learned
 
@@ -317,7 +317,7 @@ The first implementation taught me where the real complexity lived. The later se
 
 QuickBooks and a CRM do not share the same behavior. They can still react to the same business fact. Stable domain events provide reuse without pretending every provider has an identical API.
 
-### Decoupled is not the same as durable
+### An in-process event engine is decoupled, not durable
 
 An in-process event engine improves extensibility, but durable delivery requires additional infrastructure. Naming that boundary explicitly prevents architectural confidence from exceeding the guarantees actually implemented.
 
@@ -335,4 +335,4 @@ For the user, the value is straightforward: less duplicate data entry, clearer s
 
 For the product, the event engine also provides a consistent place to connect future providers without adding their logic to core client and proposal services.
 
-For me, the lesson was broader: a serious integration is not an API wrapper. It is a consistency boundary between products that were never designed to share one state machine—and an extensible integration platform starts by separating business events from provider reactions.
+For me, the lesson was broader: a serious integration is not an API wrapper. It is a consistency boundary between products that were never designed to share one state machine, and an extensible integration platform starts by separating business events from provider reactions.

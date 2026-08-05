@@ -152,4 +152,4 @@ The difficult part of opening an API was not exposing endpoints. It was designin
 
 Once identity, scopes, lifecycle, and service boundaries were explicit, MCP became another front door rather than another backend.
 
-That changed how I think about internal APIs: design them as if the next consumer will not be your own frontend—and might not be a human.
+That changed how I think about internal APIs: design them as if the next consumer will not be your own frontend, and might not be a human.
