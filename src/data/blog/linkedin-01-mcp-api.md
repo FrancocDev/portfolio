@@ -1,18 +1,20 @@
-# LinkedIn Post 1 — MCP/API Server
+# LinkedIn Post 1 · MCP/API Server
 
-A partner asked us for API docs. We had a Swagger page, technically. But no keys, no scopes, no rate limiting.
+A partner asked for API docs. We had Swagger, technically. No keys. No scopes. No rate limits.
 
-That kicked off a journey that ended with AI agents consuming our API.
+Saying yes meant building a developer surface we could trust, not just mounting an MCP server.
 
-What I built:
-• Scope-first API keys (`proposals.list`, `clients.create`): a read-only key can't accidentally invoice someone
-• SHA-256 hashed at rest, zero-downtime rotation via successor chaining
-• MCP server mounted on the same NestJS app: same business logic, different transport, zero duplication
-• 14 tools for AI agents: create proposals, manage clients, check integrations
+What we shipped:
+• Scope-first API keys (`proposals.list`, `clients.create`). A read-only key can't invoice anyone by accident.
+• SHA-256 hashed at rest, with successor-based rotation. No downtime, no leaked secrets.
+• MCP on the same NestJS app. Same business logic, different transport, zero duplication.
+• 14 tools an AI agent can call: list clients, create proposals, check integrations.
 
-The moment it clicked: a customer opened Cursor, asked "find clients who haven't been billed this month," and the AI agent did it. No custom integration. No API docs reading.
+The moment it clicked: a customer opened Cursor and asked for clients who hadn't been billed this month. The agent did the research. The human approved the send.
 
-The hard part wasn't the endpoints. It was designing trust: scopes, rotation, and rate limiting took 3x longer than the code.
+The hard part wasn't the endpoints. It was designing trust. Scopes, rotation and rate limits took 3x longer than the code.
+
+How do you open a production API to AI agents without losing control of it?
 
 Full deep-dive 👇
 https://francoc.dev/articles/01-opening-api-mcp-server
