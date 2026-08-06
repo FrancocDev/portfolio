@@ -5,7 +5,7 @@ export const prerender = false;
 const UMAMI_BASE = "https://umami.francoc.dev";
 const SHARE_SLUG = "QPthOGrpFqqAalSV";
 const CACHE_CONTROL =
-  "public, max-age=600, s-maxage=600, stale-while-revalidate=600";
+  "public, max-age=600, s-maxage=600, stale-while-revalidate=604800";
 
 function json(body: unknown, status = 200) {
   return Response.json(body, {
