@@ -5,7 +5,7 @@ export const prerender = false;
 const UMAMI_BASE = "https://umami.francoc.dev";
 const SHARE_SLUG = "QPthOGrpFqqAalSV";
 const CACHE_CONTROL =
-  "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+  "public, max-age=600, s-maxage=600, stale-while-revalidate=600";
 
 function json(body: unknown, status = 200) {
   return Response.json(body, {
@@ -26,7 +26,10 @@ export const GET: APIRoute = async () => {
     };
     if (!shareData.token || !shareData.websiteId) return json({ views: {} });
 
-    // Fetch metrics using share headers
+    // Fetch expanded metrics using share headers.
+    // `/metrics/expanded` returns per-path `pageviews`, `visitors`, and `visits`.
+    // The plain `/metrics` endpoint counts `count(distinct session_id)` (visitors),
+    // not pageviews, so we use the expanded variant to display real views.
     const query = new URLSearchParams({
       startAt: "0",
       endAt: String(Date.now()),
@@ -35,7 +38,7 @@ export const GET: APIRoute = async () => {
     });
 
     const metricsRes = await fetch(
-      `${UMAMI_BASE}/api/websites/${shareData.websiteId}/metrics?${query}`,
+      `${UMAMI_BASE}/api/websites/${shareData.websiteId}/metrics/expanded?${query}`,
       {
         headers: {
           "x-umami-share-token": shareData.token,
@@ -54,13 +57,13 @@ export const GET: APIRoute = async () => {
       if (
         typeof metric === "object" &&
         metric !== null &&
-        "x" in metric &&
-        "y" in metric &&
-        typeof metric.x === "string" &&
-        metric.x.startsWith("/articles/") &&
-        typeof metric.y === "number"
+        "name" in metric &&
+        "pageviews" in metric &&
+        typeof metric.name === "string" &&
+        metric.name.startsWith("/articles/") &&
+        typeof metric.pageviews === "number"
       ) {
-        views[metric.x] = metric.y;
+        views[metric.name] = metric.pageviews;
       }
     }
 
