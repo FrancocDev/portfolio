@@ -1,61 +1,27 @@
 ---
 import { Eye } from "lucide-react";
+import { getArticleViews } from "@/lib/article-views";
 
 interface Props {
   path: string;
 }
 
 const { path } = Astro.props;
+
+const formatter = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+const views = await getArticleViews();
+const count = views[path];
 ---
 
-<span
-  class="hidden items-center gap-1"
-  data-article-view-path={path}
-  aria-label="Article views"
->
-  <Eye className="size-3.5" aria-hidden="true" />
-  <span data-article-view-count></span>
-</span>
-
-<script>
-  const formatter = new Intl.NumberFormat("en", {
-    notation: "compact",
-    maximumFractionDigits: 1,
-  });
-
-  async function hydrateArticleViews() {
-    const elements = document.querySelectorAll<HTMLElement>(
-      "[data-article-view-path]"
-    );
-    if (!elements.length) return;
-
-    try {
-      const response = await fetch("/api/umami-views");
-      if (!response.ok) return;
-
-      const payload = (await response.json()) as {
-        views?: Record<string, number>;
-      };
-      if (!payload.views) return;
-
-      for (const element of elements) {
-        const path = element.dataset.articleViewPath;
-        const count = path ? payload.views[path] : undefined;
-        const target = element.querySelector("[data-article-view-count]");
-
-        if (typeof count !== "number" || !target) continue;
-
-        target.textContent = `${formatter.format(count)} ${
-          count === 1 ? "view" : "views"
-        }`;
-        element.classList.remove("hidden");
-        element.classList.add("inline-flex");
-      }
-    } catch {
-      // Analytics must never block article rendering.
-    }
-  }
-
-  document.addEventListener("astro:page-load", hydrateArticleViews);
-  hydrateArticleViews();
-</script>
+{
+  typeof count === "number" && (
+    <span class="inline-flex items-center gap-1" aria-label="Article views">
+      <Eye class="size-3.5" aria-hidden="true" />
+      <span>{formatter.format(count)} {count === 1 ? "view" : "views"}</span>
+    </span>
+  )
+}
