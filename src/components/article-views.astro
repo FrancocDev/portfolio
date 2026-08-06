@@ -20,7 +20,7 @@ const count = views[path];
 {
   typeof count === "number" && (
     <span class="inline-flex items-center gap-1" aria-label="Article views">
-      <Eye class="size-2" aria-hidden="true" />
+      <Eye size={16} aria-hidden="true" />
       <span>{`${formatter.format(count)} ${count === 1 ? "view" : "views"}`}</span>
     </span>
   )
