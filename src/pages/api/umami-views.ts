@@ -26,13 +26,32 @@ export const GET: APIRoute = async () => {
     };
     if (!shareData.token || !shareData.websiteId) return json({ views: {} });
 
+    // The share API exposes a fixed data range; requests with an endAt
+    // beyond the share's endDate return HTTP 500. Query daterange and use
+    // its endDate (minus a small margin) as the upper bound instead of
+    // Date.now(), which is always past the share's fixed endDate.
+    const rangeRes = await fetch(
+      `${UMAMI_BASE}/api/websites/${shareData.websiteId}/daterange`,
+      {
+        headers: {
+          "x-umami-share-token": shareData.token,
+          "x-umami-share-context": "1",
+        },
+      }
+    );
+    if (!rangeRes.ok) return json({ views: {} });
+
+    const range = (await rangeRes.json()) as { endDate?: string };
+    const endDate = range.endDate ? new Date(range.endDate).getTime() : Date.now();
+    if (!Number.isFinite(endDate)) return json({ views: {} });
+
     // Fetch expanded metrics using share headers.
     // `/metrics/expanded` returns per-path `pageviews`, `visitors`, and `visits`.
     // The plain `/metrics` endpoint counts `count(distinct session_id)` (visitors),
     // not pageviews, so we use the expanded variant to display real views.
     const query = new URLSearchParams({
       startAt: "0",
-      endAt: String(Date.now()),
+      endAt: String(endDate - 60_000),
       type: "path",
       limit: "500",
     });
@@ -58,12 +77,16 @@ export const GET: APIRoute = async () => {
         typeof metric === "object" &&
         metric !== null &&
         "name" in metric &&
-        "pageviews" in metric &&
         typeof metric.name === "string" &&
-        metric.name.startsWith("/articles/") &&
-        typeof metric.pageviews === "number"
+        metric.name.startsWith("/articles/")
       ) {
-        views[metric.name] = metric.pageviews;
+        // Umami returns pageviews as a number in docs but as a numeric
+        // string in practice on this instance; accept both.
+        const raw = (metric as { pageviews?: unknown }).pageviews;
+        const pageviews = typeof raw === "number" ? raw : Number(raw);
+        if (Number.isFinite(pageviews) && pageviews >= 0) {
+          views[metric.name] = pageviews;
+        }
       }
     }
 
