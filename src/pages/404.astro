@@ -1,0 +1,28 @@
+---
+import PageLayout from "@/layouts/page-layout.astro";
+import LinkBtn from "@/components/ui/link-btn.astro";
+import { Home, ArrowRight } from "lucide-react";
+
+const title = "404";
+const description =
+  "This page doesn't exist or was moved. Let's get you back on track.";
+
+export const prerender = true;
+---
+
+<PageLayout title={title} description={description}>
+  <div class="flex flex-wrap items-center justify-center gap-4 pb-8">
+    <LinkBtn href="/" ariaLabel="Go to homepage">
+      <Home />
+      <span>Back to home</span>
+    </LinkBtn>
+    <LinkBtn
+      href="/articles"
+      ariaLabel="Browse articles"
+      variant="secondary"
+    >
+      <span>Browse articles</span>
+      <ArrowRight />
+    </LinkBtn>
+  </div>
+</PageLayout>
