@@ -1,5 +1,7 @@
 ---
-import PageLayout from "@/layouts/page-layout.astro";
+import Layout from "@/layouts/layout.astro";
+import Navbar from "@/components/navbar/index.astro";
+import Footer from "@/components/footer.astro";
 import LinkBtn from "@/components/ui/link-btn.astro";
 import { Home, ArrowRight } from "lucide-react";
 
@@ -8,21 +10,121 @@ const description =
   "This page doesn't exist or was moved. Let's get you back on track.";
 
 export const prerender = true;
+
+// Build-time fallback; replaced with the real URL client-side (see script).
+const currentPath = Astro.url.pathname;
 ---
 
-<PageLayout title={title} description={description}>
-  <div class="flex flex-wrap items-center justify-center gap-4 pb-8">
-    <LinkBtn href="/" ariaLabel="Go to homepage">
-      <Home />
-      <span>Back to home</span>
-    </LinkBtn>
-    <LinkBtn
-      href="/articles"
-      ariaLabel="Browse articles"
-      variant="secondary"
+<Layout title={title} description={description}>
+  <div class="flex min-h-screen flex-col">
+    <Navbar />
+
+    <main
+      class="relative mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-4 py-16 md:border-x"
+      aria-label="404 not found"
     >
-      <span>Browse articles</span>
-      <ArrowRight />
-    </LinkBtn>
+      {/* Dotted pattern backdrop */}
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:radial-gradient(var(--color-foreground)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+      />
+
+      {/* Status line */}
+      <p
+        class="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground"
+        style="animation: page-reveal 0.6s ease-out both"
+      >
+        Error · Not Found
+      </p>
+
+      {/* Giant 404 */}
+      <h1
+        class="select-none text-[clamp(6rem,25vw,14rem)] font-black leading-none tracking-tighter text-primary"
+        style="font-family: 'Roboto Condensed'; animation: page-reveal 0.6s ease-out 0.1s both"
+      >
+        404
+      </h1>
+
+      {/* Terminal card */}
+      <div
+        class="w-full max-w-md overflow-hidden rounded-lg border border-dashed border-border bg-card shadow-sm"
+        style="animation: page-reveal 0.6s ease-out 0.2s both"
+      >
+        <div
+          class="flex items-center gap-2 border-b border-dashed border-border px-4 py-2"
+        >
+          <span class="size-2.5 rounded-full bg-destructive/70" />
+          <span class="size-2.5 rounded-full bg-secondary-foreground/30" />
+          <span class="size-2.5 rounded-full bg-chart-2" />
+          <span
+            class="ml-2 font-mono text-xs text-muted-foreground"
+            aria-hidden="true"
+          >
+            ~/francoc.dev
+          </span>
+        </div>
+        <div class="px-4 py-4 font-mono text-sm leading-relaxed">
+          <p>
+            <span class="text-chart-3">$</span>
+            <span class="ml-2">curl https://francoc.dev<span data-404-path>{currentPath}</span></span>
+          </p>
+          <p class="mt-1">
+            <span class="text-destructive">HTTP/1.1 404</span>
+            <span class="text-muted-foreground"> Not Found</span>
+          </p>
+          <p class="mt-3 text-muted-foreground">
+            The page you're looking for doesn't exist or was moved.
+          </p>
+          <p class="mt-1 flex items-center">
+            <span class="text-chart-3">$</span>
+            <span
+              class="ml-2 inline-block h-4 w-2 animate-pulse bg-primary"
+              aria-hidden="true"
+            />
+          </p>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div
+        class="flex flex-wrap items-center justify-center gap-4"
+        style="animation: page-reveal 0.6s ease-out 0.3s both"
+      >
+        <LinkBtn href="/" ariaLabel="Go to homepage">
+          <Home />
+          <span>Back to home</span>
+        </LinkBtn>
+        <LinkBtn
+          href="/articles"
+          ariaLabel="Browse articles"
+          variant="secondary"
+        >
+          <span>Browse articles</span>
+          <ArrowRight />
+        </LinkBtn>
+      </div>
+    </main>
+
+    <Footer />
   </div>
-</PageLayout>
+
+  <style>
+    @keyframes page-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+  <script>
+    const pathEl = document.querySelector("[data-404-path]");
+    if (pathEl) {
+      pathEl.textContent = window.location.pathname;
+    }
+  </script>
+</Layout>
