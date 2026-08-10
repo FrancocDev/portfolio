@@ -1,22 +1,22 @@
 # LinkedIn Post 1 · MCP/API Server
 
-A partner asked for API docs. We had Swagger, technically. No keys. No scopes. No rate limits.
+"**Do you have API docs?**"
 
-Saying yes meant building a developer surface we could trust, not just mounting an MCP server.
+That question exposed our real gap: a mature REST API with no developer surface. Every endpoint expected an authenticated dashboard user — no keys, no scopes, no rotation, no rate limits for programmatic traffic.
 
-What we shipped:
-• Scope-first API keys (`proposals.list`, `clients.create`). A read-only key can't invoice anyone by accident.
-• SHA-256 hashed at rest, with successor-based rotation. No downtime, no leaked secrets.
-• MCP on the same NestJS app. Same business logic, different transport, zero duplication.
-• 14 tools an AI agent can call: list clients, create proposals, check integrations.
+So before exposing anything, I made it safe:
 
-The moment it clicked: a customer opened Cursor and asked for clients who hadn't been billed this month. The agent did the research. The human approved the send.
+• **Scope-first keys** (`proposals.list`, `clients.create`) — a read-only key can't send a proposal
+• **SHA-256 at rest** + successor-based rotation, no downtime
+• **MCP on the same NestJS app** — one tool per operation, over the same application services as REST
 
-The hard part wasn't the endpoints. It was designing trust. Scopes, rotation and rate limits took 3x longer than the code.
+The hard part wasn't the transport. It was carrying the authenticated principal through MCP tool calls — solved with `AsyncLocalStorage`.
 
-How do you open a production API to AI agents without losing control of it?
+The moment it clicked: an AI client doing the research (find clients with no recent proposal, pick a template) while a human kept control of the send.
 
-Full deep-dive 👇
+**Lesson:** design internal APIs as if the next consumer isn't your frontend — and might not be a human.
+
+Full deep-dive with the code 👇
 https://francoc.dev/articles/01-opening-api-mcp-server
 
-#API #MCP #NestJS #AIAgents #DeveloperExperience
+#MCP #NestJS #API #AIAgents

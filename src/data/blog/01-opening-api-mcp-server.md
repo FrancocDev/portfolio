@@ -79,7 +79,7 @@ MCP could become another:
               JSON over HTTP             Streamable HTTP
 ```
 
-I mounted the MCP endpoint in the same NestJS application and registered a catalog of 14 tools:
+I mounted the MCP endpoint in the same NestJS application and registered a catalog of MCP tools (one per operation, and it grows as new operations are added):
 
 | Area         | Operations                                                     |
 | ------------ | -------------------------------------------------------------- |
