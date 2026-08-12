@@ -27,6 +27,7 @@ const rendered = await render(project);
 
 <ProjectLayout
   title={project.data.name}
+  transitionName={`project-title-${project.id}`}
   technologies={project.data.technologies}
   sourceCode={project.data.sourceCode}
   preview={project.data.preview}

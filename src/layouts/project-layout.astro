@@ -1,12 +1,12 @@
 ---
-import { buttonVariants, capitalizeFirstLetter } from "@/lib/utils";
+import { capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
-import { ArrowLeft, Github } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
-import { ExternalLink } from "lucide-react";
 
 import Pattern from "@/components/ui/pattern.astro";
+import BackLink from "@/components/ui/back-link.astro";
 
 import Box from "@/components/box/index.astro";
 import BoxTitle from "@/components/box/title.astro";
@@ -24,10 +24,18 @@ interface Props {
   preview?: string;
   image?: string;
   description: string;
+  transitionName?: string;
 }
 
-const { title, technologies, description, preview, sourceCode, image } =
-  Astro.props;
+const {
+  title,
+  technologies,
+  description,
+  preview,
+  sourceCode,
+  image,
+  transitionName,
+} = Astro.props;
 
 const pageTitle = `${title} | ${SITE.title}`;
 ---
@@ -42,19 +50,12 @@ const pageTitle = `${title} | ${SITE.title}`;
     <Navbar />
 
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
-      <Pattern className="h-14">
-        <LinkBtn
-          ariaLabel="Back btn"
-          className="absolute bottom-0 left-2 z-[1]"
-          href="/projects"
-        >
-          <ArrowLeft />
-        </LinkBtn>
-      </Pattern>
+      <BackLink href="/projects" ariaLabel="Back btn" />
 
       <Box>
         <BoxHeader class="flex items-start justify-between gap-4">
           <BoxTitle className="text-2xl !font-black md:text-3xl"
+            transitionName={transitionName}
             >{capitalizeFirstLetter(title)}</BoxTitle
           >
           <div class="flex shrink-0 items-center gap-2">

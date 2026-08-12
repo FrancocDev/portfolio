@@ -4,15 +4,13 @@ import Layout from "./layout.astro";
 
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
-import LinkBtn from "@/components/ui/link-btn.astro";
-import Pattern from "@/components/ui/pattern.astro";
+import BackLink from "@/components/ui/back-link.astro";
 
 import Box from "@/components/box/index.astro";
 import BoxTitle from "@/components/box/title.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxContent from "@/components/box/content.astro";
 
-import { ArrowLeft } from "lucide-react";
 import { SITE } from "@/lib/config";
 
 interface Props {
@@ -48,19 +46,7 @@ const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
   <div class="flex min-h-screen flex-col">
     <Navbar />
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
-      <Pattern className="h-14">
-        {
-          backLink && (
-            <LinkBtn
-              ariaLabel="Back link"
-              className="absolute bottom-0 left-2 z-1"
-              href={backLink}
-            >
-              <ArrowLeft />
-            </LinkBtn>
-          )
-        }
-      </Pattern>
+      {backLink && <BackLink href={backLink} />}
 
       <Box>
         <BoxHeader>

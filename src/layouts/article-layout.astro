@@ -1,12 +1,12 @@
 ---
 import { capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
-import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
 import Toc from "@/components/toc.astro";
 
 import Pattern from "@/components/ui/pattern.astro";
+import BackLink from "@/components/ui/back-link.astro";
 
 import Box from "@/components/box/index.astro";
 import BoxTitle from "@/components/box/title.astro";
@@ -14,7 +14,6 @@ import BoxHeader from "@/components/box/header.astro";
 import BoxContent from "@/components/box/content.astro";
 
 import type { MarkdownHeading } from "astro";
-import LinkBtn from "@/components/ui/link-btn.astro";
 import { SITE } from "@/lib/config";
 import ArticleViews from "@/components/article-views.astro";
 
@@ -28,6 +27,7 @@ interface Props {
   modDatetime?: Date;
   category?: string;
   tags?: string[];
+  transitionName?: string;
 }
 
 const {
@@ -40,6 +40,7 @@ const {
   modDatetime,
   category,
   tags,
+  transitionName,
 } = Astro.props;
 
 const formattedDate = new Intl.DateTimeFormat("en-GB", {
@@ -68,15 +69,7 @@ const articlePath = Astro.url.pathname;
 
   <main aria-label="Main content" class="min-h-screen">
     <div class="mx-auto max-w-3xl">
-      <Pattern className="h-14">
-        <LinkBtn
-          ariaLabel="Back link"
-          className="absolute bottom-0 left-2 z-1"
-          href="/articles"
-        >
-          <ArrowLeft />
-        </LinkBtn>
-      </Pattern>
+      <BackLink href="/articles" />
 
       <Box>
         <BoxHeader
@@ -93,6 +86,7 @@ const articlePath = Astro.url.pathname;
 
         <BoxHeader>
           <BoxTitle className="text-2xl !font-black md:text-3xl"
+            transitionName={transitionName}
             >{capitalizeFirstLetter(title)}</BoxTitle
           >
         </BoxHeader>

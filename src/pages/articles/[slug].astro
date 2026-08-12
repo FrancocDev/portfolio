@@ -26,6 +26,7 @@ const rendered = await render(post);
 <ArticleLayout
   headings={rendered.headings}
   title={post.data.title}
+  transitionName={`article-title-${post.id}`}
   date={post.data.pubDatetime}
   readTime={getReadingTime(post.body!) || "unknown"}
   image={post.data.image}

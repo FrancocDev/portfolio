@@ -8,6 +8,7 @@ import "@fontsource/jetbrains-mono/latin-400.css";
 import { ClientRouter } from "astro:transitions";
 
 import { SITE } from "@/lib/config";
+import { SOCIAL_URLS } from "@/lib/constants/social";
 
 import "@/styles/global.css";
 import BackToTop from "@/components/back-to-top.astro";
@@ -69,10 +70,7 @@ function buildStructuredData() {
         "@type": "Person",
         name: author,
         url: profile,
-        sameAs: [
-          "https://github.com/FrancocDev",
-          "https://www.linkedin.com/in/francocarrara/",
-        ],
+        sameAs: Object.values(SOCIAL_URLS),
         jobTitle: "Full-Stack Developer",
         worksFor: {
           "@type": "Organization",
@@ -171,7 +169,9 @@ const structuredData = buildStructuredData();
     <slot />
     <BackToTop />
     <Toast />
-    <ChatWidgetRoot client:idle />
+    <div transition:persist="chat-widget">
+      <ChatWidgetRoot client:idle />
+    </div>
     <UmamiTracking />
     <ToggleButtonInit />
   </body>
