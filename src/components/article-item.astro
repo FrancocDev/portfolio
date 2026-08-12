@@ -27,9 +27,10 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
     <div class="flex w-full items-center justify-between text-left select-none">
       <h3
         class="text-lg font-semibold underline-offset-6 group-hover:underline"
-        transition:name={`article-title-${article.id}`}
       >
-        {article.data.title}
+        <span transition:name={`article-title-${article.id}`}>
+          {article.data.title}
+        </span>
       </h3>
 
       <ChevronRightIcon

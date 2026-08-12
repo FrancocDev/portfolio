@@ -22,9 +22,10 @@ const { project } = Astro.props;
     <div class="flex w-full items-center justify-between text-left select-none">
       <h3
         class="text-lg font-semibold underline-offset-6 group-hover:underline"
-        transition:name={`project-title-${project.id}`}
       >
-        {project.data.name}
+        <span transition:name={`project-title-${project.id}`}>
+          {project.data.name}
+        </span>
       </h3>
 
       <ChevronRightIcon
