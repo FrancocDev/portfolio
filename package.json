@@ -31,8 +31,6 @@
     "@ridemountainpig/svgl-react": "^1.0.16",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.0.16",
-    "@types/react": "^19.0.12",
-    "@types/react-dom": "^19.0.4",
     "@typescript-eslint/parser": "^8.28.0",
     "@upstash/redis": "^1.38.0",
     "@vercel/analytics": "^1.5.0",
@@ -44,8 +42,6 @@
     "developer-icons": "^5.3.2",
     "eslint": "^9.23.0",
     "eslint-plugin-astro": "^1.3.1",
-    "framer-motion": "^12.6.0",
-    "install": "^0.13.0",
     "lucide-react": "^0.484.0",
     "markdown-it": "^14.1.0",
     "mdast-util-from-markdown": "^2.0.2",
@@ -55,7 +51,6 @@
     "prettier-plugin-tailwindcss": "^0.6.11",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-markdown": "^10.1.0",
     "reading-time": "^1.5.0",
     "satori": "^0.26.0",
     "sharp": "^0.33.5",
@@ -68,6 +63,8 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
     "gray-matter": "^4.0.3"
   }
 }

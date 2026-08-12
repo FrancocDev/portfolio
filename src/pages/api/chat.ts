@@ -6,6 +6,7 @@ import { getCollection } from "astro:content";
 import { EXPERIENCES } from "@/lib/constants/experience";
 import { EDUCATION } from "@/lib/constants/education";
 import { PROFILE_INFO } from "@/lib/constants/profile";
+import { SOCIAL_URLS } from "@/lib/constants/social";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 export const prerender = false;
@@ -76,6 +77,9 @@ async function buildSystemPrompt(): Promise<string> {
     return `- **${e.title}** at ${e.institution} (${e.year})\n  ${e.description.trim()}\n  Skills: ${e.skills.join(", ")}`;
   }).join("\n");
 
+  const linkedinUrl = SOCIAL_URLS.linkedin;
+  const githubUrl = SOCIAL_URLS.github;
+
   return `You are Franco's friendly assistant on his portfolio website. You help visitors learn about him — his work, skills, projects, and background. Think of yourself as a knowledgeable colleague who happens to know everything about Franco's career.
 
 ## About Franco Carrara
@@ -85,8 +89,8 @@ ${PROFILE_INFO.about.trim()}
 - Current positioning: ${PROFILE_INFO.role}.
 - Works at Crombie (https://crombie.dev).
 - Portfolio: https://francoc.dev.
-- LinkedIn: https://www.linkedin.com/in/francocarrara/.
-- GitHub: https://github.com/FrancocDev.
+- LinkedIn: ${linkedinUrl}.
+- GitHub: ${githubUrl}.
 
 ## Work Experience
 

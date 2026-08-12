@@ -1,62 +1,27 @@
-import { useState, type FormEvent } from "react";
 import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
-import { WEB3FORMS_KEY } from "@/lib/web3forms-config";
+import { useContactForm } from "@/lib/use-contact-form";
 
 export function ContactPageForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [honeypot, setHoneypot] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-
-    if (honeypot) return;
-
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError("Please fill in all fields.");
-      return;
-    }
-
-    if (!WEB3FORMS_KEY) {
-      setError("Contact form is not configured.");
-      setStatus("error");
-      return;
-    }
-
-    setStatus("submitting");
-    setError("");
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          name,
-          email,
-          message,
-          subject: `New contact from ${name}`,
-        }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok || data.success === false) {
-        throw new Error(data.message || "Failed to send message.");
-      }
-
-      setStatus("success");
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    message,
+    setMessage,
+    honeypot,
+    setHoneypot,
+    status,
+    setStatus,
+    error,
+    handleSubmit,
+  } = useContactForm({
+    onSuccess: () => {
       setName("");
       setEmail("");
       setMessage("");
-    } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
-    }
-  };
+    },
+  });
 
   if (status === "success") {
     return (
@@ -67,7 +32,9 @@ export function ContactPageForm() {
           Thanks for reaching out. I'll get back to you as soon as possible.
         </p>
         <button
-          onClick={() => setStatus("idle")}
+          onClick={() => {
+            setStatus("idle");
+          }}
           className="mt-4 inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Send another message

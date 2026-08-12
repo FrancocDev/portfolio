@@ -7,6 +7,7 @@ import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import { ContactPageForm } from "@/components/contact-page-form";
 import { SOCIAL_LINKS } from "@/lib/constants/index";
+import { PROFILE_INFO } from "@/lib/constants/profile";
 import { Mail } from "lucide-react";
 
 const title = "Contact";
@@ -30,12 +31,12 @@ export const prerender = true;
         </p>
         <div class="flex items-center justify-center gap-6">
           <a
-            href="mailto:me@francoc.dev"
+            href={`mailto:${PROFILE_INFO.email}`}
             class="flex items-center gap-2 text-sm text-foreground/70 transition-colors hover:text-primary"
             aria-label="Email"
           >
             <Mail className="size-5" />
-            <span>me@francoc.dev</span>
+            <span>{PROFILE_INFO.email}</span>
           </a>
           {
             SOCIAL_LINKS.map((link) => (

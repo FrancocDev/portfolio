@@ -1,66 +1,30 @@
-import { useState } from "react";
 import type { ToolComponentProps } from "@francocdev/ai-chat-widget";
 import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
-import { WEB3FORMS_KEY } from "@/lib/web3forms-config";
+import { useContactForm } from "@/lib/use-contact-form";
 
 export function ContactFormTool({ addToolResult }: ToolComponentProps) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [honeypot, setHoneypot] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Honeypot check
-    if (honeypot) {
-      setStatus("error");
-      setError("Spam detected.");
-      return;
-    }
-
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError("Please fill in all fields.");
-      return;
-    }
-
-    if (!WEB3FORMS_KEY) {
-      setStatus("error");
-      setError("Contact form is not configured.");
-      return;
-    }
-
-    setStatus("submitting");
-    setError("");
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          name,
-          email,
-          message,
-          subject: `New contact from ${name}`,
-        }),
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    message,
+    setMessage,
+    honeypot,
+    setHoneypot,
+    status,
+    error,
+    handleSubmit,
+  } = useContactForm({
+    onSuccess: ({ name, email }) => {
+      addToolResult({
+        submitted: true,
+        name,
+        email,
+        message: "The contact form was successfully submitted.",
       });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok || data.success === false) {
-        throw new Error(data.message || "Failed to send message.");
-      }
-
-      setStatus("success");
-      addToolResult({ submitted: true, name, email, message: "The contact form was successfully submitted." });
-    } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
-    }
-  };
+    },
+  });
 
   if (status === "success") {
     return (
