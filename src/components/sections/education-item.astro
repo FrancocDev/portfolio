@@ -1,8 +1,9 @@
 ---
-import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import type { Education } from "@/lib/types";
 import Badge from "@/components/ui/badge.astro";
 import { markdownToHtml } from "@/lib/markdown";
+import ExpandableContent from "@/components/ui/expandable-content.astro";
 
 interface Props {
   education: Education;
@@ -40,51 +41,25 @@ const { education } = Astro.props;
         </div>
       </div>
 
-      <div class="description-container my-4 overflow-hidden">
+      <ExpandableContent>
         <div
-          class="description-content max-h-0 overflow-hidden transition-all duration-300"
-        >
-          <div
-            class=""
-            set:html={markdownToHtml(
-              education.description,
-              "ml-7 text-sm leading-7"
-            )}
-          />
+          class=""
+          set:html={markdownToHtml(
+            education.description,
+            "ml-7 text-sm leading-7"
+          )}
+        />
 
-          {
-            Array.isArray(education.skills) && education.skills.length > 0 && (
-              <div class="mt-2 ml-7 flex max-w-full flex-wrap items-center justify-start gap-1.5 py-2">
-                {education.skills.map(skill => {
-                  return <Badge>{skill}</Badge>;
-                })}
-              </div>
-            )
-          }
-        </div>
-
-        <button
-          class="toggle-btn mt-2 ml-7 flex cursor-pointer items-center gap-1 rounded-md border px-4 py-2 text-xs font-medium text-primary hover:underline focus:outline-none"
-        >
-          <span class="toggle-text">Show more</span>
-          <ChevronDown className="toggle-icon-down size-4" />
-          <ChevronUp className="toggle-icon-up hidden size-4" />
-        </button>
-      </div>
+        {
+          Array.isArray(education.skills) && education.skills.length > 0 && (
+            <div class="mt-2 ml-7 flex max-w-full flex-wrap items-center justify-start gap-1.5 py-2">
+              {education.skills.map(skill => {
+                return <Badge>{skill}</Badge>;
+              })}
+            </div>
+          )
+        }
+      </ExpandableContent>
     </div>
   </div>
 </div>
-
-<style>
-  .description-content.expanded {
-    max-height: fit-content;
-  }
-
-  .description-container .toggle-icon-up.visible {
-    display: block;
-  }
-
-  .description-container .toggle-icon-down.hidden {
-    display: none;
-  }
-</style>

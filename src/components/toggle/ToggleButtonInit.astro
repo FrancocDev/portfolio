@@ -27,6 +27,7 @@
         const willExpand = !content.classList.contains("expanded");
         content.classList.toggle("expanded");
         container.classList.toggle("expanded", willExpand);
+        button.setAttribute("aria-expanded", String(willExpand));
 
         // Yield to main thread before updating text to avoid blocking the paint
         requestAnimationFrame(() => {

@@ -1,6 +1,7 @@
 ---
 import { getTechIcon } from "@/lib/tech-icons";
 import { ExternalLinkIcon } from "lucide-react";
+import { getDomain } from "@/lib/utils";
 
 interface Props {
   type: "tech" | "tool";
@@ -12,14 +13,6 @@ interface Props {
 const { type, title, url, description } = Astro.props;
 
 const Icon = type === "tech" ? getTechIcon(title) : null;
-
-function getDomain(u: string) {
-  try {
-    return new URL(u).hostname;
-  } catch {
-    return u;
-  }
-}
 ---
 
 {

@@ -1,23 +1,15 @@
 ---
-import Box from "@/components/box/index.astro";
-import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
-import BoxContent from "@/components/box/content.astro";
 import Badge from "@/components/ui/badge.astro";
+import SectionBox from "@/components/ui/section-box.astro";
 import { LANGUAGES } from "@/lib/constants/languages";
 ---
 
-<Box>
-  <BoxHeader>
-    <BoxTitle>Languages</BoxTitle>
-  </BoxHeader>
-  <BoxContent>
-    <div class="flex flex-wrap gap-2">
-      {
-        LANGUAGES.map(language => (
-          <Badge>{`${language.name} (${language.level})`}</Badge>
-        ))
-      }
-    </div>
-  </BoxContent>
-</Box>
+<SectionBox title="Languages">
+  <div class="flex flex-wrap gap-2">
+    {
+      LANGUAGES.map(language => (
+        <Badge>{`${language.name} (${language.level})`}</Badge>
+      ))
+    }
+  </div>
+</SectionBox>

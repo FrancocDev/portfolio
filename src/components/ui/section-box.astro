@@ -1,0 +1,22 @@
+---
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxContent from "@/components/box/content.astro";
+
+interface Props {
+  title: string;
+  contentClassName?: string;
+}
+
+const { title, contentClassName } = Astro.props;
+---
+
+<Box>
+  <BoxHeader>
+    <BoxTitle>{title}</BoxTitle>
+  </BoxHeader>
+  <BoxContent className={contentClassName}>
+    <slot />
+  </BoxContent>
+</Box>

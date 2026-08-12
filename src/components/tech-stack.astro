@@ -1,86 +1,41 @@
 ---
-import Box from "@/components/box/index.astro";
-import BoxHeader from "@/components/box/header.astro";
-import BoxTitle from "@/components/box/title.astro";
-import BoxContent from "@/components/box/content.astro";
+import SectionBox from "@/components/ui/section-box.astro";
 import { getCollection } from "astro:content";
-import { getTechIcon } from "@/lib/tech-icons";
+import StackItem from "@/components/sections/stack/stack-item.astro";
 
 const techs = await getCollection("techs", ({ data }) => data.featured);
 const tools = await getCollection("tools", ({ data }) => data.featured);
 
-const allItems = [
-  ...techs.map(t => ({ type: "tech" as const, data: t.data })),
-  ...tools.map(t => ({ type: "tool" as const, data: t.data })),
+const allItems: Array<{
+  type: "tech" | "tool";
+  title: string;
+  url?: string;
+  description?: string;
+}> = [
+  ...techs.map(t => ({ type: "tech" as const, title: t.data.title })),
+  ...tools.map(t => ({
+    type: "tool" as const,
+    title: t.data.title,
+    url: t.data.url,
+    description: t.data.description,
+  })),
 ];
-
-function getDomain(url: string) {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return url;
-  }
-}
 ---
 
-<Box>
-  <BoxHeader>
-    <BoxTitle>Stack</BoxTitle>
-  </BoxHeader>
-  <BoxContent>
-    <div
-      class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3"
-      style="content-visibility: auto; contain-intrinsic-size: auto 48px;"
-    >
-      {
-        allItems.map(item => {
-          if (item.type === "tech") {
-            const Icon = getTechIcon(item.data.title);
-
-            return (
-              <div
-                class:list={[
-                  "flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2",
-                  "transition-all duration-200 hover:bg-blue-50/20",
-                ]}
-              >
-                {Icon && (
-                  <span class="flex size-5 shrink-0 items-center justify-center">
-                    <Icon className="size-5" />
-                  </span>
-                )}
-                <span class="min-w-0 truncate text-left text-sm">
-                  {item.data.title}
-                </span>
-              </div>
-            );
-          }
-
-          const domain = getDomain(item.data.url);
-
-          return (
-            <a
-              href={item.data.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={[
-                "flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2",
-                "transition-all duration-200 hover:bg-blue-50/20",
-              ]}
-            >
-              <img
-                src={`https://favicone.com/${domain}`}
-                alt=""
-                class="size-5 shrink-0"
-                loading="lazy"
-              />
-              <span class="min-w-0 truncate text-left text-sm">
-                {item.data.title}
-              </span>
-            </a>
-          );
-        })
-      }
-    </div>
-  </BoxContent>
-</Box>
+<SectionBox title="Stack">
+  <div
+    class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3"
+    style="content-visibility: auto; contain-intrinsic-size: auto 48px;"
+  >
+    {
+      allItems.map(item => (
+        <StackItem
+          type={item.type}
+          title={item.title}
+          url={item.url}
+          description={item.description}
+        />
+      ))
+    }
+  </div>
+</SectionBox>

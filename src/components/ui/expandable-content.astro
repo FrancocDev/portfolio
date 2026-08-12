@@ -1,0 +1,43 @@
+---
+import { ChevronDown, ChevronUp } from "lucide-react";
+
+const contentId = `expandable-${crypto.randomUUID()}`;
+---
+
+<div class="description-container my-4 overflow-hidden">
+  <div
+    id={contentId}
+    class="description-content max-h-0 overflow-hidden transition-all duration-300"
+  >
+    <slot />
+  </div>
+
+  <button
+    class="toggle-btn mt-2 ml-7 flex cursor-pointer items-center gap-1 rounded-md border px-4 py-2 text-xs font-medium text-primary hover:underline focus:outline-none"
+    aria-expanded="false"
+    aria-controls={contentId}
+  >
+    <span class="toggle-text">Show more</span>
+    <ChevronDown className="toggle-icon-down size-4" />
+    <ChevronUp className="toggle-icon-up size-4" />
+  </button>
+</div>
+
+<style>
+  .description-content.expanded {
+    max-height: fit-content;
+  }
+
+  /* Icon visibility driven by container state — no JS class toggling needed */
+  .description-container:not(.expanded) .toggle-icon-up {
+    display: none;
+  }
+
+  .description-container.expanded .toggle-icon-down {
+    display: none;
+  }
+
+  .description-container.expanded .toggle-icon-up {
+    display: block;
+  }
+</style>
