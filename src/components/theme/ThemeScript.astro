@@ -27,21 +27,6 @@
     // Run immediately on first load (blocks paint — intended)
     applyTheme();
 
-    // Persist changes made by the theme toggle without doing extra style work
-    // inside the input event. The observer is installed only once because
-    // inline scripts can be evaluated again during client-side navigation.
-    if (!window.__themeObserverInit) {
-      window.__themeObserverInit = true;
-      const observer = new MutationObserver(() => {
-        const isDark = document.documentElement.classList.contains("dark");
-        localStorage.setItem("theme", isDark ? "dark" : "light");
-      });
-      observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-    }
-
     // Re-apply after Astro's client-side navigation swaps the DOM
     document.addEventListener("astro:after-swap", applyTheme);
   })();

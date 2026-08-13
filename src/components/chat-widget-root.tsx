@@ -33,8 +33,12 @@ export function ChatWidgetRoot() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
+    let frame = 0;
     const check = () => {
-      setIsDark(document.documentElement.classList.contains("dark"));
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setIsDark(document.documentElement.classList.contains("dark"));
+      });
     };
     check();
 
@@ -44,7 +48,10 @@ export function ChatWidgetRoot() {
       attributeFilter: ["class"],
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const theme = isDark ? darkTheme : lightTheme;
