@@ -3,7 +3,7 @@ import { glob } from "astro/loaders";
 
 const blog = defineCollection({
   loader: glob({
-    pattern: "[0-9][0-9]-*.{md,mdx}",
+    pattern: ["[0-9][0-9]-*.md", "[0-9][0-9]-*.mdx"],
     base: "./src/data/blog",
   }),
   schema: () =>

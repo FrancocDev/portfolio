@@ -1,27 +1,13 @@
-# LinkedIn Post 3 · RBAC, Support Panel & MFA
+# LinkedIn Post 3 · RBAC, Support Access & MFA
 
-Any teammate could open billing and invite users. Support sat inside customer orgs. Staff login was password-only.
+A valid login is not authorization.
 
-That posture is fine until the day you regret it.
+In a B2B SaaS that runs the proposal-to-billing workflow, I replaced flat access with four explicit roles, time-boxed support sessions, and MFA that never falls back to password-only access.
 
-What I replaced it with at the SaaS:
-• Four roles: SUPERADMIN → OWNER → ADMIN → USER, shipped behind a kill-switch flag
-• Support as act-as, not membership. A SUPERADMIN works inside an org without ever appearing on its Team list.
-• Mandatory MFA that starts with an email code, so nobody is locked out for lacking an authenticator app
+The boundary that mattered: Cognito verifies identity; the product evaluates permissions from current business context on every request.
 
-The pattern that mattered:
-• Cognito proves who you are
-• The app decides what you're allowed to do, and it re-decides on every request
-• Mutable roles never live in a token that can't change after login
+That made ownership changes, customer support, and account recovery safer to reason about.
 
-Details you don't want to get wrong:
-• Ownership transfer and the Stripe billing anchor move in one transaction
-• MFA resets re-enroll instead of bypassing
-• Email-only MFA keeps recovery on Cognito's channel
+Full case study: https://francoc.dev/articles/03-rbac-support-mfa
 
-Support inside customer orgs: act-as or real membership? What do you use?
-
-Full deep-dive 👇
-https://francoc.dev/articles/03-rbac-support-mfa
-
-#RBAC #MFA #Security #NestJS #Cognito
+#RBAC #MFA #NestJS #Cognito #SaaS
