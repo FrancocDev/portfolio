@@ -38,6 +38,10 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
       />
     </div>
 
+    <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+      {article.data.description}
+    </p>
+
     <ul class="flex flex-wrap items-center justify-start gap-x-4">
       {
         article.data.tags.map(tag => (

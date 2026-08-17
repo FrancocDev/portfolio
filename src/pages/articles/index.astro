@@ -16,15 +16,15 @@ const articles = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 ---
 
 <PageLayout
-  description="Production engineering stories about APIs, integrations, product systems, and the decisions behind them."
-  title="Engineering Notes"
+  description="How I turn customer problems into reliable software: system design, integrations, applied AI, and the trade-offs behind production decisions."
+  title="Product Engineering Case Studies"
   ogImage="/og.png"
 >
   <Pattern />
 
   <Box>
     <BoxHeader>
-      <BoxTitle>Articles</BoxTitle>
+      <BoxTitle>From problem to production</BoxTitle>
     </BoxHeader>
     <div
       class="flex w-full flex-col items-start justify-start divide-y divide-border"

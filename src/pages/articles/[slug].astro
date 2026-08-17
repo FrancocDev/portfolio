@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const rendered = await render(post);
+const ogImage = post.data.image ?? `/og-images/articles/${post.id}.png`;
 ---
 
 <ArticleLayout
@@ -29,7 +30,7 @@ const rendered = await render(post);
   transitionName={`article-title-${post.id}`}
   date={post.data.pubDatetime}
   readTime={getReadingTime(post.body!) || "unknown"}
-  image={post.data.image}
+  image={ogImage}
   description={post.data.description}
   modDatetime={post.data.modDatetime}
   category={post.data.category}

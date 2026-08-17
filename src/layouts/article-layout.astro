@@ -59,6 +59,7 @@ const articlePath = Astro.url.pathname;
   title={pageTitle}
   ogImage={image}
   description={description}
+  pageType="article"
   schemaType="BlogPosting"
   datePublished={date}
   dateModified={modDatetime || date}
@@ -85,7 +86,8 @@ const articlePath = Astro.url.pathname;
         <Pattern className="screen-line-after" />
 
         <BoxHeader>
-          <BoxTitle className="text-2xl !font-black md:text-3xl"
+          <BoxTitle
+            className="text-2xl !font-black md:text-3xl"
             transitionName={transitionName}
             >{capitalizeFirstLetter(title)}</BoxTitle
           >

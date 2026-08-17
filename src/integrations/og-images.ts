@@ -7,7 +7,7 @@ import matter from "gray-matter";
 
 const PROFILE_OG = {
   displayName: "Franco Carrara",
-  role: "Full Stack Developer → Product Engineer |  Product-Minded | Next.js • NestJS • AWS",
+  role: "Full-Stack Engineer | Product Engineering & Applied AI",
 };
 
 const PROFILE_BANNER = {
@@ -18,12 +18,23 @@ const PROFILE_BANNER = {
 
 type FontStyle = "normal" | "italic";
 
+type OgContent = {
+  title: string;
+  description?: string;
+  category?: string;
+};
+
 function loadFonts(rootDir: string): any[] {
   return [
     {
       name: "Geist Sans",
       data: fs.readFileSync(
-        path.join(rootDir, "public", "fonts", "geist-sans-latin-400-normal.woff"),
+        path.join(
+          rootDir,
+          "public",
+          "fonts",
+          "geist-sans-latin-400-normal.woff"
+        )
       ),
       weight: 400,
       style: "normal" as FontStyle,
@@ -31,7 +42,12 @@ function loadFonts(rootDir: string): any[] {
     {
       name: "Geist Sans",
       data: fs.readFileSync(
-        path.join(rootDir, "public", "fonts", "geist-sans-latin-700-normal.woff"),
+        path.join(
+          rootDir,
+          "public",
+          "fonts",
+          "geist-sans-latin-700-normal.woff"
+        )
       ),
       weight: 700,
       style: "normal" as FontStyle,
@@ -39,8 +55,16 @@ function loadFonts(rootDir: string): any[] {
   ];
 }
 
-async function generateOgImage(rootDir: string, title = ""): Promise<Buffer> {
-  const showContext = title && title !== PROFILE_OG.displayName;
+async function generateOgImage(
+  rootDir: string,
+  content?: OgContent
+): Promise<Buffer> {
+  const isDefault = !content;
+  const eyebrow = content?.category
+    ? `${content.category} case study`
+    : "Product engineering portfolio";
+  const title = content?.title ?? PROFILE_OG.displayName;
+  const description = content?.description ?? PROFILE_OG.role;
 
   const svg = await satori(
     {
@@ -80,57 +104,49 @@ async function generateOgImage(rootDir: string, title = ""): Promise<Buffer> {
                 flexDirection: "column",
                 justifyContent: "center",
                 flex: 1,
-                gap: "24px",
+                gap: "16px",
               },
               children: [
                 {
                   type: "div",
                   props: {
                     style: {
-                      fontSize: "80px",
+                      fontSize: "24px",
                       fontWeight: 700,
                       lineHeight: 1.1,
                       letterSpacing: "-0.02em",
                       color: "#fafafa",
                     },
-                    children: PROFILE_OG.displayName,
+                    children: eyebrow.toUpperCase(),
                   },
                 },
                 {
                   type: "div",
                   props: {
                     style: {
-                      fontSize: "32px",
-                      fontWeight: 400,
-                      lineHeight: 1.4,
-                      color: "#a1a1aa",
+                      fontSize: isDefault ? "80px" : "48px",
+                      fontWeight: 700,
+                      lineHeight: 1.08,
+                      letterSpacing: "-0.02em",
+                      color: "#fafafa",
                       maxWidth: "1000px",
                     },
-                    children: PROFILE_OG.role,
+                    children: title,
                   },
                 },
-                ...(showContext
-                  ? [
-                      {
-                        type: "div",
-                        props: {
-                          style: {
-                            marginTop: "20px",
-                            padding: "20px 28px",
-                            backgroundColor: "#18181b",
-                            borderRadius: "12px",
-                            border: "1px solid #27272a",
-                            fontSize: "28px",
-                            fontWeight: 400,
-                            color: "#e4e4e7",
-                            maxWidth: "1000px",
-                            lineHeight: 1.3,
-                          },
-                          children: title,
-                        },
-                      },
-                    ]
-                  : []),
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontSize: "22px",
+                      fontWeight: 400,
+                      lineHeight: 1.35,
+                      color: "#a1a1aa",
+                      maxWidth: "940px",
+                    },
+                    children: description,
+                  },
+                },
               ],
             },
           },
@@ -139,11 +155,22 @@ async function generateOgImage(rootDir: string, title = ""): Promise<Buffer> {
             props: {
               style: {
                 display: "flex",
-                justifyContent: "flex-end",
+                justifyContent: "space-between",
                 alignItems: "center",
                 marginTop: "auto",
               },
               children: [
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontSize: "24px",
+                      fontWeight: 400,
+                      color: "#52525b",
+                    },
+                    children: "Product Engineering & Applied AI",
+                  },
+                },
                 {
                   type: "div",
                   props: {
@@ -161,7 +188,7 @@ async function generateOgImage(rootDir: string, title = ""): Promise<Buffer> {
         ],
       },
     } as any,
-    { width: 1200, height: 630, fonts: loadFonts(rootDir) },
+    { width: 1200, height: 630, fonts: loadFonts(rootDir) }
   );
 
   const resvg = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } });
@@ -267,7 +294,7 @@ async function generateLinkedInBanner(rootDir: string): Promise<Buffer> {
         ],
       },
     } as any,
-    { width: 1584, height: 396, fonts: loadFonts(rootDir) },
+    { width: 1584, height: 396, fonts: loadFonts(rootDir) }
   );
 
   const resvg = new Resvg(svg, { fitTo: { mode: "width", value: 1584 } });
@@ -277,33 +304,40 @@ async function generateLinkedInBanner(rootDir: string): Promise<Buffer> {
 async function generateForDir(
   rootDir: string,
   dir: string,
-  outDirPrefix: string,
+  outDirPrefix: string
 ): Promise<void> {
   const dirPath = path.join(rootDir, "src", "data", dir);
   if (!fs.existsSync(dirPath)) return;
 
   const files = fs
     .readdirSync(dirPath)
-    .filter((f) => f.endsWith(".mdx") || f.endsWith(".md"));
+    .filter(f => f.endsWith(".mdx") || f.endsWith(".md"));
 
   for (const file of files) {
     const content = fs.readFileSync(path.join(dirPath, file), "utf-8");
     const { data } = matter(content);
-    const title = (data as { name?: string; title?: string }).name
-      || (data as { name?: string; title?: string }).title
-      || "";
+    const metadata = data as {
+      name?: string;
+      title?: string;
+      description?: string;
+      category?: string;
+      image?: string;
+    };
+    const title = metadata.name || metadata.title || "";
     if (!title) continue;
+
+    // A frontmatter image is an explicit manual override; generated images are
+    // otherwise rebuilt from current content on every build.
+    if (metadata.image) continue;
 
     const id = path.basename(file, path.extname(file));
     const outPath = path.join(rootDir, "public", outDirPrefix, `${id}.png`);
 
-    // Skip if image already exists (manual override)
-    if (fs.existsSync(outPath)) {
-      console.log(`Skipped ${outPath} (already exists)`);
-      continue;
-    }
-
-    const png = await generateOgImage(rootDir, title);
+    const png = await generateOgImage(rootDir, {
+      title,
+      description: metadata.description,
+      category: metadata.category ?? dir,
+    });
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, png);
     console.log(`Generated ${outPath}`);
@@ -324,7 +358,7 @@ export default function ogImagesIntegration(): AstroIntegration {
         console.log(`Generated ${bannerPath}`);
 
         // Generate default OG image
-        const defaultPng = await generateOgImage(rootDir, "");
+        const defaultPng = await generateOgImage(rootDir);
         const defaultPath = path.join(rootDir, "public", "og.png");
         fs.writeFileSync(defaultPath, defaultPng);
         console.log(`Generated ${defaultPath}`);
@@ -332,7 +366,11 @@ export default function ogImagesIntegration(): AstroIntegration {
         // Generate contextual OG images for content
         await generateForDir(rootDir, "projects", "og-images/projects");
         await generateForDir(rootDir, "blog", "og-images/articles");
-        await generateForDir(rootDir, "certifications", "og-images/certifications");
+        await generateForDir(
+          rootDir,
+          "certifications",
+          "og-images/certifications"
+        );
 
         console.log("All OG images generated.");
       },
