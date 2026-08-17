@@ -1,12 +1,14 @@
 ---
 interface Props {
   className?: string;
+  transitionName?: string;
 }
 
-const { className } = Astro.props;
+const { className, transitionName } = Astro.props;
 ---
 
 <div
+  transition:name={transitionName}
   class:list={[
     "screen-line-before screen-line-after relative flex h-4 w-full md:border-x",
     "before:absolute before:-left-[100vw] before:h-full before:w-[200vw]",
