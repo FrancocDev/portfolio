@@ -17,7 +17,7 @@ export const prerender = true;
 ---
 
 <PageLayout title={title} description={description}>
-  <Pattern />
+  <Pattern transitionName="page-content-start-divider" />
   <Box>
     <BoxHeader>
       <BoxTitle>Get in touch for collaborations or opportunities</BoxTitle>
@@ -56,5 +56,5 @@ export const prerender = true;
       </div>
     </BoxContent>
   </Box>
-  <Pattern />
+  <Pattern transitionName="page-content-end-divider" />
 </PageLayout>

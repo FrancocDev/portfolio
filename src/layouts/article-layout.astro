@@ -70,7 +70,7 @@ const articlePath = Astro.url.pathname;
 
   <main aria-label="Main content" class="min-h-screen">
     <div class="mx-auto max-w-3xl">
-      <BackLink href="/articles" />
+      <BackLink href="/articles" transitionName="article-back-link-divider" />
 
       <Box>
         <BoxHeader
@@ -83,7 +83,10 @@ const articlePath = Astro.url.pathname;
           <ArticleViews path={articlePath} />
         </BoxHeader>
 
-        <Pattern className="screen-line-after" />
+        <Pattern
+          className="screen-line-after"
+          transitionName="article-metadata-divider"
+        />
 
         <BoxHeader>
           <BoxTitle
@@ -93,7 +96,7 @@ const articlePath = Astro.url.pathname;
           >
         </BoxHeader>
 
-        <Pattern />
+        <Pattern transitionName="article-header-divider" />
       </Box>
     </div>
 
