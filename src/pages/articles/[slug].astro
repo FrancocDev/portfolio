@@ -4,6 +4,13 @@ import { getEntry, render } from "astro:content";
 import ArticleLayout from "@/layouts/article-layout.astro";
 import { getReadingTime } from "@/lib/utils";
 
+// Keep browsers revalidating while Vercel serves stale SSR HTML and refreshes it.
+Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+Astro.response.headers.set(
+  "CDN-Cache-Control",
+  "public, s-maxage=60, stale-while-revalidate=31536000"
+);
+
 const post = await getEntry("blog", Astro.params.slug ?? "");
 if (!post || post.data.draft) return Astro.redirect("/404");
 
