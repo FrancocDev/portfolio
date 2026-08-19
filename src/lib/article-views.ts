@@ -1,8 +1,8 @@
 let cache: { views: Record<string, number>; updatedAt: number } | null = null;
 let inflight: Promise<Record<string, number>> | null = null;
 
-const FRESH_TTL_MS = 60_000;
-const STALE_TTL_MS = 86_400_000;
+const FRESH_TTL_MS = 50_000;
+const STALE_TTL_MS = 60_000;
 
 export async function getArticleViews(): Promise<Record<string, number>> {
   const now = Date.now();

@@ -26,45 +26,44 @@ export const GET: APIRoute = async () => {
     };
     if (!shareData.token || !shareData.websiteId) return json({ views: {} });
 
-    // The share API exposes a fixed data range; requests with an endAt
-    // beyond the share's endDate return HTTP 500. Query daterange and use
-    // its endDate (minus a small margin) as the upper bound instead of
-    // Date.now(), which is always past the share's fixed endDate.
-    const rangeRes = await fetch(
-      `${UMAMI_BASE}/api/websites/${shareData.websiteId}/daterange`,
-      {
-        headers: {
-          "x-umami-share-token": shareData.token,
-          "x-umami-share-context": "1",
-        },
-      }
-    );
-    if (!rangeRes.ok) return json({ views: {} });
-
-    const range = (await rangeRes.json()) as { endDate?: string };
-    const endDate = range.endDate ? new Date(range.endDate).getTime() : Date.now();
-    if (!Number.isFinite(endDate)) return json({ views: {} });
-
     // Fetch expanded metrics using share headers.
     // `/metrics/expanded` returns per-path `pageviews`, `visitors`, and `visits`.
     // The plain `/metrics` endpoint counts `count(distinct session_id)` (visitors),
     // not pageviews, so we use the expanded variant to display real views.
-    const query = new URLSearchParams({
-      startAt: "0",
-      endAt: String(endDate - 60_000),
-      type: "path",
-      limit: "500",
-    });
+    const headers = {
+      "x-umami-share-token": shareData.token,
+      "x-umami-share-context": "1",
+    };
+    const fetchMetrics = (endAt: number) => {
+      const query = new URLSearchParams({
+        startAt: "0",
+        endAt: String(endAt),
+        type: "path",
+        limit: "500",
+      });
+      return fetch(
+        `${UMAMI_BASE}/api/websites/${shareData.websiteId}/metrics/expanded?${query}`,
+        { headers }
+      );
+    };
 
-    const metricsRes = await fetch(
-      `${UMAMI_BASE}/api/websites/${shareData.websiteId}/metrics/expanded?${query}`,
-      {
-        headers: {
-          "x-umami-share-token": shareData.token,
-          "x-umami-share-context": "1",
-        },
-      }
-    );
+    // Prefer the current timestamp so newly recorded views are included.
+    // Some shared Umami links have a fixed endDate and reject a newer value;
+    // only then fall back to the advertised range with a small safety margin.
+    let metricsRes = await fetchMetrics(Date.now());
+    if (!metricsRes.ok) {
+      const rangeRes = await fetch(
+        `${UMAMI_BASE}/api/websites/${shareData.websiteId}/daterange`,
+        { headers }
+      );
+      if (!rangeRes.ok) return json({ views: {} });
+
+      const range = (await rangeRes.json()) as { endDate?: string };
+      const endDate = range.endDate ? new Date(range.endDate).getTime() : NaN;
+      if (!Number.isFinite(endDate)) return json({ views: {} });
+
+      metricsRes = await fetchMetrics(endDate - 60_000);
+    }
 
     if (!metricsRes.ok) return json({ views: {} });
 
