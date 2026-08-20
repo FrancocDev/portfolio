@@ -26,11 +26,14 @@ export default defineConfig({
       },
     },
   },
-  integrations: [react(), mdx(), ogImages(), sitemap({
-    filter: (page) =>
-      page !== 'https://francoc.dev/api/chat' &&
-      !page.startsWith('https://francoc.dev/articles'),
-  })],
+  integrations: [
+    react(),
+    mdx(),
+    ogImages(),
+    sitemap({
+      filter: page => page !== 'https://francoc.dev/api/chat',
+    }),
+  ],
   build: {
     inlineStylesheets: 'always',
   },

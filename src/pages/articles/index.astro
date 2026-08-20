@@ -8,12 +8,7 @@ import BoxTitle from "@/components/box/title.astro";
 import Pattern from "@/components/ui/pattern.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
-// Keep browsers revalidating while Vercel serves stale SSR HTML and refreshes it.
-Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
-Astro.response.headers.set(
-  "CDN-Cache-Control",
-  "public, s-maxage=60, stale-while-revalidate=31536000"
-);
+export const prerender = true;
 
 const articles = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()

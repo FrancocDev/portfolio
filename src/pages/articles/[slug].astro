@@ -1,18 +1,21 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 import ArticleLayout from "@/layouts/article-layout.astro";
 import { getReadingTime } from "@/lib/utils";
 
-// Keep browsers revalidating while Vercel serves stale SSR HTML and refreshes it.
-Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
-Astro.response.headers.set(
-  "CDN-Cache-Control",
-  "public, s-maxage=60, stale-while-revalidate=31536000"
-);
+export const prerender = true;
 
-const post = await getEntry("blog", Astro.params.slug ?? "");
-if (!post || post.data.draft) return Astro.redirect("/404");
+export async function getStaticPaths() {
+  const articles = await getCollection("blog", ({ data }) => !data.draft);
+
+  return articles.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
 
 const rendered = await render(post);
 const ogImage = post.data.image ?? `/og-images/articles/${post.id}.png`;
