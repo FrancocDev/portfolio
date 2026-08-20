@@ -29,7 +29,7 @@ export default defineConfig({
   integrations: [react(), mdx(), ogImages(), sitemap({
     filter: (page) =>
       page !== 'https://francoc.dev/api/chat' &&
-      !page.startsWith('https://francoc.dev/articles/'),
+      !page.startsWith('https://francoc.dev/articles'),
   })],
   build: {
     inlineStylesheets: 'always',
