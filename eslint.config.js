@@ -26,5 +26,5 @@ export default [
       "no-var": "error",
     },
   },
-  { ignores: ["dist/**", ".astro", "public/pagefind/**"] },
+  { ignores: ["dist/**", ".vercel/**", ".astro", "public/pagefind/**"] },
 ];

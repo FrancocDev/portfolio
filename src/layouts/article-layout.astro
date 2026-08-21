@@ -170,19 +170,19 @@ const articlePath = Astro.url.pathname;
       /**
        * Add copy button to code snippets in markdown
        */
-      let copyButtonLabel = "Copy";
-      let codeBlocks = Array.from(document.querySelectorAll("pre"));
+      const copyButtonLabel = "Copy";
+      const codeBlocks = Array.from(document.querySelectorAll("pre"));
 
       if (!codeBlocks || codeBlocks.length === 0) return;
 
-      for (let codeBlock of codeBlocks) {
+      for (const codeBlock of codeBlocks) {
         // Skip if already initialized
         if (codeBlock.querySelector(".copy-code")) continue;
 
-        let wrapper = document.createElement("div");
+        const wrapper = document.createElement("div");
         wrapper.style.position = "relative";
 
-        let copyButton = document.createElement("button");
+        const copyButton = document.createElement("button");
         copyButton.className = "copy-code";
         copyButton.innerHTML = copyButtonLabel;
 
@@ -197,8 +197,8 @@ const articlePath = Astro.url.pathname;
       }
 
       async function copyCode(block, button) {
-        let code = block.querySelector("code");
-        let text = code?.innerText;
+        const code = block.querySelector("code");
+        const text = code?.innerText;
 
         await navigator.clipboard.writeText(text || "");
 

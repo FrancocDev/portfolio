@@ -1,5 +1,5 @@
 import type { ToolComponentProps } from "@francocdev/ai-chat-widget";
-import { Download, CheckCircle } from "lucide-react";
+import { Download } from "lucide-react";
 
 export function DownloadResumeTool({ addToolResult }: ToolComponentProps) {
   const handleDownload = () => {

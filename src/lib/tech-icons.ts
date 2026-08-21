@@ -98,7 +98,7 @@ const SvglMCP = createThemedSvglIcon(
 
 export const TECH_ICON_MAP: Record<
   string,
-  ComponentType<SVGProps<SVGSVGElement>> | object
+  ComponentType<SVGProps<SVGSVGElement>>
 > = {
   // Themed icons
   Astro: SvglAstro,
@@ -151,7 +151,7 @@ export const TECH_ICON_MAP: Record<
 
 // ─── Fallback map: developer-icons ─────────────────────────────────────
 
-const FALLBACK_ICON_MAP: Record<string, ComponentType | object> = {
+const FALLBACK_ICON_MAP: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   CSS3: DevCSS3,
   HTML5,
   JavaScript,
@@ -174,6 +174,8 @@ const FALLBACK_ICON_MAP: Record<string, ComponentType | object> = {
   GitHub: GitHubDark,
 };
 
-export function getTechIcon(title: string): ComponentType | object | undefined {
+export function getTechIcon(
+  title: string
+): ComponentType<SVGProps<SVGSVGElement>> | undefined {
   return TECH_ICON_MAP[title] ?? FALLBACK_ICON_MAP[title] ?? undefined;
 }
