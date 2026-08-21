@@ -155,7 +155,7 @@ import { GithubIcon, LinkedinIcon } from "@/lib/constants";
 
       btn.addEventListener("click", async () => {
         try {
-          const response = await fetch("/api/download-resume");
+          const response = await fetch("/franco-carrara-resume.pdf");
           if (!response.ok) {
             window.__toast?.("Download failed", "error");
             return;
