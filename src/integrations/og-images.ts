@@ -1,19 +1,22 @@
-import type { AstroIntegration } from "astro";
+import type { AstroIntegration, AstroIntegrationLogger } from "astro";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
+import { PROFILE_TEXT } from "../lib/constants/profile-text";
+import { SITE } from "../lib/config";
+
 const PROFILE_OG = {
-  displayName: "Franco Carrara",
-  role: "Full-Stack Engineer | Product Engineering & Applied AI",
+  displayName: PROFILE_TEXT.displayName,
+  role: PROFILE_TEXT.role,
 };
 
 const PROFILE_BANNER = {
-  displayName: "Franco Carrara",
-  role: "Full Stack Developer → Product Engineer | Product-Minded | Next.js • NestJS • AWS",
-  website: "francoc.dev",
+  displayName: PROFILE_TEXT.displayName,
+  role: PROFILE_TEXT.bannerTagline,
+  website: new URL(SITE.url).host,
 };
 
 type FontStyle = "normal" | "italic";
@@ -53,6 +56,29 @@ function loadFonts(rootDir: string): any[] {
       style: "normal" as FontStyle,
     },
   ];
+}
+
+const GENERATED_OG_DIRS = [
+  "og-images/projects",
+  "og-images/articles",
+  "og-images/certifications",
+];
+
+/**
+ * Remove previously generated PNGs so entries that disappear or become
+ * hidden do not leave stale images behind. Manual assets in other formats
+ * are left untouched.
+ */
+function cleanGeneratedImages(rootDir: string): void {
+  for (const dir of GENERATED_OG_DIRS) {
+    const dirPath = path.join(rootDir, "public", dir);
+    if (!fs.existsSync(dirPath)) continue;
+    for (const file of fs.readdirSync(dirPath)) {
+      if (file.endsWith(".png")) {
+        fs.unlinkSync(path.join(dirPath, file));
+      }
+    }
+  }
 }
 
 async function generateOgImage(
@@ -301,17 +327,27 @@ async function generateLinkedInBanner(rootDir: string): Promise<Buffer> {
   return resvg.render().asPng();
 }
 
+interface GenerateForDirOptions {
+  /** Filename filter mirroring the content collection glob. */
+  filePattern?: RegExp;
+  /** Skip files whose frontmatter hides them from the site. */
+  isHidden?: (metadata: Record<string, unknown>) => boolean;
+}
+
 async function generateForDir(
   rootDir: string,
   dir: string,
-  outDirPrefix: string
+  outDirPrefix: string,
+  logger: AstroIntegrationLogger,
+  options: GenerateForDirOptions = {}
 ): Promise<void> {
   const dirPath = path.join(rootDir, "src", "data", dir);
   if (!fs.existsSync(dirPath)) return;
 
   const files = fs
     .readdirSync(dirPath)
-    .filter(f => f.endsWith(".mdx") || f.endsWith(".md"));
+    .filter(f => f.endsWith(".mdx") || f.endsWith(".md"))
+    .filter(f => !options.filePattern || options.filePattern.test(f));
 
   for (const file of files) {
     const content = fs.readFileSync(path.join(dirPath, file), "utf-8");
@@ -322,7 +358,11 @@ async function generateForDir(
       description?: string;
       category?: string;
       image?: string;
+      display?: boolean;
     };
+
+    if (options.isHidden?.(metadata as Record<string, unknown>)) continue;
+
     const title = metadata.name || metadata.title || "";
     if (!title) continue;
 
@@ -340,7 +380,7 @@ async function generateForDir(
     });
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, png);
-    console.log(`Generated ${outPath}`);
+    logger.info(`Generated ${outPath}`);
   }
 }
 
@@ -348,31 +388,40 @@ export default function ogImagesIntegration(): AstroIntegration {
   return {
     name: "og-images",
     hooks: {
-      "astro:build:start": async () => {
+      "astro:build:start": async ({ logger }) => {
         const rootDir = process.cwd();
+
+        cleanGeneratedImages(rootDir);
 
         // Generate LinkedIn banner first (matches original build script order)
         const bannerPng = await generateLinkedInBanner(rootDir);
         const bannerPath = path.join(rootDir, "public", "linkedin-banner.png");
         fs.writeFileSync(bannerPath, bannerPng);
-        console.log(`Generated ${bannerPath}`);
+        logger.info(`Generated ${bannerPath}`);
 
         // Generate default OG image
         const defaultPng = await generateOgImage(rootDir);
         const defaultPath = path.join(rootDir, "public", "og.png");
         fs.writeFileSync(defaultPath, defaultPng);
-        console.log(`Generated ${defaultPath}`);
+        logger.info(`Generated ${defaultPath}`);
 
-        // Generate contextual OG images for content
-        await generateForDir(rootDir, "projects", "og-images/projects");
-        await generateForDir(rootDir, "blog", "og-images/articles");
+        // Generate contextual OG images for content, mirroring the
+        // collection filters so hidden or unpublished entries are skipped.
+        await generateForDir(rootDir, "projects", "og-images/projects", logger);
+        await generateForDir(rootDir, "blog", "og-images/articles", logger, {
+          filePattern: /^[0-9][0-9]-.*\.(md|mdx)$/,
+        });
         await generateForDir(
           rootDir,
           "certifications",
-          "og-images/certifications"
+          "og-images/certifications",
+          logger,
+          {
+            isHidden: metadata => metadata.display === false,
+          }
         );
 
-        console.log("All OG images generated.");
+        logger.info("All OG images generated.");
       },
     },
   };
