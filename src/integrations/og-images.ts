@@ -1,5 +1,6 @@
 import type { AstroIntegration, AstroIntegrationLogger } from "astro";
-import satori from "satori";
+import satori, { type Font } from "satori";
+import { createElement } from "react";
 import { Resvg } from "@resvg/resvg-js";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,15 +20,13 @@ const PROFILE_BANNER = {
   website: new URL(SITE.url).host,
 };
 
-type FontStyle = "normal" | "italic";
-
 type OgContent = {
   title: string;
   description?: string;
   category?: string;
 };
 
-function loadFonts(rootDir: string): any[] {
+function loadFonts(rootDir: string): Font[] {
   return [
     {
       name: "Geist Sans",
@@ -40,7 +39,7 @@ function loadFonts(rootDir: string): any[] {
         )
       ),
       weight: 400,
-      style: "normal" as FontStyle,
+      style: "normal",
     },
     {
       name: "Geist Sans",
@@ -53,7 +52,7 @@ function loadFonts(rootDir: string): any[] {
         )
       ),
       weight: 700,
-      style: "normal" as FontStyle,
+      style: "normal",
     },
   ];
 }
@@ -93,9 +92,9 @@ async function generateOgImage(
   const description = content?.description ?? PROFILE_OG.role;
 
   const svg = await satori(
-    {
-      type: "div",
-      props: {
+    createElement(
+      "div",
+      {
         style: {
           display: "flex",
           flexDirection: "column",
@@ -108,112 +107,91 @@ async function generateOgImage(
           position: "relative",
           overflow: "hidden",
         },
-        children: [
-          {
-            type: "div",
-            props: {
-              style: {
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                height: "6px",
-                background: "linear-gradient(90deg, #3b82f6, #8b5cf6)",
-              },
-            },
-          },
-          {
-            type: "div",
-            props: {
-              style: {
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                flex: 1,
-                gap: "16px",
-              },
-              children: [
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "24px",
-                      fontWeight: 700,
-                      lineHeight: 1.1,
-                      letterSpacing: "-0.02em",
-                      color: "#fafafa",
-                    },
-                    children: eyebrow.toUpperCase(),
-                  },
-                },
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: isDefault ? "80px" : "48px",
-                      fontWeight: 700,
-                      lineHeight: 1.08,
-                      letterSpacing: "-0.02em",
-                      color: "#fafafa",
-                      maxWidth: "1000px",
-                    },
-                    children: title,
-                  },
-                },
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "22px",
-                      fontWeight: 400,
-                      lineHeight: 1.35,
-                      color: "#a1a1aa",
-                      maxWidth: "940px",
-                    },
-                    children: description,
-                  },
-                },
-              ],
-            },
-          },
-          {
-            type: "div",
-            props: {
-              style: {
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginTop: "auto",
-              },
-              children: [
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "24px",
-                      fontWeight: 400,
-                      color: "#52525b",
-                    },
-                    children: "Product Engineering & Applied AI",
-                  },
-                },
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "24px",
-                      fontWeight: 400,
-                      color: "#52525b",
-                    },
-                    children: "francoc.dev",
-                  },
-                },
-              ],
-            },
-          },
-        ],
       },
-    } as any,
+      createElement("div", {
+        style: {
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "6px",
+          background: "linear-gradient(90deg, #3b82f6, #8b5cf6)",
+        },
+      }),
+      createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            flex: 1,
+            gap: "16px",
+          },
+        },
+        createElement(
+          "div",
+          {
+            style: {
+              fontSize: "24px",
+              fontWeight: 700,
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+              color: "#fafafa",
+            },
+          },
+          eyebrow.toUpperCase()
+        ),
+        createElement(
+          "div",
+          {
+            style: {
+              fontSize: isDefault ? "80px" : "48px",
+              fontWeight: 700,
+              lineHeight: 1.08,
+              letterSpacing: "-0.02em",
+              color: "#fafafa",
+              maxWidth: "1000px",
+            },
+          },
+          title
+        ),
+        createElement(
+          "div",
+          {
+            style: {
+              fontSize: "22px",
+              fontWeight: 400,
+              lineHeight: 1.35,
+              color: "#a1a1aa",
+              maxWidth: "940px",
+            },
+          },
+          description
+        )
+      ),
+      createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginTop: "auto",
+          },
+        },
+        createElement(
+          "div",
+          { style: { fontSize: "24px", fontWeight: 400, color: "#52525b" } },
+          "Product Engineering & Applied AI"
+        ),
+        createElement(
+          "div",
+          { style: { fontSize: "24px", fontWeight: 400, color: "#52525b" } },
+          "francoc.dev"
+        )
+      )
+    ),
     { width: 1200, height: 630, fonts: loadFonts(rootDir) }
   );
 
@@ -223,9 +201,9 @@ async function generateOgImage(
 
 async function generateLinkedInBanner(rootDir: string): Promise<Buffer> {
   const svg = await satori(
-    {
-      type: "div",
-      props: {
+    createElement(
+      "div",
+      {
         style: {
           display: "flex",
           flexDirection: "column",
@@ -238,88 +216,73 @@ async function generateLinkedInBanner(rootDir: string): Promise<Buffer> {
           position: "relative",
           overflow: "hidden",
         },
-        children: [
-          {
-            type: "div",
-            props: {
-              style: {
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                height: "6px",
-                background: "linear-gradient(90deg, #3b82f6, #8b5cf6)",
-              },
-            },
-          },
-          {
-            type: "div",
-            props: {
-              style: {
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                flex: 1,
-                gap: "16px",
-                paddingLeft: "300px",
-              },
-              children: [
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "72px",
-                      fontWeight: 700,
-                      lineHeight: 1.1,
-                      letterSpacing: "-0.02em",
-                      color: "#fafafa",
-                    },
-                    children: PROFILE_BANNER.displayName,
-                  },
-                },
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "24px",
-                      fontWeight: 400,
-                      lineHeight: 1.4,
-                      color: "#a1a1aa",
-                      maxWidth: "900px",
-                    },
-                    children: PROFILE_BANNER.role,
-                  },
-                },
-              ],
-            },
-          },
-          {
-            type: "div",
-            props: {
-              style: {
-                display: "flex",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                marginTop: "auto",
-              },
-              children: [
-                {
-                  type: "div",
-                  props: {
-                    style: {
-                      fontSize: "32px",
-                      fontWeight: 400,
-                      color: "#52525b",
-                    },
-                    children: PROFILE_BANNER.website,
-                  },
-                },
-              ],
-            },
-          },
-        ],
       },
-    } as any,
+      createElement("div", {
+        style: {
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "6px",
+          background: "linear-gradient(90deg, #3b82f6, #8b5cf6)",
+        },
+      }),
+      createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            flex: 1,
+            gap: "16px",
+            paddingLeft: "300px",
+          },
+        },
+        createElement(
+          "div",
+          {
+            style: {
+              fontSize: "72px",
+              fontWeight: 700,
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+              color: "#fafafa",
+            },
+          },
+          PROFILE_BANNER.displayName
+        ),
+        createElement(
+          "div",
+          {
+            style: {
+              fontSize: "24px",
+              fontWeight: 400,
+              lineHeight: 1.4,
+              color: "#a1a1aa",
+              maxWidth: "900px",
+            },
+          },
+          PROFILE_BANNER.role
+        )
+      ),
+      createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            justifyContent: "flex-end",
+            alignItems: "center",
+            marginTop: "auto",
+          },
+        },
+        createElement(
+          "div",
+          { style: { fontSize: "32px", fontWeight: 400, color: "#52525b" } },
+          PROFILE_BANNER.website
+        )
+      )
+    ),
     { width: 1584, height: 396, fonts: loadFonts(rootDir) }
   );
 

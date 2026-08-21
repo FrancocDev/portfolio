@@ -1,14 +1,15 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 import { buttonVariants } from "@/lib/utils";
 
-export interface Props {
+export interface Props extends HTMLAttributes<"a"> {
   href: string;
   ariaLabel?: string;
   disabled?: boolean;
   className?: string;
   target?: string;
   variant?: "default" | "ghost" | "secondary";
-  [key: string]: any;
 }
 
 const {

@@ -6,7 +6,7 @@ import Box from "@/components/box/index.astro";
 import BoxContent from "@/components/box/content.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import ProjectItem from "@/components/sections/projects/project-item.astro";
 
 export const prerender = true;
@@ -27,7 +27,7 @@ function computeDynamicRelevance(date: Date | undefined, score: number) {
   return score + recency;
 }
 
-function sortByRelevance(a: any, b: any) {
+function sortByRelevance(a: CollectionEntry<"projects">, b: CollectionEntry<"projects">) {
   const aRelevance = computeDynamicRelevance(a.data.date, a.data.score);
   const bRelevance = computeDynamicRelevance(b.data.date, b.data.score);
 
