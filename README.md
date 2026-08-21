@@ -10,9 +10,10 @@ This is a sleek, modern, and highly customizable portfolio template built using 
 
 - 🌙 **Light & Dark Mode** – Seamlessly switch between themes.
 - 📱 **Mobile-Friendly** – Fully responsive design.
-- 📖 **Blog Section** – Supports **MDX** with automatic table of contents (TOC) and pagination.
+- 📖 **Blog Section** – Supports **MDX** with automatic table of contents (TOC).
 - 🏷️ **Categorized Articles** – Filter posts by series or category.
 - 🚀 **Projects Showcase** – Detailed overview of projects with images and descriptions.
+- 🤖 **AI Chat Assistant** – Answers visitor questions about experience, skills, and projects.
 - 🖼️ **SEO & Open Graph** – Optimized metadata and dynamic OG images.
 - 🎨 **Sleek & Modern Design** – Crafted with a focus on simplicity and elegance.
 
@@ -20,11 +21,11 @@ This is a sleek, modern, and highly customizable portfolio template built using 
 
 Built using the following technologies:
 
-- **Astro** – Blazing fast static site generation.
+- **Astro** – Content-driven web framework; pages are prerendered with serverless API routes on Vercel.
 - **TailwindCSS** – Highly customizable utility-first CSS framework.
 - **TypeScript** – Strict type safety for maintainability.
-- **Prettier** – Code formatting for consistency.
-- **Framer Motion** – Smooth animations and transitions.
+- **Prettier + ESLint** – Code formatting and linting.
+- **Vitest** – Unit tests for core library logic.
 
 ## How to Use
 
@@ -32,8 +33,21 @@ Customization is simple and straightforward:
 
 - All customizable data (name, links, content, etc.) is stored in `lib/constants/` dir.
 - Images can be replaced in the `public` folder.
-- OG images for blogs and projects are stored in `public/og/`.
+- OG images for articles, projects, and certifications are generated at build time into `public/og-images/`.
 - Theming follows **shadcn's** color palette and can be easily tweaked.
+
+## Development
+
+Requires Node.js 22 (see `.nvmrc`). Dependencies are managed with **Bun**.
+
+```sh
+bun install
+bun run dev        # local dev server
+bun run lint       # eslint
+bun run typecheck  # astro check
+bun run test       # vitest
+bun run build      # production build
+```
 
 ## CV Sync Commands
 
@@ -43,13 +57,13 @@ This portfolio includes a sync script where rxresu.me is the source of truth and
    - `RXRESUME_RESUME_ID`
    - `RXRESUME_API_KEY`
    - `RXRESUME_BASE_URL` (optional)
-2. Run commands with `pnpm`:
-   - `pnpm sync:headline`: Pull profile headline from rxresu.me into `src/lib/constants/profile.ts`.
-   - `pnpm sync:experience`: Pull experience section from rxresu.me into `src/lib/constants/experience.ts`.
-   - `pnpm sync:tech-stack`: Pull categorized skills from rxresu.me into `src/lib/constants/tech-stack.ts`.
-   - `pnpm sync:projects`: Pull projects from rxresu.me into `src/data/projects/`.
-   - `pnpm sync:certifications`: Pull certifications from rxresu.me and generate one `.mdx` file per certificate in `src/data/certifications/`.
-   - `pnpm sync:all`: Pull headline, experience, tech stack, projects, and certifications.
+2. Run commands with `bun`:
+   - `bun run sync:headline`: Pull profile headline from rxresu.me into `src/lib/constants/profile.ts`.
+   - `bun run sync:experience`: Pull experience section from rxresu.me into `src/lib/constants/experience.ts`.
+   - `bun run sync:tech-stack`: Pull categorized skills from rxresu.me into `src/lib/constants/tech-stack.ts`.
+   - `bun run sync:projects`: Pull projects from rxresu.me into `src/data/projects/`.
+   - `bun run sync:certifications`: Pull certifications from rxresu.me and generate one `.mdx` file per certificate in `src/data/certifications/`.
+   - `bun run sync:all`: Pull headline, experience, tech stack, projects, and certifications.
 
 ### Safe Sync Behavior
 
