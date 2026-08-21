@@ -19,11 +19,15 @@ function nowMs(): number {
   return Date.now();
 }
 
+let redisClient: Redis | null = null;
+
 function getRedis(): Redis | null {
+  if (redisClient) return redisClient;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return null;
-  return new Redis({ url, token });
+  redisClient = new Redis({ url, token });
+  return redisClient;
 }
 
 /**
