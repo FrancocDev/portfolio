@@ -39,6 +39,7 @@ export interface Props {
   dateModified?: Date;
   keywords?: string[];
   category?: string;
+  preloadAvatar?: boolean;
 }
 
 const {
@@ -54,6 +55,7 @@ const {
   dateModified,
   keywords,
   category,
+  preloadAvatar = false,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage ?? SITE.ogImage, Astro.site).toString();
@@ -149,6 +151,7 @@ const structuredData = buildStructuredData();
       datePublished={datePublished}
       dateModified={dateModified}
       category={category}
+      preloadAvatar={preloadAvatar}
     />
 
     <ClientRouter />
@@ -162,7 +165,16 @@ const structuredData = buildStructuredData();
       set:html={JSON.stringify(structuredData)}
     />
 
-    <meta name="theme-color" content="" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#080808"
+    />
     <AnalyticsScripts />
   </head>
   <body class="relative min-h-screen overflow-x-hidden">

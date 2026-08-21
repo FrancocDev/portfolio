@@ -14,6 +14,7 @@ export interface Props {
   datePublished?: Date;
   dateModified?: Date;
   category?: string;
+  preloadAvatar?: boolean;
 }
 
 const {
@@ -27,23 +28,26 @@ const {
   datePublished,
   dateModified,
   category,
+  preloadAvatar = false,
 } = Astro.props;
 
-// Pre-compute optimized avatar URL for preload hint (LCP optimization)
-const avatarAvif = await getImage({
-  src: ImgAvatar,
-  format: "avif",
-  width: 200,
-  quality: "mid",
-});
+// Pre-compute optimized avatar URL for preload hint (LCP optimization).
+// Only computed when the page actually renders the avatar above the fold.
+const avatarAvif = preloadAvatar
+  ? await getImage({
+      src: ImgAvatar,
+      format: "avif",
+      width: 200,
+      quality: "mid",
+    })
+  : null;
 ---
 
-<link
-  rel="preload"
-  as="image"
-  href={avatarAvif.src}
-  fetchpriority="high"
-/>
+{
+  avatarAvif && (
+    <link rel="preload" as="image" href={avatarAvif.src} fetchpriority="high" />
+  )
+}
 <link rel="canonical" href={canonicalURL} />
 
 <!-- General Meta Tags -->
