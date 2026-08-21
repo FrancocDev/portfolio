@@ -1,9 +1,10 @@
 import { calculateYearsSince } from "@/lib/utils";
+import { PROFILE_TEXT } from "./profile-text";
 
 export const CAREER_START_DATE = "2022-10-01";
 
 export const PROFILE_INFO = {
-  role: "Full-Stack Engineer | Product Engineering & Applied AI",
+  ...PROFILE_TEXT,
   logo: "Franco Carrara",
   slogan:
     "From commit to customer impact — with code, AI, and product thinking.",
