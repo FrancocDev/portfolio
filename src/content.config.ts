@@ -17,6 +17,33 @@ const blog = defineCollection({
       tags: z.array(z.string()).default(["engineering"]),
       category: z.string().default("engineering"),
       description: z.string(),
+      type: z.enum(["case-study", "essay"]).default("case-study"),
+    }),
+});
+
+const labs = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/data/labs" }),
+  schema: () =>
+    z.object({
+      name: z.string(),
+      description: z.string(),
+      status: z.enum(["planned", "building", "shipped"]).default("planned"),
+      category: z.enum(["extension", "devtool", "pwa", "jev"]),
+      technologies: z.array(z.string()).default([]),
+      tags: z.array(z.string()).default([]),
+      image: z.string().optional(),
+      sourceCode: z.string().optional(),
+      preview: z.string().optional(),
+      score: z.number().default(0),
+      date: z.coerce.date().optional(),
+      metrics: z
+        .array(
+          z.object({
+            label: z.string(),
+            value: z.string(),
+          })
+        )
+        .default([]),
     }),
 });
 
@@ -80,4 +107,4 @@ const tools = defineCollection({
     }),
 });
 
-export const collections = { blog, projects, certifications, techs, tools };
+export const collections = { blog, projects, labs, certifications, techs, tools };

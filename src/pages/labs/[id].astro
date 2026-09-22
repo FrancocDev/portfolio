@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import PageLayout from "@/layouts/page-layout.astro";
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxContent from "@/components/box/content.astro";
+import { MergeVerdictConsole } from "@/components/labs/merge-verdict-console";
+import { SlopcheckConsole } from "@/components/labs/slopcheck-console";
+import { TriageConsole } from "@/components/labs/triage-console";
+import { WebhookReplayConsole } from "@/components/labs/webhook-replay-console";
+
+type Props = { lab: CollectionEntry<"labs"> };
+
+export async function getStaticPaths() {
+  const labs = await getCollection("labs");
+  return labs.map(lab => ({ params: { id: lab.id }, props: { lab } }));
+}
+export const prerender = true;
+
+const { lab } = Astro.props as Props;
+const { Content } = await render(lab);
+---
+
+<PageLayout
+  title={lab.data.name}
+  description={lab.data.description}
+  backLink="/labs"
+>
+  <Box>
+    <BoxHeader>
+      <BoxTitle>{lab.data.name}</BoxTitle>
+    </BoxHeader>
+    <BoxContent>
+      <div class="prose prose-sm max-w-none dark:prose-invert">
+        <Content />
+      </div>
+    </BoxContent>
+  </Box>
+
+  <Box className="mt-4">
+    <BoxHeader>
+      <BoxTitle className="text-lg">Try it</BoxTitle>
+    </BoxHeader>
+    <BoxContent>
+      {lab.id === "merge-verdict" && <MergeVerdictConsole client:load />}
+      {lab.id === "slopcheck" && <SlopcheckConsole client:load />}
+      {lab.id === "triage-console" && <TriageConsole client:load />}
+      {lab.id === "webhook-replay-lab" && <WebhookReplayConsole client:load />}
+    </BoxContent>
+  </Box>
+</PageLayout>
