@@ -28,7 +28,12 @@ export const GET: APIRoute = async ({ params, request }) => {
   const id = params.listenerId;
   if (!isValidListenerId(id)) return notFound();
 
-  const listener = await getListener(id);
+  let listener: Awaited<ReturnType<typeof getListener>>;
+  try {
+    listener = await getListener(id);
+  } catch {
+    return storageUnavailable();
+  }
   if (!listener) return notFound();
 
   const view: ListenerView = {
@@ -44,7 +49,12 @@ export const DELETE: APIRoute = async ({ params }) => {
   const id = params.listenerId;
   if (!isValidListenerId(id)) return notFound();
 
-  const deleted = await deleteListener(id);
+  let deleted: boolean;
+  try {
+    deleted = await deleteListener(id);
+  } catch {
+    return storageUnavailable();
+  }
   if (!deleted) return notFound();
 
   return jsonResponse({ ok: true, deleted: true });

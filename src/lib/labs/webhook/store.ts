@@ -13,6 +13,7 @@ import type { Delivery, ListenerState } from "./types";
 
 const KEY_PREFIX = "labs:webhook:listener:";
 const LISTENER_ID_PATTERN = /^[A-Za-z0-9_-]{20,64}$/;
+const REDIS_REQUEST_TIMEOUT_MS = 2_000;
 const APPEND_DELIVERY_SCRIPT = `
 local raw = redis.call('GET', KEYS[1])
 if not raw then return nil end
@@ -65,11 +66,34 @@ export function newDeliveryId(): string {
 
 let redisClient: Redis | null | undefined;
 
+export class WebhookStoreUnavailableError extends Error {
+  constructor() {
+    super("Shared webhook storage could not be reached.");
+    this.name = "WebhookStoreUnavailableError";
+  }
+}
+
+async function redisRequest<T>(request: () => Promise<T>): Promise<T> {
+  try {
+    return await request();
+  } catch {
+    throw new WebhookStoreUnavailableError();
+  }
+}
+
 function getRedis(): Redis | null {
   if (redisClient !== undefined) return redisClient;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  redisClient = url && token ? new Redis({ url, token }) : null;
+  redisClient =
+    url && token
+      ? new Redis({
+          url,
+          token,
+          retry: { retries: 0 },
+          signal: () => AbortSignal.timeout(REDIS_REQUEST_TIMEOUT_MS),
+        })
+      : null;
   return redisClient;
 }
 
@@ -97,7 +121,7 @@ async function read(key: string): Promise<ListenerState | null> {
   const redis = getRedis();
 
   if (redis) {
-    const raw = await redis.get<string>(key);
+    const raw = await redisRequest(() => redis.get<string>(key));
     if (!raw) return null;
     const parsed =
       typeof raw === "string" ? (JSON.parse(raw) as ListenerState) : raw;
@@ -120,9 +144,11 @@ async function write(listener: ListenerState): Promise<void> {
   const key = `${KEY_PREFIX}${listener.id}`;
   const redis = getRedis();
   if (redis) {
-    await redis.set(key, JSON.stringify(listener), {
-      ex: remainingTtlSeconds(listener),
-    });
+    await redisRequest(() =>
+      redis.set(key, JSON.stringify(listener), {
+        ex: remainingTtlSeconds(listener),
+      })
+    );
     return;
   }
   if (process.env.VERCEL === "1")
@@ -164,16 +190,18 @@ export async function appendDelivery(
       id: newDeliveryId(),
       order: 0,
     };
-    const result = await redis
-      .createScript<string | null>(APPEND_DELIVERY_SCRIPT)
-      .eval(
-        [key],
-        [
-          String(now),
-          JSON.stringify(delivery),
-          String(WEBHOOK_LIMITS.maxDeliveries),
-        ]
-      );
+    const result = await redisRequest(() =>
+      redis
+        .createScript<string | null>(APPEND_DELIVERY_SCRIPT)
+        .eval(
+          [key],
+          [
+            String(now),
+            JSON.stringify(delivery),
+            String(WEBHOOK_LIMITS.maxDeliveries),
+          ]
+        )
+    );
     return result ? (JSON.parse(result) as Delivery) : null;
   }
 
@@ -205,12 +233,14 @@ export async function patchDelivery(
 ): Promise<boolean> {
   const redis = getRedis();
   if (redis) {
-    const result = await redis
-      .createScript<number>(PATCH_DELIVERY_SCRIPT)
-      .eval(
-        [`${KEY_PREFIX}${id}`],
-        [String(Date.now()), deliveryId, JSON.stringify(meta)]
-      );
+    const result = await redisRequest(() =>
+      redis
+        .createScript<number>(PATCH_DELIVERY_SCRIPT)
+        .eval(
+          [`${KEY_PREFIX}${id}`],
+          [String(Date.now()), deliveryId, JSON.stringify(meta)]
+        )
+    );
     return Number(result) === 1;
   }
 
@@ -236,7 +266,7 @@ export async function deleteListener(id: string): Promise<boolean> {
 
   const redis = getRedis();
   if (redis) {
-    await redis.del(key);
+    await redisRequest(() => redis.del(key));
     return true;
   }
 

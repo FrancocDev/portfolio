@@ -20,6 +20,7 @@ import {
 import {
   getListener,
   isValidListenerId,
+  WebhookStoreUnavailableError,
   webhookStoreAvailable,
 } from "@/lib/labs/webhook/store";
 import { checkTargetPublic } from "@/lib/labs/webhook/targets";
@@ -348,7 +349,20 @@ export const POST: APIRoute = async ({ params, request, clientAddress }) => {
       original: delivery.listenerResponse,
       droppedHeaders: dropped,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof WebhookStoreUnavailableError) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: {
+            code: "storage_unavailable",
+            message:
+              "Shared storage could not be reached. Replay is temporarily unavailable.",
+          },
+        },
+        { status: 503 }
+      );
+    }
     return jsonResponse(
       {
         ok: false,

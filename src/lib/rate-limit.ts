@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { Redis } from "@upstash/redis";
 
 interface RateLimitConfig {
@@ -19,15 +20,49 @@ function nowMs(): number {
   return Date.now();
 }
 
-let redisClient: Redis | null = null;
+const RATE_LIMIT_SCRIPT = `
+local now = tonumber(ARGV[1])
+local windowStart = tonumber(ARGV[2])
+local windowMs = tonumber(ARGV[3])
+local maxRequests = tonumber(ARGV[4])
+redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', windowStart)
+local count = tonumber(redis.call('ZCARD', KEYS[1]))
+
+if count >= maxRequests then
+  local oldest = redis.call('ZRANGE', KEYS[1], 0, 0, 'WITHSCORES')
+  local resetAt = now + windowMs
+  if #oldest >= 2 then resetAt = tonumber(oldest[2]) + windowMs end
+  return {1, 0, resetAt}
+end
+
+redis.call('ZADD', KEYS[1], now, ARGV[5])
+redis.call('EXPIRE', KEYS[1], math.ceil(windowMs / 1000))
+return {0, maxRequests - count - 1, now + windowMs}
+`;
+
+let redisClient: Redis | null | undefined;
 
 function getRedis(): Redis | null {
-  if (redisClient) return redisClient;
+  if (redisClient !== undefined) return redisClient;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  redisClient = new Redis({ url, token });
+  if (!url || !token) {
+    redisClient = null;
+    return redisClient;
+  }
+  redisClient = new Redis({
+    url,
+    token,
+    retry: { retries: 0 },
+    signal: () => AbortSignal.timeout(2_000),
+  });
   return redisClient;
+}
+
+/** Test seam for environment changes and isolated rate-limit tests. */
+export function resetRateLimitStore(): void {
+  redisClient = undefined;
+  memoryStore.clear();
 }
 
 /**
@@ -47,29 +82,22 @@ export async function checkRateLimit(
 
   if (redis) {
     try {
-      // Remove entries outside the window
-      await redis.zremrangebyscore(key, 0, windowStart);
-
-      // Count entries in current window
-      const count = await redis.zcard(key);
-
-      if (count >= config.maxRequests) {
-        // Get oldest entry to calculate reset time
-        const oldest = await redis.zrange(key, 0, 0, { withScores: true });
-        const oldestEntry = oldest[0] as { score: number } | undefined;
-        const resetAt = oldestEntry ? oldestEntry.score + config.windowMs : now + config.windowMs;
-
-        return { limited: true, remaining: 0, resetAt };
-      }
-
-      // Add current request timestamp
-      await redis.zadd(key, { score: now, member: String(now) });
-      await redis.expire(key, Math.ceil(config.windowMs / 1000));
-
+      const [limited, remaining, resetAt] = await redis
+        .createScript<[number, number, number]>(RATE_LIMIT_SCRIPT)
+        .eval(
+          [key],
+          [
+            String(now),
+            String(windowStart),
+            String(config.windowMs),
+            String(config.maxRequests),
+            randomUUID(),
+          ]
+        );
       return {
-        limited: false,
-        remaining: config.maxRequests - count - 1,
-        resetAt: now + config.windowMs,
+        limited: limited === 1,
+        remaining,
+        resetAt,
       };
     } catch {
       // Redis error — fallback to in-memory
@@ -93,7 +121,7 @@ function memoryRateLimit(
   const windowStart = now - config.windowMs;
 
   const existing = memoryStore.get(key) ?? [];
-  const recent = existing.filter((t) => t > windowStart);
+  const recent = existing.filter(t => t > windowStart);
 
   if (recent.length >= config.maxRequests) {
     const resetAt = recent[0] + config.windowMs;

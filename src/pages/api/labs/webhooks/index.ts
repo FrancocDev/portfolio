@@ -34,7 +34,22 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return rateLimitResponse(limit.resetAt - Date.now());
   }
 
-  const listener = await createListener();
+  let listener: Awaited<ReturnType<typeof createListener>>;
+  try {
+    listener = await createListener();
+  } catch {
+    return jsonResponse(
+      {
+        ok: false,
+        error: {
+          code: "storage_unavailable",
+          message:
+            "Shared storage could not be reached. No listener was created; try again later.",
+        },
+      },
+      { status: 503 }
+    );
+  }
   const origin = new URL(request.url).origin;
 
   const view: ListenerView = {

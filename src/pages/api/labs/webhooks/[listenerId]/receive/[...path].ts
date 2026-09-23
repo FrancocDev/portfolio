@@ -90,7 +90,12 @@ export const ALL: APIRoute = async ({ params, request }) => {
     return rateLimitResponse(limit.resetAt - Date.now());
   }
 
-  const listener = await getListener(listenerId);
+  let listener: Awaited<ReturnType<typeof getListener>>;
+  try {
+    listener = await getListener(listenerId);
+  } catch {
+    return storageUnavailable();
+  }
   if (!listener) return unknownListener();
 
   let raw: string;
@@ -110,25 +115,30 @@ export const ALL: APIRoute = async ({ params, request }) => {
 
   const truncated = truncateBody(redactSensitiveText(raw));
 
-  const delivery = await appendDelivery(listenerId, {
-    receivedAt: startedAt,
-    method: request.method.toUpperCase(),
-    path: deliveryPath,
-    query: redactQuery(url.search),
-    headers: captureHeaders(request.headers, {
-      maxHeaders: WEBHOOK_LIMITS.maxCaptureHeaders,
-    }),
-    body: truncated.body,
-    bodyBytes: byteLength(raw),
-    bodyTruncated: truncated.truncated,
-    listenerResponse: {
-      status: 200,
-      statusText: "OK",
-      contentType: "application/json; charset=utf-8",
-      body: "",
-      latencyMs: 0,
-    },
-  });
+  let delivery: Awaited<ReturnType<typeof appendDelivery>>;
+  try {
+    delivery = await appendDelivery(listenerId, {
+      receivedAt: startedAt,
+      method: request.method.toUpperCase(),
+      path: deliveryPath,
+      query: redactQuery(url.search),
+      headers: captureHeaders(request.headers, {
+        maxHeaders: WEBHOOK_LIMITS.maxCaptureHeaders,
+      }),
+      body: truncated.body,
+      bodyBytes: byteLength(raw),
+      bodyTruncated: truncated.truncated,
+      listenerResponse: {
+        status: 200,
+        statusText: "OK",
+        contentType: "application/json; charset=utf-8",
+        body: "",
+        latencyMs: 0,
+      },
+    });
+  } catch {
+    return storageUnavailable();
+  }
 
   if (!delivery) return unknownListener();
 
@@ -140,9 +150,27 @@ export const ALL: APIRoute = async ({ params, request }) => {
     body: responseBody,
     latencyMs: Date.now() - startedAt,
   };
-  await patchDelivery(listenerId, delivery.id, responseMeta);
+  try {
+    await patchDelivery(listenerId, delivery.id, responseMeta);
+  } catch {
+    return storageUnavailable();
+  }
 
   return jsonResponse(JSON.parse(responseBody) as unknown, {
     headers: { "x-lab-delivery": delivery.id },
   });
 };
+
+function storageUnavailable(): Response {
+  return jsonResponse(
+    {
+      ok: false,
+      error: {
+        code: "storage_unavailable",
+        message:
+          "Shared storage could not be reached. The delivery was not confirmed; try again later.",
+      },
+    },
+    { status: 503 }
+  );
+}
