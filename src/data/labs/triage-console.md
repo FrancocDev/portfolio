@@ -42,4 +42,4 @@ Every answer arrives typed, with probabilities and provider confidence, so the r
 
 ## Privacy
 
-The message is evaluated in the serverless function and never stored. The TypeSafe API key (`TYPESAFE_API_KEY`) stays server-side and never reaches the browser, URLs, or logs.
+The message is evaluated in the serverless function and never stored.

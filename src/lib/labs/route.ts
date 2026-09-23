@@ -23,13 +23,10 @@ export interface JevRouteConfig<TInput, TResult> {
   /** Zod schema for the request payload (enforces per-lab character limits). */
   schema: z.ZodType<TInput>;
   /** Builds state + questions, runs Jev, and maps the answers. */
-  evaluate: (
-    input: TInput
-  ) => Promise<{
+  evaluate: (input: TInput) => Promise<{
     result: TResult;
     model: string;
     usage: { input_tokens: number; output_tokens: number };
-    latencyMs: number;
   }>;
 }
 
@@ -37,6 +34,7 @@ export function createJevRoute<TInput, TResult>(
   config: JevRouteConfig<TInput, TResult>
 ): APIRoute {
   return async ({ request, clientAddress }) => {
+    const startedAt = Date.now();
     try {
       if (!isJevConfigured()) {
         throw new LabHttpError(
@@ -65,9 +63,7 @@ export function createJevRoute<TInput, TResult>(
         );
       }
 
-      const { result, model, usage, latencyMs } = await config.evaluate(
-        parsed.data
-      );
+      const { result, model, usage } = await config.evaluate(parsed.data);
 
       const receipt: LabReceipt = {
         model,
@@ -75,7 +71,7 @@ export function createJevRoute<TInput, TResult>(
           inputTokens: usage.input_tokens,
           outputTokens: usage.output_tokens,
         },
-        latencyMs,
+        latencyMs: Date.now() - startedAt,
         latencySource: "server-measured",
       };
 

@@ -38,8 +38,8 @@ Both answers come back with probability distributions and provider-reported conf
 - Input: one text field, up to 24,000 characters, validated server-side.
 - Rate limit: 10 requests per minute per IP.
 - Time budget: 12 seconds total for the provider call, one retry maximum.
-- Receipts: model, token usage, and confidence come from the provider; latency is measured server-side. The provider does not report cost, so no cost figure is shown.
+- Receipts show the model, token usage, confidence, and total server time.
 
 ## Privacy
 
-The diff is evaluated in the serverless function and never stored. The TypeSafe API key stays on the server (`TYPESAFE_API_KEY`) — it is never sent to the browser, embedded in URLs, or written to logs.
+The diff is evaluated in the serverless function and never stored.

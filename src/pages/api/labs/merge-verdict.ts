@@ -2,7 +2,10 @@ import type { APIRoute } from "astro";
 import { z } from "zod";
 import { LABS_LIMITS } from "@/lib/labs/config";
 import { createJevRoute } from "@/lib/labs/route";
-import { buildMergeVerdict, mergeVerdictQuestions } from "@/lib/labs/merge-verdict";
+import {
+  buildMergeVerdict,
+  mergeVerdictQuestions,
+} from "@/lib/labs/merge-verdict";
 import { runJev } from "@/lib/labs/jev";
 
 export const prerender = false;
@@ -21,7 +24,7 @@ const schema = z.object({
 export const POST: APIRoute = createJevRoute({
   schema,
   evaluate: async ({ text }) => {
-    const { result, latencyMs } = await runJev({
+    const { result } = await runJev({
       state: { change: text },
       questions: mergeVerdictQuestions,
     });
@@ -30,7 +33,6 @@ export const POST: APIRoute = createJevRoute({
       result: buildMergeVerdict(result.answers),
       model: result.model,
       usage: result.usage,
-      latencyMs,
     };
   },
 });

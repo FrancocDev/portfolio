@@ -21,7 +21,7 @@ const schema = z.object({
 export const POST: APIRoute = createJevRoute({
   schema,
   evaluate: async ({ text }) => {
-    const { result, latencyMs } = await runJev({
+    const { result } = await runJev({
       state: { draft: text },
       questions: slopcheckQuestions,
     });
@@ -30,7 +30,6 @@ export const POST: APIRoute = createJevRoute({
       result: buildSlopcheck(result.answers),
       model: result.model,
       usage: result.usage,
-      latencyMs,
     };
   },
 });

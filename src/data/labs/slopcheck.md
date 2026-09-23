@@ -40,4 +40,4 @@ Text you paste is evaluated directly. Fetching arbitrary URLs is intentionally o
 
 ## Privacy
 
-Text is evaluated in the serverless function and never stored. The TypeSafe API key (`TYPESAFE_API_KEY`) lives only on the server; receipts show model, tokens, server-measured latency, and provider confidence — never the key.
+Text is evaluated in the serverless function and never stored. Receipts show the model, tokens, total server time, and provider confidence.

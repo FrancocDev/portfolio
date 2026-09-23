@@ -43,9 +43,9 @@ export interface ChoiceAxisResult {
 export interface LabReceipt {
   model: string;
   usage: { inputTokens: number; outputTokens: number };
-  /** Wall-clock latency measured in this serverless function. */
+  /** Total server time for the evaluation, including rate limiting and provider work. */
   latencyMs: number;
-  /** The provider does not report latency; this value is measured server-side. */
+  /** Total server time measured by the Labs API route. */
   latencySource: "server-measured";
 }
 
@@ -87,13 +87,17 @@ export type LabResponse<T> = LabSuccess<T> | LabFailure;
 
 export const LAB_ERROR_MESSAGES: Record<string, string> = {
   missing_api_key:
-    "This lab needs a server-side TypeSafe API key. Set TYPESAFE_API_KEY in the environment (locally in .env, and in Vercel project settings) and try again.",
+    "AI evaluation is not configured on this deployment. Try again later.",
   invalid_api_key:
-    "The configured TYPESAFE_API_KEY was rejected by the provider. Check the value configured on the server.",
-  invalid_input: "The submitted text could not be validated. Check the input limits and try again.",
+    "AI evaluation could not authenticate with its provider. Try again later.",
+  invalid_input:
+    "The submitted text could not be validated. Check the input limits and try again.",
   rate_limited: "Too many requests from your IP. Wait a moment and try again.",
-  provider_busy: "The TypeSafe API is rate-limiting or overloaded right now. Try again shortly.",
-  provider_unavailable: "The TypeSafe API could not be reached. Try again in a moment.",
-  provider_timeout: "The TypeSafe API did not answer within the time budget. Try again.",
+  provider_busy:
+    "The TypeSafe API is rate-limiting or overloaded right now. Try again shortly.",
+  provider_unavailable:
+    "The TypeSafe API could not be reached. Try again in a moment.",
+  provider_timeout:
+    "The TypeSafe API did not answer within the time budget. Try again.",
   payload_too_large: "The payload exceeds the size limit for this endpoint.",
 };

@@ -32,6 +32,16 @@ interface ReplayResult {
   droppedHeaders: string[];
 }
 
+class WebhookApiError extends Error {
+  constructor(
+    readonly code: string,
+    message: string
+  ) {
+    super(message);
+    this.name = "WebhookApiError";
+  }
+}
+
 type Phase = "idle" | "creating" | "active" | "deleting";
 
 async function api<T extends { ok: boolean }>(
@@ -44,7 +54,8 @@ async function api<T extends { ok: boolean }>(
     | null;
 
   if (!payload || !payload.ok) {
-    throw new Error(
+    throw new WebhookApiError(
+      payload?.error?.code ?? "request_failed",
       payload?.error?.message ?? "The request failed. Please try again."
     );
   }
@@ -68,6 +79,7 @@ export function WebhookReplayConsole() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [sendingSample, setSendingSample] = useState(false);
 
   const [secret, setSecret] = useState("");
   const [signature, setSignature] = useState<StripeSignatureCheck | null>(null);
@@ -92,20 +104,24 @@ export function WebhookReplayConsole() {
     [deliveries, selectedId]
   );
 
-  const refresh = useCallback(async (id: string) => {
+  const refresh = useCallback(async (id: string): Promise<boolean> => {
     try {
       const payload = await api<{ ok: true; listener: ListenerView }>(
         `/api/labs/webhooks/${id}`
       );
       setListener(payload.listener);
-    } catch {
+      return true;
+    } catch (err) {
       setListener(null);
       setPhase("idle");
       setError({
-        code: "listener_not_found",
+        code: err instanceof WebhookApiError ? err.code : "listener_not_found",
         message:
-          "This listener expired or was deleted. Ephemeral listeners are removed at expiry — create a new one.",
+          err instanceof WebhookApiError
+            ? err.message
+            : "This listener expired or was deleted. Ephemeral listeners are removed at expiry — create a new one.",
       });
+      return false;
     }
   }, []);
 
@@ -158,7 +174,7 @@ export function WebhookReplayConsole() {
     } catch (err) {
       setPhase("idle");
       setError({
-        code: "create_failed",
+        code: err instanceof WebhookApiError ? err.code : "create_failed",
         message:
           err instanceof Error ? err.message : "Could not create a listener.",
       });
@@ -178,7 +194,7 @@ export function WebhookReplayConsole() {
     } catch (err) {
       setPhase("active");
       setError({
-        code: "delete_failed",
+        code: err instanceof WebhookApiError ? err.code : "delete_failed",
         message:
           err instanceof Error ? err.message : "Could not delete the listener.",
       });
@@ -193,6 +209,49 @@ export function WebhookReplayConsole() {
       setTimeout(() => setCopied(false), 2_000);
     } catch {
       setNotice("Copy failed — select the URL manually.");
+    }
+  };
+
+  const sendSampleDelivery = async () => {
+    if (!listener) return;
+    setSendingSample(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const payload = await api<{ ok: true; deliveryId: string }>(
+        listener.receiveUrl,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "payment_intent.succeeded",
+            id: "evt_demo_01",
+            data: {
+              object: {
+                id: "pi_demo_01",
+                amount: 4200,
+                currency: "usd",
+              },
+            },
+          }),
+        }
+      );
+      if (!(await refresh(listener.id))) return;
+      setSelectedId(payload.deliveryId);
+      setNotice(
+        "Sample payment event sent to this ephemeral inbox. No replay target was contacted."
+      );
+    } catch (err) {
+      setError({
+        code:
+          err instanceof WebhookApiError ? err.code : "sample_delivery_failed",
+        message:
+          err instanceof Error
+            ? err.message
+            : "Could not send the sample delivery.",
+      });
+    } finally {
+      setSendingSample(false);
     }
   };
 
@@ -324,6 +383,20 @@ export function WebhookReplayConsole() {
   -d '{"event":"invoice.paid","amount":4200}'`}
             </pre>
           </details>
+
+          <button
+            type="button"
+            onClick={() => void sendSampleDelivery()}
+            disabled={sendingSample || phase === "deleting"}
+            aria-label="Send a sample payment event to this ephemeral inbox"
+            className="inline-flex items-center justify-center gap-2 self-start rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
+          >
+            {sendingSample ? "Sending sample…" : "Send sample to this inbox"}
+          </button>
+          <p className="-mt-2 text-xs text-muted-foreground">
+            Sends one demo payment event to this listener only. It does not
+            replay the event to a target.
+          </p>
 
           <button
             type="button"

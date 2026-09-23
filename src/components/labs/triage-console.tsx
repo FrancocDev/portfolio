@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LABS_LIMITS } from "@/lib/labs/config";
 import type { TriageResult } from "@/lib/labs/models";
 import type { AxisTone } from "@/lib/labs/models";
+import { LabExamples } from "./lab-examples";
 import {
   AxisResultRow,
   ChoiceResultRow,
@@ -19,6 +20,21 @@ const urgencyTone: Record<string, AxisTone> = {
   critical: "bad",
 };
 
+const triageExamples = [
+  {
+    label: "Duplicate charge",
+    context: "A frustrated customer needs a same-day billing fix.",
+    value:
+      "Subject: Charged twice after upgrading\n\nHi, I upgraded my plan yesterday and now I see two invoices for the same month. This happened last month too. Please reverse the extra charge today and confirm my subscription is still active.",
+  },
+  {
+    label: "Login outage",
+    context: "Several teammates cannot sign in after an SSO change.",
+    value:
+      "Subject: Team locked out after SSO update\n\nSince this morning, six people on our team get redirected back to the login page after authenticating with Okta. Password reset does not help. We can still access the admin account using the backup login, but the rest of the team cannot work.",
+  },
+];
+
 export function TriageConsole() {
   const [text, setText] = useState("");
   const { phase, data, error, run, reset } = useLabRequest<
@@ -35,6 +51,11 @@ export function TriageConsole() {
     void run({ text: trimmed });
   };
 
+  const loadExample = (value: string) => {
+    reset();
+    setText(value);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <LabTextarea
@@ -45,8 +66,16 @@ export function TriageConsole() {
         maxChars={LABS_LIMITS.triageMaxChars}
         rows={10}
         disabled={phase === "running"}
-        placeholder={"Subject: Charges doubled after plan upgrade\n\nHi, I upgraded yesterday and now I have two invoices for the same month. This is the second time this happens and I need this fixed today."}
+        placeholder={
+          "Subject: Charges doubled after plan upgrade\n\nHi, I upgraded yesterday and now I have two invoices for the same month. This is the second time this happens and I need this fixed today."
+        }
         help="Paste a support ticket or email. It is evaluated server-side and never stored."
+      />
+
+      <LabExamples
+        examples={triageExamples}
+        onSelect={loadExample}
+        disabled={phase === "running"}
       />
 
       <div className="flex flex-wrap items-center gap-3">
