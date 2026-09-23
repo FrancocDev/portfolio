@@ -1,5 +1,10 @@
-import { useState, useEffect } from "react";
-import { ChatWidgetProvider, ChatTrigger } from "@francocdev/ai-chat-widget";
+import { memo, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import {
+  ChatWidget,
+  ChatWidgetProvider,
+} from "@francocdev/ai-chat-widget";
+import { MessageCircle, X } from "lucide-react";
 import { ContactFormTool } from "./contact-form-tool";
 import { DownloadResumeTool } from "./download-resume-tool";
 
@@ -29,10 +34,14 @@ const darkTheme = {
   ring: "240 4.9% 83.9%",
 };
 
-export function ChatWidgetRoot() {
+function ChatWidgetRootComponent() {
   const [isDark, setIsDark] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
+    setPortalTarget(document.body);
+
     let frame = 0;
     const check = () => {
       cancelAnimationFrame(frame);
@@ -56,37 +65,92 @@ export function ChatWidgetRoot() {
 
   const theme = isDark ? darkTheme : lightTheme;
 
-  // Override the widget's trigger CSS variables so the button matches the current theme
-  const triggerStyle = {
-    ["--acw-primary" as string]: isDark ? "hsl(0 0% 98%)" : "hsl(220 20% 10%)",
-    ["--acw-primary-foreground" as string]: isDark ? "hsl(220 20% 10%)" : "hsl(0 0% 98%)",
-  };
+  if (!portalTarget) return null;
 
-  return (
-    <>
+  return createPortal(
+    <ChatWidgetProvider
+      config={{
+        apiEndpoint: "/api/chat",
+        title: "Ask about me",
+        subtitle: "Powered by @francocdev/ai-chat-widget",
+        placeholder: "Ask something...",
+        emptyStateMessage:
+          "Ask me anything about Franco — his work, skills, or experience.",
+        theme,
+        tools: {
+          showContactForm: ContactFormTool,
+          downloadResume: DownloadResumeTool,
+        },
+      }}
+    >
       <style>{`
+        .portfolio-chat-widget {
+          position: fixed !important;
+          right: 1.5rem !important;
+          bottom: 1.5rem !important;
+          z-index: 9999 !important;
+          display: flex !important;
+          width: max-content !important;
+          max-width: calc(100vw - 3rem) !important;
+          flex-direction: column !important;
+          align-items: flex-end !important;
+          gap: 0.75rem !important;
+          pointer-events: none !important;
+        }
+
+        .portfolio-chat-widget > * {
+          pointer-events: auto !important;
+        }
+
         .acw-trigger-btn {
+          display: flex !important;
           height: 2.5rem !important;
           width: 2.5rem !important;
+          align-items: center !important;
+          justify-content: center !important;
+          border: 0 !important;
+          border-radius: 0.5rem !important;
+          background-color: var(--acw-primary) !important;
+          color: var(--acw-primary-foreground) !important;
+          cursor: pointer !important;
+        }
+
+        .acw-chat-panel {
+          box-sizing: border-box !important;
+          width: min(20rem, calc(100vw - 2rem)) !important;
+          max-width: calc(100vw - 2rem) !important;
+          height: min(28rem, calc(100dvh - 5rem)) !important;
+          max-height: calc(100dvh - 5rem) !important;
+          overflow: hidden !important;
         }
       `}</style>
-      <ChatWidgetProvider
-        config={{
-          apiEndpoint: "/api/chat",
-          title: "Ask about me",
-          subtitle: "Powered by @francocdev/ai-chat-widget",
-          placeholder: "Ask something...",
-          emptyStateMessage:
-            "Ask me anything about Franco — his work, skills, or experience.",
-          theme,
-          tools: {
-            showContactForm: ContactFormTool,
-            downloadResume: DownloadResumeTool,
-          },
-        }}
-      >
-        <ChatTrigger style={triggerStyle} />
-      </ChatWidgetProvider>
-    </>
+      <div className="portfolio-chat-widget">
+        {isOpen && <ChatWidget onClose={() => setIsOpen(false)} />}
+        <button
+          type="button"
+          className="acw-trigger-btn"
+          style={{
+            ["--acw-primary" as string]: isDark
+              ? "hsl(0 0% 98%)"
+              : "hsl(220 20% 10%)",
+            ["--acw-primary-foreground" as string]: isDark
+              ? "hsl(220 20% 10%)"
+              : "hsl(0 0% 98%)",
+          }}
+          aria-label={isOpen ? "Close chat" : "Open chat"}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(open => !open)}
+        >
+          {isOpen ? (
+            <X className="acw-h-5 acw-w-5" aria-hidden="true" />
+          ) : (
+            <MessageCircle className="acw-h-5 acw-w-5" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+    </ChatWidgetProvider>,
+    portalTarget
   );
 }
+
+export const ChatWidgetRoot = memo(ChatWidgetRootComponent);
