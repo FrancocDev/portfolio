@@ -15,6 +15,9 @@ export default defineConfig({
   site: 'https://francoc.dev',
   output: 'server',
   trailingSlash: 'never',
+  redirects: {
+    '/labs/webhook-replay-lab': '/labs',
+  },
   adapter: vercel({
     imageService: true,
   }),

@@ -19,7 +19,6 @@ export const LAB_IDS = [
   "merge-verdict",
   "slopcheck",
   "triage-console",
-  "webhook-replay-lab",
 ] as const;
 
 export type LabId = (typeof LAB_IDS)[number];
