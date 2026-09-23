@@ -8,7 +8,10 @@ import {
   ShieldX,
   Trash2,
 } from "lucide-react";
-import { WEBHOOK_LIMITS } from "@/lib/labs/webhook/config";
+import {
+  WEBHOOK_LIMITS,
+  WEBHOOK_RECEIVE_BASE,
+} from "@/lib/labs/webhook/config";
 import {
   validateStripeSignature,
   type StripeSignatureCheck,
@@ -223,7 +226,7 @@ export function WebhookReplayConsole() {
     setNotice(null);
     try {
       const payload = await api<{ ok: true; deliveryId: string }>(
-        listener.receiveUrl,
+        `${WEBHOOK_RECEIVE_BASE}/${listener.id}/receive`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

@@ -6,6 +6,7 @@ import {
   createListener,
   webhookStoreAvailable,
 } from "@/lib/labs/webhook/store";
+import { getWebhookPublicOrigin } from "@/lib/labs/webhook/url";
 import type { ListenerView } from "@/lib/labs/webhook/types";
 
 export const prerender = false;
@@ -50,7 +51,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       { status: 503 }
     );
   }
-  const origin = new URL(request.url).origin;
+  const origin = getWebhookPublicOrigin(request.url, process.env);
 
   const view: ListenerView = {
     ...listener,
