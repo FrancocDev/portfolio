@@ -163,7 +163,11 @@ export function WebhookReplayConsole() {
     try {
       const payload = await api<{ ok: true; listener: ListenerView }>(
         "/api/labs/webhooks",
-        { method: "POST" }
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        }
       );
       setListener(payload.listener);
       setPhase("active");
