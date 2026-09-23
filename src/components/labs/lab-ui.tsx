@@ -85,14 +85,14 @@ export function useLabRequest<TBody, TResult>(path: string) {
 const toneText: Record<AxisTone, string> = {
   good: "text-green-600 dark:text-green-400",
   warn: "text-amber-600 dark:text-amber-400",
-  bad: "text-destructive",
+  bad: "text-red-700 dark:text-red-300",
   neutral: "text-muted-foreground",
 };
 
 const toneBar: Record<AxisTone, string> = {
   good: "bg-green-600 dark:bg-green-400",
   warn: "bg-amber-500 dark:bg-amber-400",
-  bad: "bg-destructive",
+  bad: "bg-red-600 dark:bg-red-400",
   neutral: "bg-muted-foreground",
 };
 
@@ -133,7 +133,7 @@ export function LabTextarea({
           {label}
         </label>
         <span
-          className={`text-xs tabular-nums ${overLimit ? "text-destructive" : "text-muted-foreground"}`}
+          className={`text-xs tabular-nums ${overLimit ? "text-red-700 dark:text-red-300" : "text-muted-foreground"}`}
         >
           {value.length.toLocaleString("en-US")} /{" "}
           {maxChars.toLocaleString("en-US")}
@@ -201,7 +201,7 @@ export function LabErrorBanner({ error }: { error: LabErrorView | null }) {
       className={`flex items-start gap-2 rounded-md border border-dashed p-3 text-sm ${
         isConfig
           ? "border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-          : "border-destructive/50 bg-destructive/10 text-destructive"
+          : "border-red-600/70 bg-red-50 text-red-800 dark:border-red-400/70 dark:bg-red-950/40 dark:text-red-200"
       }`}
     >
       <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -281,7 +281,7 @@ export function ConfidenceMeter({
         className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
       >
         <div
-          className={`h-full rounded-full ${percent >= 70 ? "bg-green-600 dark:bg-green-400" : percent >= 40 ? "bg-amber-500 dark:bg-amber-400" : "bg-destructive"}`}
+          className={`h-full rounded-full ${percent >= 70 ? "bg-green-600 dark:bg-green-400" : percent >= 40 ? "bg-amber-500 dark:bg-amber-400" : "bg-red-600 dark:bg-red-400"}`}
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -385,7 +385,7 @@ export function VerdictBanner({
       ? "border-green-600/50 bg-green-600/10 text-green-700 dark:text-green-400"
       : tone === "warn"
         ? "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-        : "border-destructive/50 bg-destructive/10 text-destructive";
+        : "border-red-600/70 bg-red-50 text-red-800 dark:border-red-400/70 dark:bg-red-950/40 dark:text-red-200";
 
   return (
     <div
