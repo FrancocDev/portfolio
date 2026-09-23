@@ -178,7 +178,9 @@ const structuredData = buildStructuredData();
     <AnalyticsScripts />
   </head>
   <body class="relative min-h-screen overflow-x-hidden">
-    <slot />
+    <div class="site-shell">
+      <slot />
+    </div>
     <BackToTop />
     <Toast />
     <ChatWidgetRoot client:idle />

@@ -134,6 +134,33 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@media (min-width: 768px) {
+  .site-shell {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .site-shell::before,
+  .site-shell::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 0;
+    border-inline-start: 1px dashed hsl(var(--border));
+    content: "";
+    pointer-events: none;
+  }
+
+  .site-shell::before {
+    inset-inline-start: calc((100% - 48rem) / 2);
+  }
+
+  .site-shell::after {
+    inset-inline-end: calc((100% - 48rem) / 2);
+  }
+}
+
 h1,
 h2,
 h3 {
