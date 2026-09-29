@@ -6,19 +6,9 @@ import StackItem from "@/components/sections/stack/stack-item.astro";
 const techs = await getCollection("techs", ({ data }) => data.featured);
 const tools = await getCollection("tools", ({ data }) => data.featured);
 
-const allItems: Array<{
-  type: "tech" | "tool";
-  title: string;
-  url?: string;
-  description?: string;
-}> = [
-  ...techs.map(t => ({ type: "tech" as const, title: t.data.title })),
-  ...tools.map(t => ({
-    type: "tool" as const,
-    title: t.data.title,
-    url: t.data.url,
-    description: t.data.description,
-  })),
+const titles = [
+  ...techs.map(t => t.data.title),
+  ...tools.map(t => t.data.title),
 ];
 ---
 
@@ -27,16 +17,6 @@ const allItems: Array<{
     class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3"
     style="content-visibility: auto; contain-intrinsic-size: auto 48px;"
   >
-    {
-      allItems.map(item => (
-        <StackItem
-          type={item.type}
-          title={item.title}
-          url={item.url}
-          description={item.description}
-          linkable={false}
-        />
-      ))
-    }
+    {titles.map(title => <StackItem title={title} />)}
   </div>
 </SectionBox>

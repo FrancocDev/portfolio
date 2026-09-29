@@ -1,60 +1,24 @@
 ---
 import { getTechIcon } from "@/lib/tech-icons";
-import { ExternalLinkIcon } from "lucide-react";
-import { getDomain } from "@/lib/utils";
 
 interface Props {
-  type: "tech" | "tool";
   title: string;
-  url?: string;
-  description?: string;
-  /** Tools are clickable by default; set to false to render a plain card. */
-  linkable?: boolean;
 }
 
-const { type, title, url, description, linkable = true } = Astro.props;
+const { title } = Astro.props;
 
-const Icon = type === "tech" ? getTechIcon(title) : null;
-const linked = type === "tool" && linkable && Boolean(url);
-const Tag = linked ? "a" : "div";
-
-const tagAttributes = linked
-  ? { href: url, target: "_blank", rel: "noopener noreferrer" }
-  : {};
+const Icon = getTechIcon(title);
 ---
 
-{
-  type === "tech" ? (
-    <div class="flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2 transition-all duration-200 hover:bg-blue-50/20">
-      {Icon && (
-        <span class="flex size-5 shrink-0 items-center justify-center">
-          <Icon className="size-5" />
-        </span>
-      )}
-      <span class="min-w-0 truncate text-left text-sm">{title}</span>
-    </div>
-  ) : (
-    <Tag
-      class="group flex items-center gap-3 rounded-md border border-solid bg-blue-50/10 px-3 py-2.5 transition-all duration-200 hover:bg-blue-50/20"
-      {...tagAttributes}
-    >
-      <img
-        src={`https://favicone.com/${getDomain(url!)}`}
-        alt=""
-        class="size-5 shrink-0"
-        loading="lazy"
-      />
-      <div class="flex min-w-0 flex-col gap-0.5">
-        <span class="text-sm font-medium">{title}</span>
-        {description && (
-          <span class="truncate text-xs text-muted-foreground">
-            {description}
-          </span>
-        )}
-      </div>
-      {linked && (
-        <ExternalLinkIcon className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-      )}
-    </Tag>
-  )
-}
+<div
+  class="flex h-10 min-w-[120px] items-center justify-start gap-2 rounded-md border border-solid bg-blue-50/10 px-3 py-2 transition-all duration-200 hover:bg-blue-50/20"
+>
+  {
+    Icon && (
+      <span class="flex size-5 shrink-0 items-center justify-center">
+        <Icon className="size-5" />
+      </span>
+    )
+  }
+  <span class="min-w-0 truncate text-left text-sm">{title}</span>
+</div>

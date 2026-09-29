@@ -96,7 +96,7 @@ function capitalize(str: string) {
             <StackSection title={cat}>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
                 {items.map(item => (
-                  <StackItem type="tech" title={item.data.title} />
+                  <StackItem title={item.data.title} />
                 ))}
               </div>
             </StackSection>
@@ -120,7 +120,7 @@ function capitalize(str: string) {
             <StackSection title={capitalize(sub)}>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
                 {items.map(item => (
-                  <StackItem type="tech" title={item.data.title} />
+                  <StackItem title={item.data.title} />
                 ))}
               </div>
             </StackSection>
