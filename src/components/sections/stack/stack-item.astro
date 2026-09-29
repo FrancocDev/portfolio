@@ -8,11 +8,19 @@ interface Props {
   title: string;
   url?: string;
   description?: string;
+  /** Tools are clickable by default; set to false to render a plain card. */
+  linkable?: boolean;
 }
 
-const { type, title, url, description } = Astro.props;
+const { type, title, url, description, linkable = true } = Astro.props;
 
 const Icon = type === "tech" ? getTechIcon(title) : null;
+const linked = type === "tool" && linkable && Boolean(url);
+const Tag = linked ? "a" : "div";
+
+const tagAttributes = linked
+  ? { href: url, target: "_blank", rel: "noopener noreferrer" }
+  : {};
 ---
 
 {
@@ -26,11 +34,9 @@ const Icon = type === "tech" ? getTechIcon(title) : null;
       <span class="min-w-0 truncate text-left text-sm">{title}</span>
     </div>
   ) : (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Tag
       class="group flex items-center gap-3 rounded-md border border-solid bg-blue-50/10 px-3 py-2.5 transition-all duration-200 hover:bg-blue-50/20"
+      {...tagAttributes}
     >
       <img
         src={`https://favicone.com/${getDomain(url!)}`}
@@ -46,7 +52,9 @@ const Icon = type === "tech" ? getTechIcon(title) : null;
           </span>
         )}
       </div>
-      <ExternalLinkIcon className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-    </a>
+      {linked && (
+        <ExternalLinkIcon className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+      )}
+    </Tag>
   )
 }
