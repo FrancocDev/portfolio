@@ -1,4 +1,5 @@
 ---
+import LabCard from "@/components/labs/lab-card.astro";
 import Pattern from "@/components/ui/pattern.astro";
 import PageLayout from "@/layouts/page-layout.astro";
 
@@ -12,6 +13,9 @@ import ProjectItem from "@/components/sections/projects/project-item.astro";
 export const prerender = true;
 
 const projects = await getCollection("projects");
+const labs = (await getCollection("labs")).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name),
+);
 
 function monthsOld(date: Date) {
   const now = new Date();
@@ -59,8 +63,8 @@ const libraryProjects = projects
 ---
 
 <PageLayout
-  description="Independent applications, side projects and open-source libraries, separate from my professional case studies."
-  title="Independent Projects"
+  description="Independent applications, open-source libraries and experiments in applied AI and developer tooling."
+  title="Projects"
   ogImage="/og.png"
 >
   <Pattern transitionName="page-content-start-divider" />
@@ -69,7 +73,7 @@ const libraryProjects = projects
       <p>
         Independent applications, side projects and open-source libraries.
         These show what I explore and build outside the professional work
-        documented in my <a href="/articles" class="underline underline-offset-4">case studies</a>.
+        documented in my <a href="/articles" class="underline underline-offset-4">articles</a>.
         The categories distinguish maintained applications, side ventures,
         hobby experiments and reusable libraries; they do not imply client employment.
       </p>
@@ -133,6 +137,29 @@ const libraryProjects = projects
           ))}
         </Box>
       </>
+    )
+  }
+
+  {
+    labs.length > 0 && (
+      <section id="labs" aria-label="Labs">
+        <Pattern transitionName="project-category-labs-divider" />
+        <Box>
+          <BoxHeader>
+            <BoxTitle>Labs</BoxTitle>
+          </BoxHeader>
+          <BoxContent>
+            <p>
+              Small experiments in applied AI and developer tooling. Each status
+              indicates whether an idea is planned, being built or shipped, not
+              a claim of client production use.
+            </p>
+          </BoxContent>
+          <BoxContent className="grid gap-3 sm:grid-cols-2">
+            {labs.map(lab => <LabCard lab={lab} heading="h3" />)}
+          </BoxContent>
+        </Box>
+      </section>
     )
   }
 

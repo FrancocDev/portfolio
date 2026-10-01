@@ -20,16 +20,12 @@ export const NAV_LINKS = [
     href: "/",
   },
   {
-    label: "Case studies",
+    label: "Articles",
     href: "/articles",
   },
   {
-    label: "Independent projects",
+    label: "Projects",
     href: "/projects",
-  },
-  {
-    label: "Labs",
-    href: "/labs",
   },
   {
     label: "Certifications",
