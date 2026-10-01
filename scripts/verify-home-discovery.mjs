@@ -6,16 +6,21 @@ import { join } from "node:path";
 const output = process.argv[2] ?? ".vercel/output/static";
 const html = await readFile(join(output, "index.html"), "utf8");
 assert.match(html, /<title>[^<]*Full-Stack[^<]*Product Engineer/);
-const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(
+const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+assert.ok(main, "Home main content must exist");
+const headings = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(
   ([, heading]) => heading.replace(/<[^>]*>/g, "").trim(),
 );
-assert.ok(headings.indexOf("About") < headings.indexOf("Selected work"));
-assert.ok(headings.indexOf("Selected work") < headings.indexOf("Stack"));
-assert.match(html, /href="#selected-work"/);
-assert.match(html, /id="selected-work"/);
-assert.match(html, /href="\/contact"[^>]*>\s*Get in touch/);
-const selected = html.split('id="selected-work"')[1]?.split("</section>")[0];
+assert.deepEqual(headings, ["About", "Experience", "Selected work", "Languages", "Stack", "Education"]);
+assert.ok(main.indexOf("<h1") < main.indexOf("<h2"), "Profile must precede the sections");
+assert.doesNotMatch(main, /href="#selected-work"|View case studies|Get in touch/);
+assert.doesNotMatch(main, /href="\/labs"/);
+assert.match(main, /href="\/contact"[^>]*>\s*Contact me/);
+assert.match(main, /I build reliable SaaS products, integrations, and AI-powered tools\./);
+assert.match(main, /id="selected-work"/);
+const selected = main.split('id="selected-work"')[1]?.split("</section>")[0];
 assert.ok(selected, "Selected work section must exist");
+assert.match(selected, /href="\/articles"[^>]*>\s*View all articles/);
 const links = [...selected.matchAll(/href="(\/articles\/[^"#?]+)"/g)].map(
   ([, href]) => href,
 );
@@ -24,5 +29,6 @@ assert.equal(new Set(links).size, 3, "Case links must be distinct");
 for (const href of links) {
   await access(join(output, href.slice(1), "index.html"));
 }
-assert.match(html, /download-resume-btn/);
-process.stdout.write("Verified home title, evidence ordering, CTAs and three built case destinations.\n");
+assert.match(main, /<a\b[^>]*href="[^"]+"[^>]*data-track="resume_view"[^>]*>\s*View/);
+assert.match(main, /<button\b[^>]*id="download-resume-btn"/);
+process.stdout.write("Verified restrained home, complete section order, retained contact/resume and three built article destinations.\n");

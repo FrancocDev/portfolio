@@ -20,7 +20,9 @@ const cases = getSelectedWork(await getCollection("blog"));
         {
           cases.map(({ title, focus, outcome, article }) => (
             <article class="py-5">
-              <p class="mb-2 font-mono text-xs text-muted-foreground">{focus}</p>
+              <p class="mb-2 font-mono text-xs text-muted-foreground">
+                {focus}
+              </p>
               <h3 class="text-xl font-semibold">
                 <a
                   href={`/articles/${article.id}`}
@@ -28,7 +30,10 @@ const cases = getSelectedWork(await getCollection("blog"));
                   data-track="case_study_click"
                   data-track-name={article.id}
                 >
-                  {title} <span aria-hidden="true" class="ml-2">→</span>
+                  {title}{" "}
+                  <span aria-hidden="true" class="ml-2">
+                    →
+                  </span>
                 </a>
               </h3>
               <p class="mt-2 max-w-prose leading-7">{outcome}</p>
@@ -39,7 +44,8 @@ const cases = getSelectedWork(await getCollection("blog"));
       <a
         href="/articles"
         class="inline-flex min-h-11 items-center font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-      >View all case studies →</a>
+        >View all articles →</a
+      >
     </BoxContent>
   </Box>
 </div>
