@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 
 import ArticleLayout from "@/layouts/article-layout.astro";
+import { getSelectedWork } from "@/lib/selected-work";
 import { getReadingTime } from "@/lib/utils";
 
 export const prerender = true;
@@ -9,19 +10,27 @@ export const prerender = true;
 export async function getStaticPaths() {
   const articles = await getCollection("blog", ({ data }) => !data.draft);
 
+  const selectedCases = getSelectedWork(articles);
+
   return articles.map(post => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      relatedCases: selectedCases.filter(item => item.id !== post.id).slice(0, 2),
+      contactPrompt: selectedCases.find(item => item.id === post.id)?.contactPrompt,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, relatedCases, contactPrompt } = Astro.props;
 
 const rendered = await render(post);
 const ogImage = post.data.image ?? `/og-images/articles/${post.id}.png`;
 ---
 
 <ArticleLayout
+  relatedCases={relatedCases}
+  contactPrompt={contactPrompt}
   headings={rendered.headings}
   title={post.data.title}
   transitionName={`article-title-${post.id}`}

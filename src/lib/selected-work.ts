@@ -5,12 +5,14 @@ interface CasePresentation {
   title: string;
   focus: string;
   outcome: string;
+  contactPrompt: string;
 }
 
 const casePresentations: readonly CasePresentation[] = [
   {
     id: "02-integration-engine-quickbooks",
     title: "From payments to reconciled books",
+    contactPrompt: "Building an integration that needs to recover when systems disagree?",
     focus: "Integrations · QuickBooks + Stripe",
     outcome:
       "Connected invoices, payments, deposits and fees, with recovery from inconsistent remote state.",
@@ -18,6 +20,7 @@ const casePresentations: readonly CasePresentation[] = [
   {
     id: "01-opening-api-mcp-server",
     title: "One application, REST and AI clients",
+    contactPrompt: "Opening your product to partners or AI clients without giving away broad access?",
     focus: "API design · Applied AI",
     outcome:
       "Exposed 14 existing operations through MCP with organization-scoped API keys and shared application services.",
@@ -25,6 +28,7 @@ const casePresentations: readonly CasePresentation[] = [
   {
     id: "03-rbac-support-mfa",
     title: "Authorization beyond a valid session",
+    contactPrompt: "Working through tenant boundaries, support access or MFA recovery?",
     focus: "Security · Multi-tenant SaaS",
     outcome:
       "Replaced broad member access with explicit roles, time-boxed support access and MFA recovery boundaries.",

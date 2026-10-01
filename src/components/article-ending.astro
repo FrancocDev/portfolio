@@ -1,0 +1,58 @@
+---
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxContent from "@/components/box/content.astro";
+import Pattern from "@/components/ui/pattern.astro";
+import type { getSelectedWork } from "@/lib/selected-work";
+
+interface Props {
+  relatedCases: ReturnType<typeof getSelectedWork>;
+  contactPrompt?: string;
+}
+
+const {
+  relatedCases,
+  contactPrompt = "Building a SaaS product, integration or AI-powered workflow?",
+} = Astro.props;
+const linkClass = "inline-flex min-h-11 items-center font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+---
+
+<div id="article-continuation">
+  <Pattern transitionName="article-contact-divider" />
+  <Box>
+    <BoxHeader><BoxTitle>Working on a similar problem?</BoxTitle></BoxHeader>
+    <BoxContent className="space-y-3">
+      <p class="max-w-prose leading-7">{contactPrompt}</p>
+      <a href="/contact" class={linkClass} data-track="contact_page_click">
+        Discuss your engineering challenge →
+      </a>
+    </BoxContent>
+  </Box>
+  {
+    relatedCases.length > 0 && (
+      <>
+        <Pattern transitionName="article-related-divider" />
+        <Box>
+          <BoxHeader><BoxTitle>More production decisions</BoxTitle></BoxHeader>
+          <BoxContent className="divide-y divide-border">
+            {relatedCases.map(({ title, focus, outcome, article }) => (
+              <article class="py-4 first:pt-0 last:pb-0">
+                <p class="font-mono text-xs text-muted-foreground">{focus}</p>
+                <h3 class="mt-2 text-xl font-semibold">
+                  <a
+                    href={`/articles/${article.id}`}
+                    class={linkClass}
+                    data-track="case_study_click"
+                    data-track-name={article.id}
+                  >{title} →</a>
+                </h3>
+                <p class="mt-2 max-w-prose leading-7">{outcome}</p>
+              </article>
+            ))}
+          </BoxContent>
+        </Box>
+      </>
+    )
+  }
+</div>
