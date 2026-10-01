@@ -1,0 +1,41 @@
+import type { CollectionEntry } from "astro:content";
+
+interface CasePresentation {
+  id: string;
+  title: string;
+  focus: string;
+  outcome: string;
+}
+
+const casePresentations: readonly CasePresentation[] = [
+  {
+    id: "02-integration-engine-quickbooks",
+    title: "From payments to reconciled books",
+    focus: "Integrations · QuickBooks + Stripe",
+    outcome:
+      "Connected invoices, payments, deposits and fees, with recovery from inconsistent remote state.",
+  },
+  {
+    id: "01-opening-api-mcp-server",
+    title: "One application, REST and AI clients",
+    focus: "API design · Applied AI",
+    outcome:
+      "Exposed 14 existing operations through MCP with organization-scoped API keys and shared application services.",
+  },
+  {
+    id: "03-rbac-support-mfa",
+    title: "Authorization beyond a valid session",
+    focus: "Security · Multi-tenant SaaS",
+    outcome:
+      "Replaced broad member access with explicit roles, time-boxed support access and MFA recovery boundaries.",
+  },
+];
+
+export function getSelectedWork(articles: CollectionEntry<"blog">[]) {
+  return casePresentations.flatMap(presentation => {
+    const article = articles.find(
+      entry => entry.id === presentation.id && !entry.data.draft,
+    );
+    return article ? [{ ...presentation, article }] : [];
+  });
+}

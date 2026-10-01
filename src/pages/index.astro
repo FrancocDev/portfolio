@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
 import Pattern from "@/components/ui/pattern.astro";
 import Profile from "@/components/profile.astro";
+import SelectedWork from "@/components/sections/selected-work.astro";
 import About from "@/components/sections/about.astro";
 import TechStack from "@/components/tech-stack.astro";
 import Languages from "@/components/languages.astro";
@@ -17,7 +18,11 @@ import BoxContent from "@/components/box/content.astro";
 export const prerender = true;
 ---
 
-<Layout title="Franco Carrara" schemaType="Person" preloadAvatar>
+<Layout
+  title="Franco Carrara — Full-Stack & Product Engineer"
+  schemaType="Person"
+  preloadAvatar
+>
   <Navbar />
 
   <main
@@ -28,6 +33,8 @@ export const prerender = true;
     <Profile />
     <Pattern transitionName="home-about-divider" />
     <About />
+    <Pattern transitionName="home-selected-work-divider" />
+    <SelectedWork />
     <Pattern transitionName="home-stack-divider" />
     <TechStack />
     <Pattern transitionName="home-languages-divider" />
