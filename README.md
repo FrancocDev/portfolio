@@ -85,3 +85,18 @@ Love the project? Give it a ⭐ on GitHub! Contributions are always welcome—wh
 ---
 
 Built with ❤️ using **Astro**.
+
+## LLM-readable portfolio
+
+`/llms.txt` provides a concise public-content index; `/llm.txt` serves the same
+index as a compatibility spelling. `/llms-full.txt` adds professional experience
+and published plain-Markdown articles. These endpoints are prerendered during
+`bun run build`, using the same content collections as the website. Blog drafts
+are excluded. MDX entries expose metadata and canonical links, not executable
+imports or components. Article bodies retain their Markdown and code examples, with canonical source URLs.
+The shared SEO head advertises `/llms.txt` with `rel="describedby"`.
+
+Update the existing profile/experience constants or content collections rather
+than editing generated text. No private resume service, API credentials, or
+external account content is read. These resources supplement normal HTML,
+robots.txt, and sitemaps; they do not guarantee crawler support or rankings.
