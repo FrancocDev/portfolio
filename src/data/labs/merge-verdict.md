@@ -20,8 +20,6 @@ metrics:
     value: "24,000 chars"
 ---
 
-# Merge Verdict
-
 Merge Verdict answers one question a reviewer asks before every PR: **is this safe to merge, and how hard should I look at it?**
 
 ## How it works

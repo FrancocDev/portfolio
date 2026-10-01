@@ -20,8 +20,6 @@ metrics:
     value: "20,000 chars"
 ---
 
-# Slopcheck
-
 Slopcheck tells you where a piece of writing leaks: what is unclear, what is padding, and what is asserted without evidence.
 
 ## How it works
