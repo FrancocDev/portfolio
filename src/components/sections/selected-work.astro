@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import Box from "@/components/box/index.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import BoxContent from "@/components/box/content.astro";
+import { getSelectedWork } from "@/lib/selected-work";
+
+const cases = getSelectedWork(await getCollection("blog"));
+---
+
+<div id="selected-work" class="scroll-mt-20">
+  <Box>
+    <BoxHeader><BoxTitle>Selected work</BoxTitle></BoxHeader>
+    <BoxContent className="space-y-5">
+      <p class="text-muted-foreground">
+        Production decisions behind B2B SaaS, integrations and applied AI.
+      </p>
+      <div class="divide-y divide-border border-y border-border">
+        {
+          cases.map(({ title, focus, outcome, article }) => (
+            <article class="py-5">
+              <p class="mb-2 font-mono text-xs text-muted-foreground">{focus}</p>
+              <h3 class="text-xl font-semibold">
+                <a
+                  href={`/articles/${article.id}`}
+                  class="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  data-track="case_study_click"
+                  data-track-name={article.id}
+                >
+                  {title} <span aria-hidden="true" class="ml-2">→</span>
+                </a>
+              </h3>
+              <p class="mt-2 max-w-prose leading-7">{outcome}</p>
+            </article>
+          ))
+        }
+      </div>
+      <a
+        href="/articles"
+        class="inline-flex min-h-11 items-center font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      >View all case studies →</a>
+    </BoxContent>
+  </Box>
+</div>
