@@ -20,8 +20,6 @@ metrics:
     value: "8,000 chars"
 ---
 
-# Triage Console
-
 Triage Console does the first minute of support work: who owns this message, how urgent is it, and how upset is the sender?
 
 ## How it works

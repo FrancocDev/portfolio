@@ -1,14 +1,15 @@
 ---
 interface Props {
+  as?: "h1" | "h2";
   className?: string;
   transitionName?: string;
 }
 
-const { className, transitionName } = Astro.props;
+const { as: Tag = "h2", className, transitionName }: Props = Astro.props;
 ---
 
-<h2 class:list={["text-2xl font-semibold", className]}>
+<Tag class:list={["text-2xl font-semibold", className]}>
   <span transition:name={transitionName}>
     <slot />
   </span>
-</h2>
+</Tag>
