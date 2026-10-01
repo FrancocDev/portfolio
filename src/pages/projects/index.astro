@@ -59,15 +59,19 @@ const libraryProjects = projects
 ---
 
 <PageLayout
-  description="A collection of things I've built, full-stack apps, experiments, and side projects."
-  title="My Projects"
+  description="Independent applications, side projects and open-source libraries, separate from my professional case studies."
+  title="Independent Projects"
   ogImage="/og.png"
 >
   <Pattern transitionName="page-content-start-divider" />
   <Box>
     <BoxContent>
       <p>
-        This is a collection of things I have built, ranging from production-grade applications to experimental side projects and open-source libraries. Projects are organized by category: Core projects are my main production work, Side Hustles are commercial or client-driven efforts, Hobby Projects explore new ideas and technologies, and Open Source libraries give back to the developer community.
+        Independent applications, side projects and open-source libraries.
+        These show what I explore and build outside the professional work
+        documented in my <a href="/articles" class="underline underline-offset-4">case studies</a>.
+        The categories distinguish maintained applications, side ventures,
+        hobby experiments and reusable libraries; they do not imply client employment.
       </p>
     </BoxContent>
   </Box>
@@ -77,7 +81,7 @@ const libraryProjects = projects
         <Pattern transitionName="project-category-core-divider" />
         <Box>
           <BoxHeader>
-            <BoxTitle> Built to Last </BoxTitle>
+            <BoxTitle>Maintained Applications</BoxTitle>
           </BoxHeader>
           {coreProjects.map(item => (
             <ProjectItem project={item} />

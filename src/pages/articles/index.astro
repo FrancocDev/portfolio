@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 
 import ArticleItem from "@/components/article-item.astro";
 import Box from "@/components/box/index.astro";
+import BoxContent from "@/components/box/content.astro";
 import BoxHeader from "@/components/box/header.astro";
 import BoxTitle from "@/components/box/title.astro";
 import Pattern from "@/components/ui/pattern.astro";
@@ -26,6 +27,13 @@ const articles = (await getCollection("blog", ({ data }) => !data.draft)).sort(
     <BoxHeader>
       <BoxTitle>From problem to production</BoxTitle>
     </BoxHeader>
+    <BoxContent>
+      <p>
+        Professional case studies from a production B2B SaaS: the customer
+        problems, architecture decisions and trade-offs behind integrations,
+        authorization and applied AI.
+      </p>
+    </BoxContent>
     <div
       class="flex w-full flex-col items-start justify-start divide-y divide-border"
     >
