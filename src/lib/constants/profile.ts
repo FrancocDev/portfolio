@@ -1,4 +1,4 @@
-import { calculateYearsSince } from "@/lib/utils";
+import { calculateYearsSince } from "../utils";
 import { PROFILE_TEXT } from "./profile-text";
 
 export const CAREER_START_DATE = "2022-10-01";
