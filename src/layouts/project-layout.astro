@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar/index.astro";
 import Footer from "@/components/footer.astro";
 
 import Pattern from "@/components/ui/pattern.astro";
+import ContactCta from "@/components/contact-cta.astro";
 import BackLink from "@/components/ui/back-link.astro";
 
 import Box from "@/components/box/index.astro";
@@ -120,6 +121,13 @@ const pageTitle = `${title} | ${SITE.title}`;
           </article>
         </BoxContent>
       </Box>
+
+      <Pattern transitionName="project-contact-divider" />
+      <ContactCta
+        location="project"
+        title="Need something similar?"
+        description="I build products like this end to end, from architecture to production. Happy to talk through yours."
+      />
     </main>
     <Footer />
   </div>

@@ -5,7 +5,7 @@ import { EDUCATION } from "@/lib/constants/education";
 import EducationItem from "./education-item.astro";
 ---
 
-<SectionBox title="Education" contentClassName="px-0">
+<SectionBox title="Education" id="education" contentClassName="px-0">
   {
     EDUCATION.map(education => {
       return <EducationItem education={education} />;

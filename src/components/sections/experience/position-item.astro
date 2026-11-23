@@ -12,7 +12,9 @@ interface Props {
 const { position } = Astro.props;
 ---
 
-<div>
+<div
+  class="relative group-last/entry:last:after:absolute group-last/entry:last:after:top-[20px] group-last/entry:last:after:-bottom-4 group-last/entry:last:after:left-[7px] group-last/entry:last:after:w-[3px] group-last/entry:last:after:bg-background"
+>
   <div class="block w-full text-left">
     <div class="relative z-1 mb-1 flex items-center space-x-3">
       <Code2 className="size-4 bg-background" />
@@ -30,10 +32,7 @@ const { position } = Astro.props;
   <ExpandableContent>
     <div
       class=""
-      set:html={markdownToHtml(
-        position.description,
-        "ml-7 text-sm leading-7"
-      )}
+      set:html={markdownToHtml(position.description, "ml-7 text-sm leading-7")}
     />
 
     {

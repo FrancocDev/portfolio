@@ -1,5 +1,6 @@
 ---
 import { SOCIAL_LINKS } from "@/lib/constants";
+import { PROFILE_INFO } from "@/lib/constants/profile";
 
 const isHome = Astro.url.pathname === "/";
 ---
@@ -14,6 +15,13 @@ const isHome = Astro.url.pathname === "/";
         class="font-medium text-primary underline underline-offset-4"
         >Franco Carrara</a
       > with ❤️
+      <span class="mx-1 text-foreground/40" aria-hidden="true">·</span>
+      <a
+        href={`mailto:${PROFILE_INFO.email}`}
+        class="font-medium underline underline-offset-4 hover:text-primary"
+        data-track="contact_cta_click"
+        data-track-location="footer"
+      >{PROFILE_INFO.email}</a>
     </p>
 
     <div class="flex items-center justify-center gap-4">

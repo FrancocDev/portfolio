@@ -5,7 +5,7 @@ import { EXPERIENCES } from "@/lib/constants/experience";
 import ExperienceItem from "./experience-item.astro";
 ---
 
-<SectionBox title="Experience" contentClassName="px-0">
+<SectionBox title="Experience" id="experience" contentClassName="px-0">
   {
     EXPERIENCES.map(experience => {
       return <ExperienceItem experience={experience} />;

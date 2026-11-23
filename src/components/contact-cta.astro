@@ -1,0 +1,58 @@
+---
+import Box from "@/components/box/index.astro";
+import BoxContent from "@/components/box/content.astro";
+import BoxHeader from "@/components/box/header.astro";
+import BoxTitle from "@/components/box/title.astro";
+import { PROFILE_INFO } from "@/lib/constants/profile";
+import { buttonVariants, cn } from "@/lib/utils";
+import { ArrowRight, Copy } from "lucide-react";
+
+interface Props {
+  /** Where the CTA is rendered; sent to Umami to compare conversion. */
+  location: string;
+  title?: string;
+  description?: string;
+  /** Anchor id, e.g. "contact" so the home side index can link to it. */
+  id?: string;
+  className?: string;
+}
+
+const {
+  location,
+  title = "Let's build something",
+  description = "Building a SaaS product, an integration or an AI-powered workflow? Tell me about it.",
+  id,
+  className,
+} = Astro.props;
+---
+
+<Box id={id} className={className}>
+  <BoxHeader><BoxTitle>{title}</BoxTitle></BoxHeader>
+  <BoxContent className="space-y-4">
+    <p class="max-w-prose leading-7">{description}</p>
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href="/contact"
+        class={cn(buttonVariants({ size: "sm" }), "!rounded-md")}
+        data-track="contact_cta_click"
+        data-track-location={location}
+      >
+        Get in touch
+        <ArrowRight />
+      </a>
+      <button
+        type="button"
+        class={cn(
+          buttonVariants({ size: "sm", variant: "outline" }),
+          "cursor-pointer !rounded-md"
+        )}
+        data-copy-email={PROFILE_INFO.email}
+        data-track="contact_cta_copy_email"
+        data-track-location={location}
+      >
+        <Copy />
+        <span>{PROFILE_INFO.email}</span>
+      </button>
+    </div>
+  </BoxContent>
+</Box>

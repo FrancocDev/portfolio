@@ -1,0 +1,222 @@
+{
+  "_comment": "Fallback used when the GitHub API is unreachable. Refresh with: gh api -X GET search/issues -f q=\"author:FrancocDev type:pr -user:FrancocDev\" -f per_page=100.",
+  "fetchedAt": "2026-11-23T18:40:00Z",
+  "items": [
+    {
+      "closed_at": null,
+      "created_at": "2026-11-16T22:14:31Z",
+      "html_url": "https://github.com/oblien/openship/pull/1800",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/oblien/openship",
+      "state": "open",
+      "title": "chore(catalog): move Uptime Kuma template to the v2 image",
+      "updated_at": "2026-11-16T22:14:39Z"
+    },
+    {
+      "closed_at": "2026-11-22T21:38:15Z",
+      "created_at": "2026-11-16T22:09:00Z",
+      "html_url": "https://github.com/oblien/openship/pull/1799",
+      "pull_request": {
+        "merged_at": "2026-11-22T21:38:15Z"
+      },
+      "repository_url": "https://api.github.com/repos/oblien/openship",
+      "state": "closed",
+      "title": "fix(assistant): break the API router import cycle",
+      "updated_at": "2026-11-22T21:38:15Z"
+    },
+    {
+      "closed_at": "2026-03-13T03:20:35Z",
+      "created_at": "2026-03-12T14:49:27Z",
+      "html_url": "https://github.com/reactive-resume/reactive-resume/pull/2801",
+      "pull_request": {
+        "merged_at": "2026-03-13T03:20:35Z"
+      },
+      "repository_url": "https://api.github.com/repos/reactive-resume/reactive-resume",
+      "state": "closed",
+      "title": "Make logged users able to view other public resumes",
+      "updated_at": "2026-03-13T03:20:35Z"
+    },
+    {
+      "closed_at": "2025-11-07T12:54:03Z",
+      "created_at": "2025-09-22T01:13:21Z",
+      "html_url": "https://github.com/GoHighLevel/highlevel-api-sdk/pull/4",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/GoHighLevel/highlevel-api-sdk",
+      "state": "closed",
+      "title": "Replace unexisting method with the correct one to avoid confusion",
+      "updated_at": "2025-11-07T12:54:03Z"
+    },
+    {
+      "closed_at": "2025-09-18T16:47:53Z",
+      "created_at": "2025-09-18T02:33:58Z",
+      "html_url": "https://github.com/bluewave-labs/Checkmate/pull/2957",
+      "pull_request": {
+        "merged_at": "2025-09-18T16:47:53Z"
+      },
+      "repository_url": "https://api.github.com/repos/bluewave-labs/Checkmate",
+      "state": "closed",
+      "title": "Allow jsonPath to be used along expectedValue and validate the response.",
+      "updated_at": "2025-09-18T16:47:53Z"
+    },
+    {
+      "closed_at": "2025-04-23T20:37:23Z",
+      "created_at": "2025-04-23T20:36:43Z",
+      "html_url": "https://github.com/arikchakma/maily.to/pull/191",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/arikchakma/maily.to",
+      "state": "closed",
+      "title": "Fix/merge issues",
+      "updated_at": "2025-04-23T20:37:23Z"
+    },
+    {
+      "closed_at": "2025-04-15T17:42:05Z",
+      "created_at": "2025-04-15T02:07:26Z",
+      "html_url": "https://github.com/emaforlin/ecommerce-api/pull/40",
+      "pull_request": {
+        "merged_at": "2025-04-15T17:42:05Z"
+      },
+      "repository_url": "https://api.github.com/repos/emaforlin/ecommerce-api",
+      "state": "closed",
+      "title": "Feature/refactor stripe",
+      "updated_at": "2025-04-15T17:42:06Z"
+    },
+    {
+      "closed_at": "2025-04-15T01:41:03Z",
+      "created_at": "2025-04-13T19:17:15Z",
+      "html_url": "https://github.com/emaforlin/ecommerce-api/pull/38",
+      "pull_request": {
+        "merged_at": "2025-04-15T01:41:03Z"
+      },
+      "repository_url": "https://api.github.com/repos/emaforlin/ecommerce-api",
+      "state": "closed",
+      "title": "31 checkout module",
+      "updated_at": "2025-04-15T01:41:19Z"
+    },
+    {
+      "closed_at": "2025-04-14T22:50:50Z",
+      "created_at": "2025-04-06T15:14:34Z",
+      "html_url": "https://github.com/emaforlin/ecommerce-api/pull/25",
+      "pull_request": {
+        "merged_at": "2025-04-14T22:50:50Z"
+      },
+      "repository_url": "https://api.github.com/repos/emaforlin/ecommerce-api",
+      "state": "closed",
+      "title": "19 add products endpoint",
+      "updated_at": "2025-04-14T22:50:50Z"
+    },
+    {
+      "closed_at": "2025-03-17T02:42:54Z",
+      "created_at": "2025-03-17T02:37:31Z",
+      "html_url": "https://github.com/emaforlin/ecommerce-api/pull/2",
+      "pull_request": {
+        "merged_at": "2025-03-17T02:42:54Z"
+      },
+      "repository_url": "https://api.github.com/repos/emaforlin/ecommerce-api",
+      "state": "closed",
+      "title": "Project Init",
+      "updated_at": "2025-03-17T02:42:58Z"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2024-12-02T18:30:14Z",
+      "html_url": "https://github.com/RumualdoPablo/crombieCodeAcademy/pull/10",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/RumualdoPablo/crombieCodeAcademy",
+      "state": "open",
+      "title": "Cart",
+      "updated_at": "2025-10-20T13:39:19Z"
+    },
+    {
+      "closed_at": "2024-11-27T21:42:19Z",
+      "created_at": "2024-11-27T21:09:23Z",
+      "html_url": "https://github.com/RumualdoPablo/crombieCodeAcademy/pull/4",
+      "pull_request": {
+        "merged_at": "2024-11-27T21:42:19Z"
+      },
+      "repository_url": "https://api.github.com/repos/RumualdoPablo/crombieCodeAcademy",
+      "state": "closed",
+      "title": "Page product",
+      "updated_at": "2024-11-27T21:42:19Z"
+    },
+    {
+      "closed_at": "2024-06-06T18:08:49Z",
+      "created_at": "2024-04-18T16:18:09Z",
+      "html_url": "https://github.com/nsdonato/recursostech/pull/130",
+      "pull_request": {
+        "merged_at": "2024-06-06T18:08:49Z"
+      },
+      "repository_url": "https://api.github.com/repos/nsdonato/recursostech",
+      "state": "closed",
+      "title": "feat: add SyntaxUI on components library",
+      "updated_at": "2024-06-06T18:08:55Z"
+    },
+    {
+      "closed_at": "2026-01-15T16:54:21Z",
+      "created_at": "2024-01-27T23:48:50Z",
+      "html_url": "https://github.com/Sh4yy/cloudflare-email/pull/13",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/Sh4yy/cloudflare-email",
+      "state": "closed",
+      "title": "Add deploy action",
+      "updated_at": "2026-01-15T16:54:34Z"
+    },
+    {
+      "closed_at": "2023-11-14T03:25:07Z",
+      "created_at": "2023-11-02T02:59:16Z",
+      "html_url": "https://github.com/vercel/platforms/pull/345",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/vercel/platforms",
+      "state": "closed",
+      "title": "Update dependencies",
+      "updated_at": "2023-11-14T03:25:08Z"
+    },
+    {
+      "closed_at": "2023-06-02T05:22:57Z",
+      "created_at": "2023-05-19T14:39:26Z",
+      "html_url": "https://github.com/ripienaar/free-for-dev/pull/2950",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/ripienaar/free-for-dev",
+      "state": "closed",
+      "title": "Change on BaaS",
+      "updated_at": "2023-06-02T05:22:57Z"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2021-08-07T04:56:02Z",
+      "html_url": "https://github.com/sebastiantorres86/fullstack-hy2020.github.io/pull/27",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/sebastiantorres86/fullstack-hy2020.github.io",
+      "state": "open",
+      "title": "Fix link",
+      "updated_at": "2021-08-07T04:56:02Z"
+    },
+    {
+      "closed_at": null,
+      "created_at": "2021-08-02T17:58:36Z",
+      "html_url": "https://github.com/sebastiantorres86/fullstack-hy2020.github.io/pull/25",
+      "pull_request": {
+        "merged_at": null
+      },
+      "repository_url": "https://api.github.com/repos/sebastiantorres86/fullstack-hy2020.github.io",
+      "state": "open",
+      "title": "Gramatical error",
+      "updated_at": "2021-08-02T17:58:36Z"
+    }
+  ]
+}

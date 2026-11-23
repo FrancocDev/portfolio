@@ -2,7 +2,8 @@
 import ModeToggle from "@/components/mode-toggle.astro";
 import NavLinks from "./nav-links.astro";
 import { PROFILE_INFO } from "@/lib/constants/profile";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
+import { buttonVariants, cn } from "@/lib/utils";
 
 interface Props {
   className?: string;
@@ -24,12 +25,34 @@ const { className } = Astro.props;
       <span class="text-xl font-bold">{PROFILE_INFO.logo}</span>
     </a>
 
-    <div class="hidden min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 md:flex">
-      <NavLinks className="flex-wrap gap-x-3 gap-y-2" />
+    <div class="hidden min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-2 md:flex">
+      <NavLinks className="mr-2 flex-wrap gap-x-4 gap-y-2" />
+      <button
+        type="button"
+        data-command-palette-trigger
+        aria-label="Search the site (Ctrl+K)"
+        aria-keyshortcuts="Control+K Meta+K"
+        title="Search (⌘K)"
+        data-command-palette-kbd-title
+        class={cn(
+          buttonVariants({ size: "icon", variant: "ghost" }),
+          "cursor-pointer rounded-md"
+        )}
+      >
+        <Search className="h-[1.1rem] w-[1.1rem]" />
+      </button>
       <ModeToggle />
     </div>
 
     <div class="flex items-center gap-2 md:hidden">
+      <button
+        type="button"
+        data-command-palette-trigger
+        aria-label="Search the site"
+        class="cursor-pointer p-2 text-foreground/70 transition-colors hover:text-primary"
+      >
+        <Search className="h-5 w-5" />
+      </button>
       <ModeToggle />
       <button
         id="mobile-menu-toggle"
@@ -43,6 +66,8 @@ const { className } = Astro.props;
     </div>
   </div>
 
+  <div aria-hidden="true" class="scroll-progress"></div>
+
   <div
     id="mobile-menu"
     class="screen-line-after absolute top-full left-0 z-40 hidden w-full border-b bg-background/98 px-4 py-4 md:hidden"
@@ -52,6 +77,18 @@ const { className } = Astro.props;
 </nav>
 
 <script is:inline>
+  // Show the right shortcut hint for the visitor's platform.
+  if (!window.__paletteKbdInit) {
+    window.__paletteKbdInit = true;
+    document.addEventListener("astro:page-load", () => {
+      const isMac = /mac|iphone|ipad/i.test(navigator.userAgent);
+      if (isMac) return;
+      document
+        .querySelectorAll("[data-command-palette-kbd-title]")
+        .forEach(el => el.setAttribute("title", "Search (Ctrl K)"));
+    });
+  }
+
   if (!window.__mobileMenuInit) {
     window.__mobileMenuInit = true;
     document.addEventListener("click", e => {

@@ -1,0 +1,106 @@
+---
+import { GitMerge, GitPullRequest } from "lucide-react";
+import type { OpenSourceContribution } from "@/lib/open-source/core";
+import {
+  getOpenSourceContributions,
+  OPEN_SOURCE_TTL_SECONDS,
+} from "@/lib/open-source/fetch.server";
+
+interface Props {
+  /**
+   * Pre-built list (the static fallback). Without it, this renders as the
+   * server island: it fetches GitHub live and is cached on Vercel's CDN.
+   */
+  contributions?: OpenSourceContribution[];
+}
+
+let contributions = Astro.props.contributions;
+if (!contributions) {
+  const result = await getOpenSourceContributions();
+  contributions = result.contributions;
+  // Browsers always revalidate; Vercel's CDN keeps the island for 12 hours
+  // (a short time only when GitHub failed and the snapshot was used).
+  const ttl = result.live ? OPEN_SOURCE_TTL_SECONDS : 300;
+  Astro.response.headers.set(
+    "Cache-Control",
+    "public, max-age=0, must-revalidate"
+  );
+  Astro.response.headers.set(
+    "Vercel-CDN-Cache-Control",
+    `max-age=${ttl}, stale-while-revalidate=3600`
+  );
+}
+
+const monthYear = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<ul class="divide-y divide-border border-y border-border">
+  {
+    contributions.map(contribution => (
+      <li class="flex gap-3 py-4">
+        {contribution.status === "merged" ? (
+          <GitMerge
+            className="mt-1 size-4 shrink-0 text-muted-foreground"
+            aria-hidden="true"
+          />
+        ) : (
+          <GitPullRequest
+            className="mt-1 size-4 shrink-0 text-muted-foreground"
+            aria-hidden="true"
+          />
+        )}
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-xs text-muted-foreground">
+            <a
+              href={contribution.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-foreground hover:underline"
+              data-track="open_source_repo_click"
+              data-track-name={contribution.repo}
+            >
+              {contribution.repo}
+            </a>
+            <span class="flex items-baseline gap-2">
+              {contribution.status === "open" && (
+                <span class="rounded-sm border border-border px-1.5 py-px text-[0.65rem] tracking-wide uppercase">
+                  Open
+                </span>
+              )}
+              <time datetime={contribution.date}>
+                {monthYear.format(new Date(contribution.date))}
+              </time>
+            </span>
+          </div>
+          <a
+            href={contribution.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block font-medium underline-offset-4 hover:underline"
+            data-track="open_source_pr_click"
+            data-track-name={contribution.repo}
+          >
+            {contribution.title}
+          </a>
+          {contribution.note && (
+            <p class="text-sm text-muted-foreground">{contribution.note}</p>
+          )}
+          {contribution.count > 1 && (
+            <a
+              href={contribution.allUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            >
+              {`+${contribution.count - 1} more here`}
+            </a>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

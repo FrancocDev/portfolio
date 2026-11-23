@@ -202,3 +202,33 @@ pre {
 .copy-code svg {
   @apply size-4;
 }
+
+/* Reading progress line under the navbar. CSS-only (scroll-driven
+   animations); browsers without support simply don't render it. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    z-index: 1;
+    height: 2px;
+    width: 100%;
+    background: var(--color-primary);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}

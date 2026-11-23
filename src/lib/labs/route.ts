@@ -22,6 +22,15 @@ import { LAB_ERROR_MESSAGES } from "./models";
 export interface JevRouteConfig<TInput, TResult> {
   /** Zod schema for the request payload (enforces per-lab character limits). */
   schema: z.ZodType<TInput>;
+  /**
+   * Per-IP rate limit bucket. Defaults to the shared Labs bucket; other
+   * features (e.g. site search) pass their own so they don't starve the labs.
+   */
+  rateLimit?: {
+    prefix: string;
+    maxRequests: number;
+    windowMs: number;
+  };
   /** Builds state + questions, runs Jev, and maps the answers. */
   evaluate: (input: TInput) => Promise<{
     result: TResult;
@@ -45,7 +54,11 @@ export function createJevRoute<TInput, TResult>(
       }
 
       const ip = getClientIp(request, clientAddress);
-      const limit = await checkRateLimit(ip, "labs", LABS_RATE_LIMIT);
+      const { prefix, ...limitConfig } = config.rateLimit ?? {
+        prefix: "labs",
+        ...LABS_RATE_LIMIT,
+      };
+      const limit = await checkRateLimit(ip, prefix, limitConfig);
       if (limit.limited) {
         return rateLimitResponse(limit.resetAt - Date.now());
       }
