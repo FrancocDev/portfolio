@@ -85,7 +85,7 @@ describe("LLM discovery endpoints", () => {
     );
     expect(text).toContain("## Professional experience");
     expect(text).toContain("Crombie");
-    expect(text).toContain("sole technical ownership");
+    expect(text).toContain("sole engineer");
     expect(text).toContain("A public result.");
     expect(text).toContain("[Contact](/#contact)");
     expect(text).toContain("https://francoc.dev/articles/mdx");

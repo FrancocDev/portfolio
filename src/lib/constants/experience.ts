@@ -8,17 +8,25 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Engineer",
         year: "02.2025 - Present",
         description: `
-- ♦ Took product engineering ownership of an early-stage B2B SaaS — worked directly with a US-based client as the sole developer, leading discovery, prioritization, architecture, and deployment. Stabilized critical user flows by using analytics and user-behavior evidence to prioritize the work that mattered.
-- ♦ Designed an event-driven integration engine powering **Stripe, QuickBooks, Zapier, GoHighLevel, and Karbon** on a shared event bus across billing and operational workflows — processing **$4.5M+ in annual payment volume**.
-- ♦ Helped scale core monthly recurring revenue to more than 6x its starting level through product improvements across billing, integrations, and critical user workflows.
-- ♦ Built and launched a GoHighLevel CRM integration that established a major new recurring-revenue channel within six months.
-- ♦ Opened the platform to external and AI clients through **permission-scoped API keys** and a scoped REST + OpenAPI surface, then mounted an **MCP server exposing existing operations as tools** on the same NestJS service layer, so AI agents can safely query data and execute business actions.
-- ♦ Developed and refactored scalable Next.js, NestJS, and AWS capabilities across authentication, cloud infrastructure, APIs, and third-party services, improving maintainability and enabling safer feature delivery.            `,
+- ♦ Sole engineer on an early-stage B2B SaaS (proposal-to-billing) for a US-based client — I own discovery, prioritization, architecture, implementation, and deployment, working directly with the client.
+- ♦ Grew core-platform **MRR more than 6x over 18 months** through product work on billing, integrations, and critical user flows.
+- ♦ Launched a native **GoHighLevel** integration that became a recurring-revenue channel worth **more than 8x the core platform's MRR**.
+- ♦ Designed an **event-driven integration engine** (domain events + provider listeners) powering **Stripe, QuickBooks, Xero, GoHighLevel, Karbon, Zapier, and outbound webhooks**, with idempotent sync and payment reconciliation — **$6M+ in payment volume over the last 12 months**.
+- ♦ Opened the platform to partners and **AI agents** through **permission-scoped API keys**, a REST + OpenAPI surface, and an **MCP server exposing existing operations as tools** on the same NestJS service layer, under the same permissions as REST.
+- ♦ Redesigned authorization for a multi-tenant SaaS: organization-level **RBAC**, time-boxed **Super Admin support access**, and **MFA** (TOTP, email OTP, backup codes) on **Amazon Cognito**.
+- ♦ Instrumented product analytics with **Mixpanel** (event tracking, dashboards, funnels) and used it to stabilize critical flows and prioritize the roadmap.
+            `,
         skills: [
+          "TypeScript",
           "AWS",
+          "Amazon Cognito",
           "NestJS",
           "Next.js",
+          "PostgreSQL",
+          "Prisma",
           "MCP",
+          "Mixpanel",
+          "Xero API",
           "OpenAPI",
           "QuickBooks API",
           "Zapier",
@@ -33,10 +41,10 @@ export const EXPERIENCES: Experience[] = [
         year: "08.2024 - 01.2025",
         description: `
 - ♦ Architected a custom multi-domain architecture using Next.js and GCP, allowing independent portals on shared infrastructure.
-- ♦ Automated CI/CD pipelines for containerized deployments.
-- ♦ Owned high-concurrency Nest.js services on AWS, implementing auto-scaling and action idempotency.
+- ♦ Automated CI/CD pipelines for containerized (Docker) deployments.
+- ♦ Built and operated high-concurrency NestJS services on AWS with auto-scaling and idempotent actions.
             `,
-        skills: ["AWS", "CI/CD", "GCP", "NestJS", "Next.js"],
+        skills: ["TypeScript", "AWS", "CI/CD", "Docker", "GCP", "NestJS", "Next.js"],
       },
     ],
   },
@@ -48,9 +56,10 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Developer",
         year: "10.2022 – 07.2024",
         description: `
-- ♦ Built and maintained client-facing landing pages and internal management systems with role-based authentication, operational reporting, and automated PDF generation — replacing manual workflows for **several local business clients**, with production systems still in active use today.
+- ♦ Built and maintained production landing pages and internal management systems for **local business clients**, replacing manual operational workflows.
+- ♦ Internal systems with role-based authentication, operational reporting, and automated PDF generation — still in active use today.
           `,
-        skills: ["CSS3", "HTML5", "JavaScript", "PHP"],
+        skills: ["CSS3", "HTML5", "JavaScript", "SQL"],
       },
     ],
   },

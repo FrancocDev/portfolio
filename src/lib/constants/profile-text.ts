@@ -1,6 +1,6 @@
 export const PROFILE_TEXT = {
-  role: "Full-Stack Engineer | Product Engineering & Applied AI",
+  role: "Product Engineer · Full-Stack · B2B SaaS · Payments & Integrations · APIs & MCP for AI agents",
   bannerTagline:
-    "Full Stack Developer → Product Engineer | Product-Minded | Next.js • NestJS • AWS",
+    "Product Engineer · Full-Stack · B2B SaaS · Payments & Integrations · MCP · TypeScript, NestJS, Next.js, AWS",
   displayName: "Franco Carrara",
 } as const;
