@@ -18,9 +18,9 @@ export const PROFILE_INFO = {
     return `
 I'm a **Product Engineer** with a full-stack background. I build and own **B2B SaaS** products end to end: discovery, architecture, **payments and integrations**, APIs, cloud infrastructure, and the **product metrics** that show what to build next.
 
-At Crombie I'm the **sole engineer** on an early-stage B2B SaaS for a US-based client. I grew core-platform **MRR more than 6x in 18 months**, launched a GoHighLevel integration that became a recurring-revenue channel worth **more than 8x the core platform's MRR**, and designed an event-driven integration engine behind **$6M+ in payment volume over the last 12 months**.
+At Crombie I'm the **sole engineer** on an early-stage B2B SaaS for a US-based client. Core-platform MRR grew 6x in 18 months through my work on **billing, integrations and critical user flows**. I also launched a **GoHighLevel integration** that became a recurring-revenue channel worth **more than 8x the core platform's MRR**, and designed the **event-driven integration engine** that handles $6M+ in yearly payment volume.
 
-I work mainly with TypeScript, NestJS, Next.js, React, PostgreSQL and AWS, and I open products to **AI agents** through scoped APIs and **MCP**.
+I work mainly with TypeScript, NestJS, Next.js, React, PostgreSQL and AWS, and I open products to AI agents through scoped APIs and MCP.
  `;
   },
 } as const;
