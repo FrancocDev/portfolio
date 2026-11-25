@@ -49,7 +49,7 @@ export const OPEN_SOURCE_CONFIG: OpenSourceConfig = {
   username: "FrancocDev",
   excludeRepos: ["RumualdoPablo/crombieCodeAcademy", "nsdonato/recursostech"],
   notes: {},
-  limit: 5,
+  limit: 3,
 };
 
 /** GitHub search query: every PR by the user outside their own repositories. */
