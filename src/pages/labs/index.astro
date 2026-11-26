@@ -13,6 +13,7 @@ export const prerender = true;
 <PageLayout
   title="Labs"
   description="Small, working experiments in applied AI and developer tooling."
+  noIndex={orderedLabs.every(lab => lab.data.status === "building")}
 >
   <Box>
     <BoxContent>

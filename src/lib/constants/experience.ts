@@ -8,9 +8,9 @@ export const EXPERIENCES: Experience[] = [
         title: "Full-Stack Engineer",
         year: "02.2025 - Present",
         description: `
-- ♦ Took product engineering ownership of an early-stage B2B SaaS — worked directly with a US-based client as the sole developer, leading discovery, prioritization, architecture, and deployment. Stabilized critical user flows by using analytics and user-behavior evidence to prioritize the work that mattered.
+- ♦ Took product engineering ownership of a proposal-to-billing SaaS for accounting firms — sole developer with a US-based client, leading discovery, prioritization, architecture, and deployment. Stabilized critical user flows by using analytics and user-behavior evidence to prioritize the work that mattered.
 - ♦ Designed an event-driven integration engine powering **Stripe, QuickBooks, Zapier, GoHighLevel, and Karbon** on a shared event bus across billing and operational workflows — processing **$4.5M+ in annual payment volume**.
-- ♦ Helped scale core monthly recurring revenue to more than 6x its starting level through product improvements across billing, integrations, and critical user workflows.
+- ♦ From February 2025 to October 2026, helped grow the product from 6 organizations to more than 100. Core monthly recurring revenue grew to more than 6x its starting level.
 - ♦ Built and launched a GoHighLevel CRM integration that established a major new recurring-revenue channel within six months.
 - ♦ Opened the platform to external and AI clients through **permission-scoped API keys** and a scoped REST + OpenAPI surface, then mounted an **MCP server exposing existing operations as tools** on the same NestJS service layer, so AI agents can safely query data and execute business actions.
 - ♦ Developed and refactored scalable Next.js, NestJS, and AWS capabilities across authentication, cloud infrastructure, APIs, and third-party services, improving maintainability and enabling safer feature delivery.            `,

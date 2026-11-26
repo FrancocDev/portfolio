@@ -2,7 +2,7 @@ export const SITE = {
   pageType: "website",
   author: "Franco Carrara",
   profile: "https://francoc.dev",
-  desc: "Full-Stack Engineer taking products from architecture to customer impact — TypeScript, Next.js, NestJS, AWS, and applied AI.",
+  desc: "Full-Stack and Product Engineer with sole technical ownership of a proposal-to-billing SaaS for accounting firms. Next.js, NestJS, AWS, and scoped integrations.",
   title: "Franco Carrara",
   ogImage: "/og.png",
   siteName: "Franco Carrara",

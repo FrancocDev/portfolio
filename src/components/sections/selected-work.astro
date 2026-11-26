@@ -18,7 +18,7 @@ const cases = getSelectedWork(await getCollection("blog"));
       </p>
       <div class="divide-y divide-border border-y border-border">
         {
-          cases.map(({ title, focus, outcome, article }) => (
+          cases.map(({ title, focus, outcome, article, anchors = [] }) => (
             <article class="py-5">
               <p class="mb-2 font-mono text-xs text-muted-foreground">
                 {focus}
@@ -37,6 +37,24 @@ const cases = getSelectedWork(await getCollection("blog"));
                 </a>
               </h3>
               <p class="mt-2 max-w-prose leading-7">{outcome}</p>
+              {anchors.some(anchor => anchor.onCard) && (
+                <ul class="mt-3 flex flex-col gap-1">
+                  {anchors
+                    .filter(anchor => anchor.onCard)
+                    .map(anchor => (
+                      <li>
+                        <a
+                          href={`/articles/${article.id}#${anchor.id}`}
+                          class="text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                          data-track="case_study_click"
+                          data-track-name={`${article.id}#${anchor.id}`}
+                        >
+                          {anchor.title}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              )}
             </article>
           ))
         }

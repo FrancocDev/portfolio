@@ -27,6 +27,7 @@ async function resources() {
     getCollection("projects"),
     getCollection("labs"),
   ]);
+  const listedLabs = labs.filter(item => item.data.status !== "building");
   return {
     Articles: articles.map(
       (item): Resource => ({
@@ -44,7 +45,7 @@ async function resources() {
         path: `/projects/${item.id}`,
       })
     ),
-    Labs: labs.map(
+    Labs: listedLabs.map(
       (item): Resource => ({
         title: item.data.name,
         description: `${item.data.description} Status: ${item.data.status}.`,

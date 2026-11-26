@@ -183,7 +183,7 @@ async function generateOgImage(
         createElement(
           "div",
           { style: { fontSize: "24px", fontWeight: 400, color: "#52525b" } },
-          "Product Engineering & Applied AI"
+          "Full-Stack & Product Engineer"
         ),
         createElement(
           "div",

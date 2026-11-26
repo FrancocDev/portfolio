@@ -26,6 +26,7 @@ const { Content } = await render(lab);
   title={lab.data.name}
   description={lab.data.description}
   backLink="/labs"
+  noIndex={lab.data.status === "building"}
 >
   <Box>
     <BoxHeader>

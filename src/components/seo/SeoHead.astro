@@ -15,6 +15,7 @@ export interface Props {
   dateModified?: Date;
   category?: string;
   preloadAvatar?: boolean;
+  noIndex?: boolean;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   dateModified,
   category,
   preloadAvatar = false,
+  noIndex = false,
 } = Astro.props;
 
 // Pre-compute optimized avatar URL for preload hint (LCP optimization).
@@ -55,6 +57,7 @@ const avatarAvif = preloadAvatar
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="author" content={author} />
+{noIndex && <meta name="robots" content="noindex, follow" />}
 {
   keywords && keywords.length > 0 && (
     <meta name="keywords" content={keywords.join(", ")} />

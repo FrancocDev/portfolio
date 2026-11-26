@@ -40,6 +40,7 @@ export interface Props {
   keywords?: string[];
   category?: string;
   preloadAvatar?: boolean;
+  noIndex?: boolean;
 }
 
 const {
@@ -56,6 +57,7 @@ const {
   keywords,
   category,
   preloadAvatar = false,
+  noIndex = false,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage ?? SITE.ogImage, Astro.site).toString();
@@ -73,7 +75,12 @@ function buildStructuredData() {
         name: author,
         url: profile,
         sameAs: Object.values(SOCIAL_URLS),
-        jobTitle: "Full-Stack Engineer",
+        jobTitle: "Full-Stack & Product Engineer",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Santa Fe",
+          addressCountry: "AR",
+        },
         worksFor: {
           "@type": "Organization",
           name: "Crombie",
@@ -85,7 +92,14 @@ function buildStructuredData() {
         ...base,
         "@type": "BlogPosting",
         headline: title,
+        description,
         image: socialImageURL,
+        mainEntityOfPage: String(canonicalURL),
+        publisher: {
+          "@type": "Person",
+          name: author,
+          url: profile,
+        },
         author: [
           {
             "@type": "Person",
@@ -152,6 +166,7 @@ const structuredData = buildStructuredData();
       dateModified={dateModified}
       category={category}
       preloadAvatar={preloadAvatar}
+      noIndex={noIndex}
     />
 
     <ClientRouter />
