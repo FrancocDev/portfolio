@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-Disallow: /rss.xml
 Disallow: /_umami/
 
 Sitemap: https://francoc.dev/sitemap-index.xml

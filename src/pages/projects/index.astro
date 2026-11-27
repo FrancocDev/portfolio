@@ -13,9 +13,9 @@ import ProjectItem from "@/components/sections/projects/project-item.astro";
 export const prerender = true;
 
 const projects = await getCollection("projects");
-const labs = (await getCollection("labs")).sort((a, b) =>
-  a.data.name.localeCompare(b.data.name),
-);
+const labs = (await getCollection("labs"))
+  .filter(lab => lab.data.status !== "building")
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
 
 function monthsOld(date: Date) {
   const now = new Date();

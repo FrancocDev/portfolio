@@ -34,7 +34,9 @@ export default defineConfig({
     mdx(),
     ogImages(),
     sitemap({
-      filter: page => page !== 'https://francoc.dev/api/chat',
+      filter: page =>
+        page !== 'https://francoc.dev/api/chat' &&
+        !page.includes('/labs'),
     }),
   ],
   build: {

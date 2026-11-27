@@ -1,11 +1,18 @@
 import type { CollectionEntry } from "astro:content";
 
+interface CaseAnchor {
+  id: string;
+  title: string;
+  onCard?: boolean;
+}
+
 interface CasePresentation {
   id: string;
   title: string;
   focus: string;
   outcome: string;
   contactPrompt: string;
+  anchors?: readonly CaseAnchor[];
 }
 
 const casePresentations: readonly CasePresentation[] = [
@@ -16,6 +23,18 @@ const casePresentations: readonly CasePresentation[] = [
     focus: "Integrations · QuickBooks + Stripe",
     outcome:
       "Connected invoices, payments, deposits and fees, with recovery from inconsistent remote state.",
+    anchors: [
+      { id: "the-end-to-end-flow", title: "The End-to-End Flow", onCard: true },
+      {
+        id: "what-quickbooks-taught-me-about-integration-boundaries",
+        title: "What QuickBooks Taught Me About Integration Boundaries",
+      },
+      {
+        id: "building-the-event-driven-integration-engine",
+        title: "Building the Event-Driven Integration Engine",
+        onCard: true,
+      },
+    ],
   },
   {
     id: "01-opening-api-mcp-server",

@@ -24,6 +24,7 @@ interface Props {
     | "BlogPosting"
     | "CreativeWork"
     | "CollectionPage";
+  noIndex?: boolean;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   backLink,
   ogImage,
   schemaType = "CollectionPage",
+  noIndex = false,
 } = Astro.props;
 
 const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
@@ -42,6 +44,7 @@ const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
   description={description}
   ogImage={ogImage}
   schemaType={schemaType}
+  noIndex={noIndex}
 >
   <div class="flex min-h-screen flex-col">
     <Navbar />

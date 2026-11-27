@@ -22,6 +22,7 @@ import ArticleViews from "@/components/article-views.astro";
 interface Props {
   relatedCases?: ReturnType<typeof getSelectedWork>;
   contactPrompt?: string;
+  anchors?: NonNullable<ReturnType<typeof getSelectedWork>[number]["anchors"]>;
   title: string;
   readTime: string;
   date: Date;
@@ -37,6 +38,7 @@ interface Props {
 const {
   relatedCases = [],
   contactPrompt,
+  anchors = [],
   title,
   readTime,
   description,
@@ -102,6 +104,25 @@ const articlePath = Astro.url.pathname;
             >{capitalizeFirstLetter(title)}</BoxTitle
           >
         </BoxHeader>
+
+        {
+          anchors.length > 0 && (
+            <BoxContent>
+              <ul class="flex flex-col gap-1">
+                {anchors.map(anchor => (
+                  <li>
+                    <a
+                      href={`#${anchor.id}`}
+                      class="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    >
+                      {anchor.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </BoxContent>
+          )
+        }
 
         <Pattern transitionName="article-header-divider" />
       </Box>

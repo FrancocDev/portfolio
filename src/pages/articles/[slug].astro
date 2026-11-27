@@ -18,11 +18,12 @@ export async function getStaticPaths() {
       post,
       relatedCases: selectedCases.filter(item => item.id !== post.id).slice(0, 2),
       contactPrompt: selectedCases.find(item => item.id === post.id)?.contactPrompt,
+      anchors: selectedCases.find(item => item.id === post.id)?.anchors ?? [],
     },
   }));
 }
 
-const { post, relatedCases, contactPrompt } = Astro.props;
+const { post, relatedCases, contactPrompt, anchors } = Astro.props;
 
 const rendered = await render(post);
 const ogImage = post.data.image ?? `/og-images/articles/${post.id}.png`;
@@ -31,6 +32,7 @@ const ogImage = post.data.image ?? `/og-images/articles/${post.id}.png`;
 <ArticleLayout
   relatedCases={relatedCases}
   contactPrompt={contactPrompt}
+  anchors={anchors}
   headings={rendered.headings}
   title={post.data.title}
   transitionName={`article-title-${post.id}`}
