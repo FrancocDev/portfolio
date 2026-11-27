@@ -10,6 +10,9 @@ import mdx from "@astrojs/mdx";
 
 import ogImages from "./src/integrations/og-images";
 
+const ssrNoExternal = ["@francocdev/ai-chat-widget", "react-syntax-highlighter"];
+const ssrExternal = ["@babel/runtime", "highlight.js"];
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://francoc.dev',
@@ -60,11 +63,18 @@ export default defineConfig({
       },
     ],
     ssr: {
-      noExternal: [
-        "@francocdev/ai-chat-widget",
-        "react-syntax-highlighter",
-      ],
-      external: ["@babel/runtime", "highlight.js"],
+      noExternal: ssrNoExternal,
+      external: ssrExternal,
+    },
+    // Astro 7 prerenders static routes in a separate Vite environment that
+    // does not inherit `vite.ssr`, so repeat the resolve rules there.
+    environments: {
+      prerender: {
+        resolve: {
+          noExternal: ssrNoExternal,
+          external: ssrExternal,
+        },
+      },
     },
   },
 });

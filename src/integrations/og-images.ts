@@ -98,6 +98,7 @@ async function generateOgImage(
         style: {
           display: "flex",
           flexDirection: "column",
+          boxSizing: "border-box",
           width: "1200px",
           height: "630px",
           backgroundColor: "#09090b",
@@ -207,6 +208,7 @@ async function generateLinkedInBanner(rootDir: string): Promise<Buffer> {
         style: {
           display: "flex",
           flexDirection: "column",
+          boxSizing: "border-box",
           width: "1584px",
           height: "396px",
           backgroundColor: "#09090b",
