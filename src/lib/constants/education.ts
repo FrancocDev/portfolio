@@ -3,7 +3,7 @@ import type { Education } from "../types";
 export const EDUCATION: Education[] = [
   {
     title:
-      "University Technical Degree in Applied Computing — Multimedia & Web Design",
+      "University Technical Degree in Applied Computing for Multimedia & Web Design",
     institution:
       "Universidad Nacional del Litoral (UNL) — Facultad de Ingeniería y Ciencias Hídricas (FICH), Argentina",
     year: "03.2026 - Present",
@@ -21,13 +21,13 @@ export const EDUCATION: Education[] = [
     ],
   },
   {
-    title: "Computer Engineering",
+    title: "Computer Engineering — first two years completed",
     institution:
       "Universidad Nacional del Litoral (UNL) — Facultad de Ingeniería y Ciencias Hídricas (FICH), Argentina",
     year: "03.2023 - 12.2025",
     description: `
 - ♦ Built foundations in software engineering, programming, algorithms, data structures, relational databases, networking, and software architecture.
-- ♦ Transitioned to a more practice-oriented program aligned with my professional development and career goals.
+- ♦ Completed the first two years of the program, then moved to a more practice-oriented degree aligned with my career goals.
     `,
     skills: [
       "Algorithms",

@@ -21,15 +21,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Fetch PDF URL from rxresume
-        id: fetch_url
+      - name: Download PDF from rxresume
         run: |
           set -euo pipefail
 
           START_TIME=$(date +%s)
-          MAX_TOTAL_SECONDS=30
+          MAX_TOTAL_SECONDS=60
           MAX_RETRIES=5
           API_URL="${{ secrets.RXRESUME_BASE_URL }}/api/openapi/resumes/${{ secrets.RXRESUME_RESUME_ID }}/pdf"
+          TMP_FILE="$(mktemp)"
 
           for ((i=0; i<=MAX_RETRIES; i++)); do
             ELAPSED=$(( $(date +%s) - START_TIME ))
@@ -39,26 +39,26 @@ jobs:
             fi
 
             echo "→ Attempt $((i+1))/$((MAX_RETRIES+1)) — calling rxresume API..."
-            RESPONSE=$(curl -s -w "\n%{http_code}" \
+            HTTP_CODE=$(curl -sL -o "$TMP_FILE" -w "%{http_code}" \
               --max-time "$((MAX_TOTAL_SECONDS - ELAPSED))" \
               -H "x-api-key: ${{ secrets.RXRESUME_API_KEY }}" \
               "$API_URL" || true)
-
-            HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
-            BODY=$(echo "$RESPONSE" | head -n -1)
-
             echo "HTTP status: $HTTP_CODE"
-            echo "Response: $BODY"
 
             if [ "$HTTP_CODE" = "200" ]; then
-              PDF_URL=$(echo "$BODY" | python3 -c "import sys,json; print(json.load(sys.stdin)['url'])")
-              if [ -n "$PDF_URL" ]; then
-                echo "✅ PDF URL obtained after $((i+1)) attempt(s)"
-                echo "pdf_url=$PDF_URL" >> "$GITHUB_OUTPUT"
+              # The API now returns the PDF itself; older versions returned JSON with a "url" field.
+              if head -c 5 "$TMP_FILE" | grep -q '%PDF-'; then
+                mv "$TMP_FILE" public/franco-carrara-resume.pdf
+                echo "✅ PDF downloaded ($(wc -c < public/franco-carrara-resume.pdf) bytes)"
                 exit 0
-              else
-                echo "⚠️ HTTP 200 but no 'url' field"
               fi
+              PDF_URL=$(python3 -c "import sys,json; print(json.load(open(sys.argv[1])).get('url',''))" "$TMP_FILE" 2>/dev/null || true)
+              if [ -n "$PDF_URL" ] && curl -sL -f -o public/franco-carrara-resume.pdf "$PDF_URL" \
+                && head -c 5 public/franco-carrara-resume.pdf | grep -q '%PDF-'; then
+                echo "✅ PDF downloaded via URL ($(wc -c < public/franco-carrara-resume.pdf) bytes)"
+                exit 0
+              fi
+              echo "⚠️ HTTP 200 but response was neither a PDF nor JSON with a usable 'url'"
             else
               echo "⚠️ rxresume returned HTTP $HTTP_CODE"
             fi
@@ -70,14 +70,8 @@ jobs:
             fi
           done
 
-          echo "❌ All retries exhausted or total time exceeded 30s"
+          echo "❌ All retries exhausted"
           exit 1
-
-      - name: Download PDF
-        run: |
-          curl -L -f -o public/franco-carrara-resume.pdf "${{ steps.fetch_url.outputs.pdf_url }}"
-          SIZE=$(wc -c < public/franco-carrara-resume.pdf)
-          echo "✅ PDF downloaded ($SIZE bytes)"
 
       - name: Commit and push if changed
         run: |

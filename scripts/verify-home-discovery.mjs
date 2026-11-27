@@ -9,11 +9,19 @@ assert.match(html, /<title>[^<]*Full-Stack[^<]*Product Engineer/);
 const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
 assert.ok(main, "Home main content must exist");
 const headings = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(
-  ([, heading]) => heading.replace(/<[^>]*>/g, "").trim(),
+  ([, heading]) => heading.replace(/<[^>]*>/g, "").replace(/&#39;/g, "'").trim(),
 );
-assert.deepEqual(headings, ["About", "Experience", "Selected work", "Languages", "Stack", "Education"]);
+assert.deepEqual(headings, ["About", "Experience", "Selected work", "Open source contributions", "Languages", "Stack", "Education", "Let's build something"]);
 assert.ok(main.indexOf("<h1") < main.indexOf("<h2"), "Profile must precede the sections");
-assert.doesNotMatch(main, /href="#selected-work"|View case studies|Get in touch/);
+// Restrained home: no hero CTAs. The only "Get in touch" is the closing contact
+// section after Education.
+assert.doesNotMatch(main, /href="#selected-work"|View case studies/);
+assert.equal(main.match(/Get in touch/g)?.length ?? 0, 1, "Home has one closing contact CTA");
+assert.ok(
+  main.indexOf("Get in touch") > main.indexOf(">Education<"),
+  "The contact CTA must close the page, not lead it",
+);
+assert.match(main, /<section id="contact"/);
 assert.doesNotMatch(main, /href="\/labs"/);
 assert.match(main, /href="\/contact"[^>]*>\s*Contact me/);
 assert.match(main, /I build reliable SaaS products, integrations, and AI-powered tools\./);
@@ -31,4 +39,4 @@ for (const href of links) {
 }
 assert.match(main, /<a\b[^>]*href="[^"]+"[^>]*data-track="resume_view"[^>]*>\s*View/);
 assert.match(main, /<button\b[^>]*id="download-resume-btn"/);
-process.stdout.write("Verified restrained home, complete section order, retained contact/resume and three built article destinations.\n");
+process.stdout.write("Verified restrained home, complete section order, closing contact CTA, retained contact/resume and three built article destinations.\n");

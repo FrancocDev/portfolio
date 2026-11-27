@@ -7,7 +7,7 @@ export const PROFILE_INFO = {
   ...PROFILE_TEXT,
   logo: "Franco Carrara",
   slogan:
-    "Proposal-to-billing products, from architecture to customer impact.",
+    "From commit to customer impact — with code, AI, and product thinking.",
   displayName: "Franco Carrara",
   email: "me@francoc.dev",
   resumeUrl: "https://rxresu.me/francocdev/franco-carrara-full-stack-engineer",
@@ -16,9 +16,11 @@ export const PROFILE_INFO = {
   },
   get about() {
     return `
-I'm a **Full-Stack Engineer** and **Product Engineer** based in Santa Fe, Argentina, working remotely with US clients. Since February 2025 I have had **sole technical ownership** of a proposal-to-billing SaaS for accounting firms at Crombie. From February 2025 to October 2026 the product grew from **6 organizations to more than 100**, and core **MRR grew to more than 6x** its starting level. A **GoHighLevel CRM integration** opened a major new recurring-revenue channel.
+I'm a **Product Engineer** with a full-stack background. I build and own **B2B SaaS** products end to end: discovery, architecture, **payments and integrations**, APIs, cloud infrastructure, and the **product metrics** that show what to build next.
 
-I work across TypeScript, Next.js, NestJS, AWS, APIs and integrations, and I use AI in the workflow when it helps ship **reliable production software**.
+At Crombie I'm the **sole engineer** on an early-stage B2B SaaS for a US-based client. Core-platform MRR grew 6x in 18 months through my work on **billing, integrations and critical user flows**. I also launched a **GoHighLevel integration** that became a recurring-revenue channel worth **more than 8x the core platform's MRR**, and designed the **event-driven integration engine** that handles $6M+ in yearly payment volume.
+
+I work mainly with TypeScript, NestJS, Next.js, React, PostgreSQL and AWS, and I open products to AI agents through scoped APIs and MCP.
  `;
   },
 } as const;

@@ -183,7 +183,7 @@ async function generateOgImage(
         createElement(
           "div",
           { style: { fontSize: "24px", fontWeight: 400, color: "#52525b" } },
-          "Full-Stack & Product Engineer"
+          "Product Engineer · B2B SaaS · Payments & Integrations"
         ),
         createElement(
           "div",

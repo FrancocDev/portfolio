@@ -1,4 +1,4 @@
-import { memo, useState, useEffect } from "react";
+import { memo, startTransition, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
   ChatWidget,
@@ -46,7 +46,9 @@ function ChatWidgetRootComponent() {
     const check = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        setIsDark(document.documentElement.classList.contains("dark"));
+        const dark = document.documentElement.classList.contains("dark");
+        // Re-theming the widget is not urgent; don't block the theme click.
+        startTransition(() => setIsDark(dark));
       });
     };
     check();
@@ -61,6 +63,13 @@ function ChatWidgetRootComponent() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
+  }, []);
+
+  // Lets other UI (e.g. the command palette) open the assistant.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener("chat-widget:open", open);
+    return () => window.removeEventListener("chat-widget:open", open);
   }, []);
 
   const theme = isDark ? darkTheme : lightTheme;

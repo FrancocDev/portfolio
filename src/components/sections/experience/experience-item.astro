@@ -9,9 +9,16 @@ interface Props {
 const { experience } = Astro.props;
 ---
 
-<div class="space-y-4 p-4 not-last:border-b">
+<!--
+  One continuous timeline: each entry draws its own segment of the rail at the
+  same x as the dots/icons (28px), so entries join into a single line. The
+  last icon of the last entry masks the rail below it, so the line ends there.
+-->
+<div
+  class="group/entry relative space-y-4 p-4 before:absolute before:top-0 before:bottom-0 before:left-[28px] before:w-px before:bg-border first:before:top-[30px] last:before:bottom-4"
+>
   <div class="flex items-center space-x-4 px-2">
-    <span class="size-2 rounded-full bg-foreground/60"></span>
+    <span class="relative z-1 size-2 shrink-0 rounded-full bg-foreground ring-4 ring-background"></span>
 
     <h3 class="text-xl font-black">
       {experience.company}
@@ -19,7 +26,7 @@ const { experience } = Astro.props;
   </div>
 
   <div
-    class="relative space-y-4 pl-1 before:absolute before:left-3 before:h-full before:w-px before:bg-border"
+    class="relative space-y-4 pl-1"
   >
     {
       experience.positions.map((position) => {

@@ -1,0 +1,21 @@
+<script>
+  // Delegated handler for any element with data-copy-email (CTAs, footer).
+  // Registered once; survives view transitions because it lives on document.
+  if (!window.__copyEmailInit) {
+    window.__copyEmailInit = true;
+    document.addEventListener("click", async event => {
+      const target = (event.target as Element | null)?.closest<HTMLElement>(
+        "[data-copy-email]"
+      );
+      const email = target?.dataset.copyEmail;
+      if (!email) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(email);
+        window.__toast?.("Email copied to clipboard", "success");
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

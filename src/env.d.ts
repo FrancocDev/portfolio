@@ -10,5 +10,6 @@ interface Window {
     duration?: number
   ) => void;
   __profileDownloadInit?: boolean;
+  __copyEmailInit?: boolean;
   __umamiTrackingInit?: boolean;
 }

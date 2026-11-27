@@ -1,0 +1,134 @@
+---
+import { HOME_SECTIONS } from "@/lib/constants/home-sections";
+---
+
+<!--
+  Section rail for wide screens. The page column is max-w-3xl (48rem), so the
+  rail sits in the left gutter and only appears from xl (1280px) upward.
+-->
+<nav
+  id="side-index"
+  aria-label="On this page"
+  class="fixed top-1/2 z-40 hidden -translate-y-1/2 xl:block"
+  style="left: max(1rem, calc(50% - 24rem - 11rem)); width: 9rem;"
+>
+  <ol class="flex flex-col gap-2.5">
+    {
+      HOME_SECTIONS.map(section => (
+        <li>
+          <a
+            href={`#${section.id}`}
+            data-side-index-link={section.id}
+            class="group flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground aria-[current=true]:text-foreground"
+            data-track="side_index_click"
+            data-track-name={section.id}
+          >
+            <span
+              aria-hidden="true"
+              class="h-px w-3 bg-current transition-[width] duration-200 group-hover:w-5 group-aria-[current=true]:w-6"
+            />
+            <span>{section.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  let cleanup: (() => void) | null = null;
+
+  function initSideIndex() {
+    cleanup?.();
+    cleanup = null;
+
+    const rail = document.getElementById("side-index");
+    if (!rail) return;
+
+    const links = new Map<string, HTMLAnchorElement>();
+    rail
+      .querySelectorAll<HTMLAnchorElement>("[data-side-index-link]")
+      .forEach(link => links.set(link.dataset.sideIndexLink ?? "", link));
+
+    const sections = [...links.keys()]
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    // Below the sticky navbar: a section is "current" once its top passes this line.
+    const READING_LINE = 120;
+    // Set when a rail link is clicked so the target wins even if the page
+    // can't scroll far enough to bring it to the reading line.
+    let pinned: string | null = null;
+    let frame = 0;
+
+    const setActive = (id: string | undefined) => {
+      links.forEach((link, key) => {
+        if (key === id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    const update = () => {
+      frame = 0;
+      if (pinned) {
+        setActive(pinned);
+        return;
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      const passed = sections.filter(
+        section => section.getBoundingClientRect().top <= READING_LINE
+      );
+      if (atBottom) {
+        // Short sections at the end never reach the reading line: pick the
+        // last one whose heading is on screen.
+        const visible = sections.filter(
+          section => section.getBoundingClientRect().top < window.innerHeight * 0.8
+        );
+        setActive(visible.at(-1)?.id);
+        return;
+      }
+      setActive(passed.at(-1)?.id);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const onUserScroll = () => {
+      pinned = null;
+    };
+    const onClick = (event: Event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>(
+        "[data-side-index-link]"
+      );
+      if (link) {
+        pinned = link.dataset.sideIndexLink ?? null;
+        setActive(pinned ?? undefined);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onUserScroll, { passive: true });
+    window.addEventListener("touchmove", onUserScroll, { passive: true });
+    window.addEventListener("keydown", onUserScroll);
+    rail.addEventListener("click", onClick);
+    update();
+
+    cleanup = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onUserScroll);
+      window.removeEventListener("touchmove", onUserScroll);
+      window.removeEventListener("keydown", onUserScroll);
+      rail.removeEventListener("click", onClick);
+    };
+  }
+
+  document.addEventListener("astro:page-load", initSideIndex);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

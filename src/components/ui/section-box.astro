@@ -7,12 +7,14 @@ import BoxContent from "@/components/box/content.astro";
 interface Props {
   title: string;
   contentClassName?: string;
+  /** Anchor id used by the home side index and deep links (e.g. /#experience). */
+  id?: string;
 }
 
-const { title, contentClassName } = Astro.props;
+const { title, contentClassName, id } = Astro.props;
 ---
 
-<Box>
+<Box id={id}>
   <BoxHeader>
     <BoxTitle>{title}</BoxTitle>
   </BoxHeader>

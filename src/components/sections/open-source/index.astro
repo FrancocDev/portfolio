@@ -1,0 +1,29 @@
+---
+import SectionBox from "@/components/ui/section-box.astro";
+import OpenSourceList from "./list.astro";
+import { getSnapshotContributions } from "@/lib/open-source/fetch.server";
+import { githubSearchUrl, OPEN_SOURCE_CONFIG } from "@/lib/open-source/core";
+
+// The home page is static; the list is a server island so it stays fresh
+// (cached 12 h on Vercel's CDN). The committed snapshot renders in the HTML
+// until the island arrives, so there is no empty state or layout jump.
+const fallback = getSnapshotContributions();
+---
+
+<SectionBox title="Open source contributions" id="open-source">
+  <p class="mb-4 text-muted-foreground">
+    Recent pull requests to other people's projects, merged or in review.
+  </p>
+  <OpenSourceList server:defer>
+    <OpenSourceList slot="fallback" contributions={fallback} />
+  </OpenSourceList>
+  <a
+    href={githubSearchUrl(OPEN_SOURCE_CONFIG.username)}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-4 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+    data-track="open_source_all_click"
+  >
+    All pull requests on GitHub →
+  </a>
+</SectionBox>

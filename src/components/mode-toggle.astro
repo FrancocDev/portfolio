@@ -3,29 +3,32 @@ import { Moon, Sun } from "lucide-react";
 import { cn, buttonVariants } from "@/lib/utils";
 ---
 
+<!-- Rendered twice (desktop + mobile navbar), so no id: ids must be unique. -->
 <button
-  id="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle theme"
   class={cn(
     buttonVariants({ size: "icon", variant: "ghost" }),
     "cursor-pointer rounded-md"
   )}
 >
   <Sun
-    id="sun-icon"
     className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
   />
   <Moon
-    id="moon-icon"
     className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
   />
-  <span class="sr-only">Toggle theme</span>
 </button>
 <script is:inline>
   // ASTRO-FIX-2026-05-24: wrapped in IIFE to prevent redeclaration on view transitions
   (function () {
     // Check for theme preference in localStorage or system preference
     const getThemePreference = () => {
-      if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+      if (
+        typeof localStorage !== "undefined" &&
+        localStorage.getItem("theme")
+      ) {
         return localStorage.getItem("theme");
       }
       return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -49,23 +52,36 @@ import { cn, buttonVariants } from "@/lib/utils";
 
     if (!window.__modeToggleInit) {
       window.__modeToggleInit = true;
-      document.addEventListener("astro:page-load", () => {
-        const toggleButton = document.getElementById("theme-toggle");
-        if (!toggleButton || toggleButton.dataset.trackingInit) return;
-        toggleButton.dataset.trackingInit = "true";
 
-        // Toggle theme function
-        const toggleMode = () => {
-          const isDarkMode = document.documentElement.classList.contains("dark");
-          const newTheme = isDarkMode ? "light" : "dark";
-          setThemeAppearance(newTheme);
-          requestIdleCallback?.(() => {
-            window.umami?.track("theme_toggle", { theme: newTheme });
-          });
-        };
+      const toggleMode = () => {
+        const isDarkMode = document.documentElement.classList.contains("dark");
+        const newTheme = isDarkMode ? "light" : "dark";
+        // Skip every color transition during the switch: animating the
+        // whole page at once is what made this click slow (INP).
+        const freeze = document.createElement("style");
+        freeze.textContent =
+          ":not([data-theme-toggle] *),::before,::after{transition:none!important}";
+        // Restyling the whole page is the expensive part, so let the browser
+        // paint the click first and switch the theme right after (INP only
+        // measures until that next paint).
+        requestAnimationFrame(() =>
+          setTimeout(() => {
+            document.head.appendChild(freeze);
+            setThemeAppearance(newTheme);
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => freeze.remove())
+            );
+          })
+        );
+        requestIdleCallback?.(() => {
+          window.umami?.track("theme_toggle", { theme: newTheme });
+        });
+      };
 
-        // Add click event listener
-        toggleButton.addEventListener("click", toggleMode);
+      // One delegated listener covers every toggle (desktop and mobile) and
+      // survives view transitions without re-binding.
+      document.addEventListener("click", event => {
+        if (event.target?.closest?.("[data-theme-toggle]")) toggleMode();
       });
     }
   })();

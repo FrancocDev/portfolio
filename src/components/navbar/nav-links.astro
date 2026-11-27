@@ -28,7 +28,9 @@ const isActive = (path: string) => {
       <a
         href={link.href}
         class={cn(
-          "group relative flex flex-col items-center justify-center text-xs font-medium text-foreground/70 duration-150 hover:text-primary lg:text-sm"
+          "group relative flex flex-col items-center justify-center text-xs font-medium text-foreground/70 duration-150 hover:text-primary lg:text-sm",
+          link.href === "/contact" &&
+            "rounded-md border border-border px-2.5 py-1 text-foreground hover:border-primary"
         )}
         data-track="nav_click"
         data-track-link={link.label}
@@ -41,7 +43,8 @@ const isActive = (path: string) => {
           class={cn(
             "absolute -bottom-px h-[1px] rounded-full bg-primary transition-all duration-150",
             isActive(link.href) ? "w-full" : "w-0",
-            "group-hover:w-full"
+            "group-hover:w-full",
+            link.href === "/contact" && "hidden"
           )}
         />
       </a>

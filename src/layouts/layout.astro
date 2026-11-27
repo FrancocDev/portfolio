@@ -13,7 +13,10 @@ import { SOCIAL_URLS } from "@/lib/constants/social";
 import "@/styles/global.css";
 import BackToTop from "@/components/back-to-top.astro";
 import Toast from "@/components/ui/toast.astro";
+import CopyEmailInit from "@/components/copy-email-init.astro";
 import { ChatWidgetRoot } from "@/components/chat-widget-root";
+import { CommandPalette } from "@/components/command-palette";
+import { PROFILE_INFO } from "@/lib/constants/profile";
 
 import SeoHead from "@/components/seo/SeoHead.astro";
 import ThemeScript from "@/components/theme/ThemeScript.astro";
@@ -198,7 +201,15 @@ const structuredData = buildStructuredData();
     </div>
     <BackToTop />
     <Toast />
+    <CopyEmailInit />
     <ChatWidgetRoot client:idle />
+    <CommandPalette
+      client:idle
+      transition:persist="command-palette"
+      email={PROFILE_INFO.email}
+      resumePdf="/franco-carrara-resume.pdf"
+      socials={{ github: SOCIAL_URLS.github, linkedin: SOCIAL_URLS.linkedin }}
+    />
     <UmamiTracking />
     <ToggleButtonInit />
   </body>
