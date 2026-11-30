@@ -87,6 +87,12 @@ export async function llmDiscoveryResponse(
         description: "Interactive engineering experiments.",
       },
       {
+        title: "Site search for agents",
+        path: "/.well-known/search?q=",
+        description:
+          "GET with ?q=<query> (or HTTP QUERY) returns matching passages from this site as Markdown.",
+      },
+      {
         title: "Expanded portfolio text",
         path: "/llms-full.txt",
         description: "Professional experience and published Markdown articles.",

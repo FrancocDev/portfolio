@@ -2,6 +2,11 @@
 import { getImage } from "astro:assets";
 import ImgAvatar from "@/assets/franco-avatar.png";
 import { SITE } from "@/lib/config";
+import {
+  AGENT_SEARCH_DOCS,
+  AGENT_SEARCH_INSTRUCTIONS,
+  agentSearchEndpointTemplate,
+} from "@/lib/agent-search";
 
 export interface Props {
   title: string;
@@ -65,6 +70,12 @@ const avatarAvif = preloadAvatar
 }
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="describedby" href="/llms.txt" type="text/plain" />
+
+<!-- Search for Agents (Cloudflare AI Search, served from /.well-known/search) -->
+<meta name="agent:instructions" content={AGENT_SEARCH_INSTRUCTIONS} />
+<meta name="agent:endpoint" content={agentSearchEndpointTemplate()} />
+<meta name="agent:method" content="GET" />
+<meta name="agent:documentation" content={AGENT_SEARCH_DOCS} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={pageType} />
