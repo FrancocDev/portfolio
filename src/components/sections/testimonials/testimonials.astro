@@ -1,0 +1,17 @@
+---
+import SectionBox from "@/components/ui/section-box.astro";
+import { SHOW_TESTIMONIALS, TESTIMONIALS } from "@/lib/constants/testimonials";
+import TestimonialItem from "./testimonial-item.astro";
+---
+
+{
+  SHOW_TESTIMONIALS && TESTIMONIALS.length > 0 && (
+    <SectionBox title="Recommendations" id="recommendations" contentClassName="px-0 py-0">
+      <div class="divide-y divide-border">
+        {TESTIMONIALS.map(testimonial => (
+          <TestimonialItem testimonial={testimonial} />
+        ))}
+      </div>
+    </SectionBox>
+  )
+}
