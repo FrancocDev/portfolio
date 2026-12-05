@@ -25,8 +25,8 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   ...(SHOW_TESTIMONIALS
     ? [
         {
-          id: "recommendations",
-          label: "Recommendations",
+          id: "testimonials",
+          label: "What they say",
           description: "What people he has worked with say about him.",
         },
       ]

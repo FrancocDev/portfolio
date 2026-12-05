@@ -6,8 +6,8 @@ import TestimonialItem from "./testimonial-item.astro";
 
 {
   SHOW_TESTIMONIALS && TESTIMONIALS.length > 0 && (
-    <SectionBox title="Recommendations" id="recommendations" contentClassName="px-0 py-0">
-      <div class="divide-y divide-border">
+    <SectionBox title="What they say" id="testimonials">
+      <div class="grid gap-3 md:grid-cols-2">
         {TESTIMONIALS.map(testimonial => (
           <TestimonialItem testimonial={testimonial} />
         ))}

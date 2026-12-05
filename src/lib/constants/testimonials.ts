@@ -1,6 +1,10 @@
 /**
- * Recommendations shown in the home "Recommendations" section, right below
- * Experience. Quotes are copied verbatim from LinkedIn: do not trim or edit.
+ * LinkedIn recommendations shown in the home "What they say" section, right
+ * below Experience. This file is the single place to edit them.
+ *
+ * Quotes are verbatim from LinkedIn: do not trim or reword. The only markup
+ * allowed is **bold** around words to emphasise (rendered as <strong>);
+ * testimonials.test.ts checks that stripping it gives back the original text.
  */
 
 /**
@@ -15,6 +19,7 @@ export interface Testimonial {
   role: string;
   /** How they know Franco, e.g. "CTO at Crombie · managed me directly". */
   context: string;
+  /** Verbatim quote. Wrap key phrases in **double asterisks** to bold them. */
   quote: string;
   /** ISO date of the LinkedIn recommendation. */
   date: string;
@@ -28,7 +33,7 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     role: "Co-Founder & CTO @ Volto",
     context: "CTO at Crombie · managed me directly",
     quote:
-      "Franco was one of my top engineers back at Crombie. Not only was he among the best in technical knowledge, but more importantly, he understood the relationship between business and technology meaning he could own complete problems, take ownership and seeing them through without any further input.",
+      "Franco was **one of my top engineers** back at Crombie. Not only was he among the best in technical knowledge, but more importantly, he understood **the relationship between business and technology** meaning he could **own complete problems**, take ownership and seeing them through **without any further input**.",
     date: "2026-11-16",
     linkedinUrl: undefined,
   },
@@ -37,7 +42,7 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     role: "Product Operations Lead @ Cloom AI",
     context: "Worked together at Crombie · different teams",
     quote:
-      "I had the opportunity to collaborate with him and can say that he is a Software Engineer who combines strong technical skills with a great product mindset. He always looks beyond the code to understand the problem, the impact on users, and what solution truly makes sense. He has great judgment, is proactive, and is an excellent teammate. I highly recommend him.",
+      "I had the opportunity to collaborate with him and can say that he is a Software Engineer who combines **strong technical skills with a great product mindset**. He always **looks beyond the code** to understand the problem, the impact on users, and what solution truly makes sense. He has **great judgment**, is **proactive**, and is an **excellent teammate**. I highly recommend him.",
     date: "2026-08-18",
     linkedinUrl: undefined,
   },
