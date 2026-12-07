@@ -35,3 +35,9 @@ public/linkedin-banner.png
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Private notes and drafts: keep local, never publish
+docs/
+odd/
+.cache/
+draft-blog-post.md

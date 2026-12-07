@@ -1,102 +1,95 @@
-# Minimalistic Portfolio Website
+# francoc.dev
 
-![Screenshot](./public/screenshot-dark.png)
+Source code for [francoc.dev](https://francoc.dev), the personal portfolio of Franco Carrara, full-stack developer.
 
-## Overview
+The site covers experience, projects, certifications, articles, small experimental "labs", and an AI chat assistant that answers questions about Franco's work.
 
-This is a sleek, modern, and highly customizable portfolio template built using **Astro**. Designed with performance, accessibility, and SEO in mind, it offers a clean and minimalistic experience while providing all the essential features needed for a professional online presence.
+## Stack
+
+- [Astro 7](https://astro.build) with `output: "server"` and the [`@astrojs/vercel`](https://docs.astro.build/en/guides/integrations-guide/vercel/) adapter. Content pages are prerendered; API routes run as Vercel functions.
+- React 19 for interactive islands (command palette, contact form, chat widget).
+- Tailwind CSS 4 with `@tailwindcss/typography`.
+- MDX and Astro content collections for articles, projects, certifications, labs, and the tech stack.
+- TypeScript, ESLint, Prettier, and Vitest.
+- [Bun](https://bun.sh) as the package manager and script runner, on Node.js 22.
 
 ## Features
 
-- 🌙 **Light & Dark Mode** – Seamlessly switch between themes.
-- 📱 **Mobile-Friendly** – Fully responsive design.
-- 📖 **Blog Section** – Supports **MDX** with automatic table of contents (TOC).
-- 🏷️ **Categorized Articles** – Filter posts by series or category.
-- 🚀 **Projects Showcase** – Detailed overview of projects with images and descriptions.
-- 🤖 **AI Chat Assistant** – Answers visitor questions about experience, skills, and projects.
-- 🖼️ **SEO & Open Graph** – Optimized metadata and dynamic OG images.
-- 🎨 **Sleek & Modern Design** – Crafted with a focus on simplicity and elegance.
+- Light and dark theme.
+- Articles with table of contents, reading time, and view counts from a self-hosted Umami instance.
+- Project, certification, lab, and tech stack pages generated from content collections.
+- Open Graph images generated at build time (`src/integrations/og-images.ts`).
+- AI chat assistant (`/api/chat`) built on [`@francocdev/ai-chat-widget`](https://www.npmjs.com/package/@francocdev/ai-chat-widget), with per-IP rate limiting through Upstash Redis.
+- Contact form through Web3Forms.
+- Machine-readable endpoints: `/llms.txt`, `/llm.txt`, `/llms-full.txt`, `/search-index.json`, `/api/search`, and `/.well-known/search`.
+- Sitemap and `robots.txt`.
 
-## Tech Stack
+## Getting started
 
-Built using the following technologies:
-
-- **Astro** – Content-driven web framework; pages are prerendered with serverless API routes on Vercel.
-- **TailwindCSS** – Highly customizable utility-first CSS framework.
-- **TypeScript** – Strict type safety for maintainability.
-- **Prettier + ESLint** – Code formatting and linting.
-- **Vitest** – Unit tests for core library logic.
-
-## How to Use
-
-Customization is simple and straightforward:
-
-- All customizable data (name, links, content, etc.) is stored in `lib/constants/` dir.
-- Images can be replaced in the `public` folder.
-- OG images for articles, projects, and certifications are generated at build time into `public/og-images/`.
-- Theming follows **shadcn's** color palette and can be easily tweaked.
-
-## Development
-
-Requires Node.js 22 (see `.nvmrc`). Dependencies are managed with **Bun**.
+Requirements: Node.js 22 (see `.nvmrc`) and Bun.
 
 ```sh
 bun install
-bun run dev        # local dev server
-bun run lint       # eslint
-bun run typecheck  # astro check
-bun run test       # vitest
-bun run build      # production build
+cp .env.example .env   # optional: only needed for the chat, contact form, rate limiting and CV sync
+bun run dev
 ```
 
-## CV Sync Commands
+The dev server runs at `http://localhost:4321`. The pages render without any environment variables; the chat, contact form, rate limiting and CV sync need the keys below.
 
-This portfolio includes a sync script where rxresu.me is the source of truth and local files are pulled from your resume.
+## Environment variables
 
-1. Copy `.env.example` into `.env` and set:
-   - `RXRESUME_RESUME_ID`
-   - `RXRESUME_API_KEY`
-   - `RXRESUME_BASE_URL` (optional)
-2. Run commands with `bun`:
-   - `bun run sync:headline`: Pull profile headline from rxresu.me into `src/lib/constants/profile.ts`.
-   - `bun run sync:experience`: Pull experience section from rxresu.me into `src/lib/constants/experience.ts`.
-   - `bun run sync:tech-stack`: Pull categorized skills from rxresu.me into `src/lib/constants/tech-stack.ts`.
-   - `bun run sync:projects`: Pull projects from rxresu.me into `src/data/projects/`.
-   - `bun run sync:certifications`: Pull certifications from rxresu.me and generate one `.mdx` file per certificate in `src/data/certifications/`.
-   - `bun run sync:all`: Pull headline, experience, tech stack, projects, and certifications.
+All variables are listed in [`.env.example`](./.env.example). Never commit a real `.env` file; it is already in `.gitignore`.
 
-### Safe Sync Behavior
+| Variable | Used for |
+| --- | --- |
+| `GROQ_API_KEY` | AI chat assistant |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limiting for API routes |
+| `PUBLIC_WEB3FORMS_ACCESS_KEY` | Contact form (public by design) |
+| `RXRESUME_BASE_URL`, `RXRESUME_RESUME_ID`, `RXRESUME_API_KEY` | CV sync scripts and the resume PDF workflow |
+| `TYPESAFE_API_KEY` | Optional, for one of the labs |
 
-- If a local file exists but the resume version changed, the script asks before overwriting.
-- If a local file does not exist in the resume, the script asks before deleting.
-- Use `-- --yes` to auto-confirm prompts when needed.
+## Scripts
 
-### Tag and Score Rules
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Start the local dev server |
+| `bun run build` | Sync content collections and build for production |
+| `bun run preview` | Preview the production build locally |
+| `bun run lint` / `bun run lint:fix` | Run ESLint |
+| `bun run typecheck` | Run `astro check` |
+| `bun run test` | Run the Vitest suite |
+| `bun run format` / `bun run format:check` | Run Prettier |
+| `bun run sync:all` | Pull headline, experience, tech stack, projects and certifications from Reactive Resume |
 
-- Project tags are auto-generated from project technologies and description keywords.
-- Certification tags are auto-generated from certificate title and issuer.
-- Certification `score` is `7` when the cert is displayed in rxresu.me and `3` when hidden.
-- Certification `relevance` is calculated using date recency plus score.
+The individual sync commands are `sync:headline`, `sync:experience`, `sync:tech-stack`, `sync:projects`, and `sync:certifications`. [Reactive Resume](https://rxresu.me) is the source of truth for that data. The script asks before overwriting or deleting local files; pass `-- --yes` to confirm automatically.
 
-## Contribute & Support
+## Project structure
 
-Love the project? Give it a ⭐ on GitHub! Contributions are always welcome—whether it's fixing a bug, adding a new feature, or even correcting a small typo.
+```text
+src/
+  components/     Astro and React components
+  data/           Content collections (blog, projects, certifications, labs, techs, tools, open-source)
+  integrations/   Build-time Open Graph image generation
+  layouts/        Page, article and project layouts
+  lib/            Profile constants, search, rate limiting, helpers and their tests
+  pages/          Routes, including api/ and the llms*.txt endpoints
+  styles/         Global styles
+public/           Static assets, fonts and the resume PDF
+scripts/          CV sync and verification scripts
+```
 
----
+Profile data (name, links, experience, education, testimonials) lives in `src/lib/constants/`.
 
-Built with ❤️ using **Astro**.
+## CI and deployment
 
-## LLM-readable portfolio
+- **Quality** (`.github/workflows/quality.yml`) runs lint, typecheck, tests and a production build on every pull request and on every push to `main`.
+- **Update Resume PDF** (`.github/workflows/update-resume.yml`) runs every six hours, downloads the latest resume PDF from Reactive Resume, and commits it to `public/` when it changes.
+- The site deploys to [Vercel](https://vercel.com) through its Git integration: `main` goes to production and pull requests get preview deployments.
 
-`/llms.txt` provides a concise public-content index; `/llm.txt` serves the same
-index as a compatibility spelling. `/llms-full.txt` adds professional experience
-and published plain-Markdown articles. These endpoints are prerendered during
-`bun run build`, using the same content collections as the website. Blog drafts
-are excluded. MDX entries expose metadata and canonical links, not executable
-imports or components. Article bodies retain their Markdown and code examples, with canonical source URLs.
-The shared SEO head advertises `/llms.txt` with `rel="describedby"`.
+## Contributing
 
-Update the existing profile/experience constants or content collections rather
-than editing generated text. No private resume service, API credentials, or
-external account content is read. These resources supplement normal HTML,
-robots.txt, and sitemaps; they do not guarantee crawler support or rankings.
+This is a personal site, so outside contributions are not expected. If you spot a bug or a typo, feel free to open an issue.
+
+## License
+
+No license is granted. The code and content (text, photos, resume) are © Franco Carrara, all rights reserved. You are welcome to read the code and take ideas from it.
