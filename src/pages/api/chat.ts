@@ -167,7 +167,7 @@ const getSystemPrompt = async (): Promise<string> => {
 const handler = createChatRoute({
   apiKey: import.meta.env.GROQ_API_KEY,
   baseURL: "https://api.groq.com/openai/v1",
-  model: "llama-3.3-70b-versatile",
+  model: "openai/gpt-oss-120b",
   systemPrompt: getSystemPrompt,
   tools: { showContactForm, downloadResume },
 });
