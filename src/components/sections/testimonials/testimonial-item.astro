@@ -1,0 +1,60 @@
+---
+import type { Testimonial } from "@/lib/constants/testimonials";
+
+interface Props {
+  testimonial: Testimonial;
+}
+
+const { testimonial } = Astro.props;
+const { name, role, context, quote, date, linkedinUrl } = testimonial;
+
+// Quotes are plain text plus **bold** markers. Escape everything first, then
+// turn the markers into <strong>, so no other markup can sneak in.
+const escapeHtml = (text: string) =>
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const quoteHtml = escapeHtml(quote).replace(
+  /\*\*(.+?)\*\*/g,
+  '<strong class="font-semibold">$1</strong>'
+);
+
+const formattedDate = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<figure class="flex h-full flex-col justify-between gap-4 rounded-md border border-border p-4">
+  <blockquote class="text-sm leading-6 text-foreground">
+    <p>&ldquo;<Fragment set:html={quoteHtml} />&rdquo;</p>
+  </blockquote>
+
+  <figcaption class="border-t border-border pt-3">
+    <div class="text-sm font-black">
+      {
+        linkedinUrl ? (
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="decoration-muted-foreground underline-offset-4 hover:underline"
+            data-track="testimonial_profile_click"
+            data-track-name={name}
+          >
+            {name}
+          </a>
+        ) : (
+          name
+        )
+      }
+    </div>
+    <div class="text-xs text-muted-foreground">{role}</div>
+    <div class="mt-1 font-mono text-[11px] text-muted-foreground">
+      <span title={`Recommended on LinkedIn, ${formattedDate}`}>{context}</span>
+    </div>
+  </figcaption>
+</figure>

@@ -10,9 +10,11 @@ import About from "@/components/sections/about.astro";
 import TechStack from "@/components/tech-stack.astro";
 import Languages from "@/components/languages.astro";
 import Experience from "@/components/sections/experience/experience.astro";
+import Testimonials from "@/components/sections/testimonials/testimonials.astro";
 import Education from "@/components/sections/education.astro";
 import SideIndex from "@/components/side-index.astro";
 import ContactCta from "@/components/contact-cta.astro";
+import { SHOW_TESTIMONIALS } from "@/lib/constants/testimonials";
 
 export const prerender = true;
 ---
@@ -35,6 +37,14 @@ export const prerender = true;
     <About />
     <Pattern transitionName="home-experience-divider" />
     <Experience />
+    {
+      SHOW_TESTIMONIALS && (
+        <>
+          <Pattern transitionName="home-testimonials-divider" />
+          <Testimonials />
+        </>
+      )
+    }
     <Pattern transitionName="home-selected-work-divider" />
     <SelectedWork />
     <Pattern transitionName="home-open-source-divider" />

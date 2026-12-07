@@ -1,3 +1,5 @@
+import { SHOW_TESTIMONIALS } from "./testimonials";
+
 /**
  * Anchored sections on the home page, in reading order. Shared by the side
  * index rail and the command palette so both stay in sync with the page.
@@ -20,6 +22,15 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     label: "Experience",
     description: "Roles, companies and responsibilities across his career.",
   },
+  ...(SHOW_TESTIMONIALS
+    ? [
+        {
+          id: "testimonials",
+          label: "What they say",
+          description: "What people he has worked with say about him.",
+        },
+      ]
+    : []),
   {
     id: "selected-work",
     label: "Selected work",
@@ -50,4 +61,4 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     label: "Contact",
     description: "How to reach Franco to discuss a project or role.",
   },
-] as const;
+];
